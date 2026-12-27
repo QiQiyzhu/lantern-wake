@@ -176,6 +176,19 @@
       <div class="links"><button type="button" class="primary" id="perfStart">在本机复测</button><button type="button" class="border" hidden id="perfExport">导出本次结果</button><a href="../data/render.json" download>参考原始数据</a></div>
     </div>
     <p class="secondary">左右依次为逐帧全绘和缓存底图。512 × 480 的独立 Canvas，偏好软件回读，每帧绘制后读取一个像素。每组 8 帧，首帧刷新缓存。12 关分别测试静止、落点预览、高对比预判及移动。参考数据为 4 轮，本机按钮运行 1 轮，耗时因设备而异，不会上报。这里测量绘制和回读，不含页面排版、屏幕合成或输入延迟。</p>
+    <h3 id="motion">船在动，底影也需要每次重画吗？</h3>
+    <p>在 4 关逐一测试投影、粒子层和控件模糊。随后把海图的投影移到单独的半分辨率画布，随布局变化重建。换到另外 8 关，各用两种方式走相同的前两步，交替先后顺序。</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>视口</th><th>投影方式</th><th>间隔数</th><th>中位数</th><th>P95</th></tr></thead>
+      <tbody><tr><td>宽屏</td><td>动态</td><td>553</td><td>28.3 ms</td><td>32.9 ms</td></tr>
+      <tr><td>宽屏</td><td>固定底影</td><td>887</td><td>17.7 ms</td><td>21.9 ms</td></tr>
+      <tr><td>窄屏</td><td>动态</td><td>945</td><td>16.6 ms</td><td>17.8 ms</td></tr>
+      <tr><td>窄屏</td><td>固定底影</td><td>944</td><td>16.7 ms</td><td>17.6 ms</td></tr></tbody>
+    </table></div>
+    <p>在 Windows 无头 Chrome 159 中关闭 GPU，每个条件 32 次移动。每次分别计算相邻动画回调的间隔中位数。宽屏 32 对均缩短，窄屏只有 9 对缩短。两种视口的 24 对静止开局图，颜色通道最大差异为 2/255。这是浏览器回调计时，无法推断手机显示帧率。</p>
+    <h3 id="quality">测试能发现多发的星星吗？</h3>
+    <p>在测试进程中故意改错 12 条规则，每次只改一条。原 53 个用例可以识别 11 种错误，漏掉了“受损抵港仍给满血星”。新增 12 项边界用例后，12 个错误版本均被检出。错误类型事先已知，这组结果只描述所选场景。</p>
+    <div class="links"><a class="primary" href="../data/research-kit.zip" download>下载原始记录和复核脚本</a></div>
     <h3>验证范围</h3>
     <ul><li>覆盖边界规则、存档回放、统计计算和模型数值一致性的自动化测试。随机生成 1,152 条操作历史，校验可行动作与逐步结算。</li>
     <li>从种子重建 36,864 条脚本航迹。每局重新执行操作，终局与冻结摘要逐项比对。</li>
@@ -191,6 +204,10 @@ node studies/fork.js
 node studies/check_fork.js | python studies/check_fork.py
 node studies/fair.js
 python studies/fair_audit.py
+node studies/hints.js
+python studies/hints_audit.py
+node studies/mutation.js
+python studies/motion.py
 node studies/features.js | python studies/fit.py</code></pre>
     <div class="links"><a class="primary" href="../data/research-kit.zip" download>下载研究包</a><a class="border" href="../lab/#ab">独立分流工具</a></div>
     <h3>上线边界与下一轮验证</h3>
@@ -205,6 +222,6 @@ node studies/features.js | python studies/fit.py</code></pre>
   </div>
  </article>
 </main>
-<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.3.1</span></footer>
+<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.3.2</span></footer>
 <script type="module" src="./notes.js"></script>
 </body></html>

@@ -1,0 +1,213 @@
+{
+  "node": "v24.16.0",
+  "sha256": "632897f671b91d463629008dbf2a888d9b48766b0259fe6260b73728f04364c0",
+  "baseline": {
+    "core": {
+      "n": 16,
+      "failed": []
+    },
+    "edges": {
+      "n": 12,
+      "failed": []
+    }
+  },
+  "trials": [
+    {
+      "id": "E01",
+      "name": "途经海灯抵付本次乘潮",
+      "core": {
+        "n": 16,
+        "failed": [
+          "state transition, collision detection and legal action enumeration agree on 1,152 randomized histories"
+        ]
+      },
+      "edges": {
+        "n": 12,
+        "failed": [
+          "E01 当步拾灯不能预付消耗"
+        ]
+      }
+    },
+    {
+      "id": "E02",
+      "name": "已击破的守卫仍能反击",
+      "core": {
+        "n": 16,
+        "failed": [
+          "firing happens before retaliation, defeating a sentinel opens its cell",
+          "solver gives replayable shortest routes and a three-star certificate for every release chart",
+          "all six rotations of each daily map preserve solvability and no-damage route lengths"
+        ]
+      },
+      "edges": {
+        "n": 12,
+        "failed": [
+          "E02 撞毁守卫后本回合不能再受它的伤害"
+        ]
+      }
+    },
+    {
+      "id": "E03",
+      "name": "只挡住第一道反击",
+      "core": {
+        "n": 16,
+        "failed": [
+          "live attacks stack, Surge blocks the whole turn"
+        ]
+      },
+      "edges": {
+        "n": 12,
+        "failed": [
+          "E03 两道反击叠加时乘潮格挡两次"
+        ]
+      }
+    },
+    {
+      "id": "E04",
+      "name": "同一盏灯重复充能",
+      "core": {
+        "n": 16,
+        "failed": [
+          "all six rotations of each daily map preserve solvability and no-damage route lengths"
+        ]
+      },
+      "edges": {
+        "n": 12,
+        "failed": [
+          "E04 原路拾同一盏灯不得重复充能"
+        ]
+      }
+    },
+    {
+      "id": "E05",
+      "name": "途经宝箱时未拾取",
+      "core": {
+        "n": 16,
+        "failed": [
+          "pickups along a path, full charge and same-move recharge"
+        ]
+      },
+      "edges": {
+        "n": 12,
+        "failed": [
+          "E05 宝箱位于路过格也要拾取",
+          "E09 中途已取宝箱，随后超时，奖励归零"
+        ]
+      }
+    },
+    {
+      "id": "E06",
+      "name": "撞击可计入过量伤害",
+      "core": {
+        "n": 16,
+        "failed": [
+          "solver gives replayable shortest routes and a three-star certificate for every release chart"
+        ]
+      },
+      "edges": {
+        "n": 12,
+        "failed": [
+          "E06 守卫仅余一点耐久，伤害上限为一"
+        ]
+      }
+    },
+    {
+      "id": "E07",
+      "name": "最后一步抵港仍判超时",
+      "core": {
+        "n": 16,
+        "failed": [
+          "final turn win is valid; loss of hull at the beacon has priority",
+          "remaining warden gates the port; ordinary sentinels need not be cleared",
+          "solver gives replayable shortest routes and a three-star certificate for every release chart"
+        ]
+      },
+      "edges": {
+        "n": 12,
+        "failed": [
+          "E07 最后一个回合允许顺利抵达",
+          "E10 满足回合目标但受损，只给两颗星"
+        ]
+      }
+    },
+    {
+      "id": "E08",
+      "name": "耐久为零时先判断抵港",
+      "core": {
+        "n": 16,
+        "failed": [
+          "final turn win is valid; loss of hull at the beacon has priority"
+        ]
+      },
+      "edges": {
+        "n": 12,
+        "failed": [
+          "E08 抵港和耐久归零同时发生，以沉没为准"
+        ]
+      }
+    },
+    {
+      "id": "E09",
+      "name": "失败后宝箱仍入账",
+      "core": {
+        "n": 16,
+        "failed": []
+      },
+      "edges": {
+        "n": 12,
+        "failed": [
+          "E09 中途已取宝箱，随后超时，奖励归零"
+        ]
+      }
+    },
+    {
+      "id": "E10",
+      "name": "受损通关也给满血星",
+      "core": {
+        "n": 16,
+        "failed": []
+      },
+      "edges": {
+        "n": 12,
+        "failed": [
+          "E10 满足回合目标但受损，只给两颗星"
+        ]
+      }
+    },
+    {
+      "id": "E11",
+      "name": "海眼计分与普通守卫相同",
+      "core": {
+        "n": 16,
+        "failed": []
+      },
+      "edges": {
+        "n": 12,
+        "failed": [
+          "E11 击破海眼计五颗，不能套用普通守卫的两颗"
+        ]
+      }
+    },
+    {
+      "id": "E12",
+      "name": "三格航行错误多算一点冲击力",
+      "core": {
+        "n": 16,
+        "failed": [
+          "solver gives replayable shortest routes and a three-star certificate for every release chart"
+        ]
+      },
+      "edges": {
+        "n": 12,
+        "failed": [
+          "E12 三格乘潮冲击力仍为三"
+        ]
+      }
+    }
+  ],
+  "totals": {
+    "core": 9,
+    "edges": 12
+  },
+  "total": 12
+}

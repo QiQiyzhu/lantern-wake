@@ -104,7 +104,7 @@ function home(){
         <span class="coin cyan">${I('Shell',17)} ${Math.floor(scores.pearl)}</span>
       </div>
     </div>
-    <footer class="title-bottom"><a href="./lab/" class="labdoor">${I('ChartNoAxesCombined',19)} ${t('潮镜 · 关卡分析台','TideLens · Analysis')}</a><a href="./helm/" class="helmd">${t('3D 推演','3D Helm')}</a><a href="./study/">${t('开发手记','Field notes')}</a><span>LW 1.3.1</span></footer>
+    <footer class="title-bottom"><a href="./lab/" class="labdoor">${I('ChartNoAxesCombined',19)} ${t('潮镜 · 关卡分析台','TideLens · Analysis')}</a><a href="./helm/" class="helmd">${t('3D 推演','3D Helm')}</a><a href="./study/">${t('开发手记','Field notes')}</a><span>LW 1.3.2</span></footer>
     </section>`;
   signs();
 }
@@ -211,6 +211,7 @@ function view(){
       <div class="main-board">
         <div class="callout" id="callout" aria-live="polite"></div>
         <div class="tableau" id="tableau">
+          <canvas id="boardShade" aria-hidden="true"></canvas>
           <canvas id="board" aria-hidden="true"></canvas>
           <div id="cells" role="group" aria-label="${t('选择可抵达的海格','Choose a reachable cell')}"></div>
         </div>
@@ -242,10 +243,25 @@ const nextHelp=()=>{
     return valid(L,s,code(a,boost))?a:null;
   }return null;
 };
+// Keep the broad shadow separate from the moving Canvas. Rebuild only with
+// the board geometry. The shadow is decorative and never used for hit tests.
+function shadeBoard(source,space){
+  const layer=$('#boardShade');
+  if(!layer||space.shaded)return;
+  const scale=Math.min(.5,1024/space.w,1024/space.h);
+  const sw=Math.max(1,Math.round(space.w*scale)),sh=Math.max(1,Math.round(space.h*scale));
+  layer.width=sw;layer.height=sh;
+  const c=layer.getContext('2d');if(!c)return;
+  c.save();c.shadowBlur=44*scale;c.shadowColor='rgba(1,20,32,.36)';
+  c.shadowOffsetX=sw*2;c.shadowOffsetY=8*scale;
+  c.drawImage(source,-sw*2,0,sw,sh);c.restore();
+  space.shaded=true;
+}
 function draw(now=performance.now()){
   if(!canvas||!geom||page!=='play')return;
   const {ctx,w,h}=geom;
   paint(ctx,w,h,L,s,{cacheTiles:true,move:moves,boost,guide:nextHelp()??-1,forecast,hover,flip:face,ink:opts.ink,labels:opts.labels,tail:opts.tail},opts.reduce?.6:now/1000);
+  if(!geom.shaded)shadeBoard(canvas,geom);
 }
 function animate(now) {
   request=0;if(page!=='play'||!canvas?.isConnected||document.hidden||!geom)return;

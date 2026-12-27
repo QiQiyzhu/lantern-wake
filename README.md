@@ -8,13 +8,15 @@
 
 ![同一版海图固定随机种子，替换第一步](preview/one-move.webp)
 
-**LW 1.3.1** · 主线与研究工具均可离线重放。立体推演使用 Three.js 0.188.0，随包保留 [MIT 许可](docs/helm/LICENSE.txt)。不支持 WebGL 2 时保留二维推演和接手操作。
+**LW 1.3.2** · 主线与研究工具均可离线重放。立体推演使用 Three.js 0.188.0，随包保留 [MIT 许可](docs/helm/LICENSE.txt)。不支持 WebGL 2 时保留二维推演和接手操作。
 
 [64 秒产品演示](https://qiqiyzhu.github.io/lantern-wake/lab/#tour) · [造灯铺的一个选择](https://qiqiyzhu.github.io/lantern-wake/#choice) · [合成前的订单提示如何验证](https://qiqiyzhu.github.io/lantern-wake/study/#choice)
 
 [珍珠与解锁](https://qiqiyzhu.github.io/lantern-wake/lab/#pearl)可以改宝箱奖励和尾迹门槛，对照逐局计分与存档余额，再从任意一次入账跳回录像。[下载 Excel 数值表](https://qiqiyzhu.github.io/lantern-wake/data/balance.xlsx)，可修改撞击、奖励和订单参数，并用固定模拟记录检查结果。
 
 [两条同样短的提示路线](https://qiqiyzhu.github.io/lantern-wake/study/#coach)在第 14 次操作分开。同样 18 步交完三单，先帮玩家留住订单材料，少弹两次提醒。
+
+复现 [12 个错误版本的检出结果](studies/QUALITY.md)，或查看 [海图动画回调的前后对照](studies/MOTION.md)。
 
 ## 用一分钟检查作品
 
@@ -116,6 +118,8 @@ node studies/check_fork.js | python studies/check_fork.py
 node studies/fair.js
 python studies/fair_audit.py
 node studies/hints.js
+node studies/mutation.js
+python studies/motion.py
 python studies/hints_audit.py
 ```
 
