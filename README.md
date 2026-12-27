@@ -12,7 +12,9 @@
 
 [SQL 工作台](https://qiqiyzhu.github.io/lantern-wake/sql/) · [沿转败明细回放](https://qiqiyzhu.github.io/lantern-wake/sql/#losses) · [查询提早解锁的账本](https://qiqiyzhu.github.io/lantern-wake/sql/#unlock) · [如何复查](studies/SQL.md)
 
-**LW 1.7.0** · 主线与研究工具均可离线重放。立体推演使用 Three.js 0.188.0，随包保留 [MIT 许可](docs/helm/LICENSE.txt)。不支持 WebGL 2 时保留二维推演和接手操作。
+[下一班 · 订单判断练习](https://qiqiyzhu.github.io/lantern-wake/transfer/) · [两种教学方案与回执复核](https://qiqiyzhu.github.io/lantern-wake/transfer/#desk) · [实验说明](studies/TRANSFER.md)
+
+**LW 1.8.0** · 主线与研究工具均可离线重放。立体推演使用 Three.js 0.188.0，随包保留 [MIT 许可](docs/helm/LICENSE.txt)。不支持 WebGL 2 时保留二维推演和接手操作。
 
 [雾港试航](https://qiqiyzhu.github.io/lantern-wake/fog/) · [接手一次 Codex 实录](https://qiqiyzhu.github.io/lantern-wake/fog/#pilot) · [看 30 秒短片](https://qiqiyzhu.github.io/lantern-wake/fog/#film) · [13,032 局规划实验](https://qiqiyzhu.github.io/lantern-wake/fog/#report) · [复算方法](studies/FOG.md)
 
@@ -80,11 +82,15 @@ Use Node.js 24, run `node studies/serve.js 4328` and open [the English game](htt
 
 ## 本地运行
 
-完整版使用 Node.js 24。在本目录执行 `node studies/serve.js 4328`，打开 `http://127.0.0.1:4328/`、`/lab/`、`/study/`、`/helm/`、`/tales/`、`/fog/`、`/play/`、`/studio/` 或 `/sql/`。停止时在终端按 Ctrl+C。支持任何能正确返回 ES 模块 MIME 的静态服务器。可直接部署 docs，子目录保留尾斜杠和对应的 index.html。
+完整版使用 Node.js 24。在本目录执行 `node studies/serve.js 4328`，打开 `http://127.0.0.1:4328/`、`/lab/`、`/study/`、`/helm/`、`/tales/`、`/fog/`、`/play/`、`/studio/`、`/sql/` 或 `/transfer/`。停止时在终端按 Ctrl+C。支持任何能正确返回 ES 模块 MIME 的静态服务器。可直接部署 docs，子目录保留尾斜杠和对应的 index.html。
 
 研究包不含页面与媒体，只含重跑实验所需的最小目录。无需启动服务器。
 
 在 `/lab/#tour` 播放 64 秒实机演示，点击章节可以定位到一次具体入账，或把两组参数带回计算页。`/#choice` 是不存档的造灯铺练习，含一个可立即交单的局面。可保留锦鲤灯或合成楼阁灯，确认前会比较剩余最少步数。七班 5,154 种合成选择中，575 种会耗尽未交委托需要的台面物品，其中 545 种仍能沿最短路线完成。按状态与合成种类计数，非玩家触发频率。
+
+## 下一班 · 两种教学方式
+
+`/transfer/` 可直接练习，在 `/transfer/#A` 和 `/transfer/#B` 切换示范方式。`/transfer/#desk` 包含名额分配、回执导入、逐步复核和缺失结果的上下界。只在 5 个正式局面中检查即时判断与选材。样例为合成数据，尚无真人结论。见 [研究说明](studies/TRANSFER.md)。
 
 ## SQL 工作台
 

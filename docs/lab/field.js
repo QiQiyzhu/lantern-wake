@@ -27,6 +27,7 @@ function intro(){
     <h2>一句提示，能改变第一步吗？</h2><p>换版后，第 12 关有 68 对模拟从通关变为失败。开局宝箱就在船旁边。先验证玩家能否理解目标，再决定要不要改关卡。</p>
     <div class="field-arms">${arms()}</div>
     <p class="field-fine">只改开局任务栏的文案。两组地图、回合、起点和敌人相同。预览不会生成回执。</p>
+    <div class="tools"><a href="../transfer/#desk" class="btn small">另一项研究 · 造灯铺的判断练习 ↗</a></div>
     </div></section>
     <section class="panel field-begin"><div>${head('创建一轮试玩','尚未回收任何样本。分组在本机完成，先备份，再逐个分发。')}</div>
     <div class="tools">${sizeBox(12)}${button('fMake','Plus','创建邀请','primary')}</div></section>

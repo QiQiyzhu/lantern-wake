@@ -21,7 +21,7 @@
    <figure class="cover"><img src="../assets/hero.webp" alt="红帆船、海灯与跃出海面的鲸" width="1672" height="941"></figure>
   </div>
   <div class="contents"><nav class="wrap" aria-label="文章目录">
-    <a href="#case">转败样本</a><a href="#diverge">单步干预</a><a href="#product">产品设计</a><a href="#payout">珍珠入账</a><a href="#benchmark">评测方案</a><a href="#factor">单关拆解</a><a href="#model">风险模型</a><a href="#festival">合成活动</a><a href="#choice">订单预警</a><a href="#coach">提示路线</a><a href="#dispatch">到货排班</a><a href="#fog">雾港试航</a><a href="#docks">七格短试玩</a><a href="#release">发布与复现</a><a href="#performance">绘制性能</a>
+    <a href="#case">转败样本</a><a href="#diverge">单步干预</a><a href="#product">产品设计</a><a href="#payout">珍珠入账</a><a href="#benchmark">评测方案</a><a href="#factor">单关拆解</a><a href="#model">风险模型</a><a href="#festival">合成活动</a><a href="#choice">订单预警</a><a href="#coach">提示路线</a><a href="#dispatch">到货排班</a><a href="#docks">七格短试玩</a><a href="#transfer">下一班</a><a href="#fog">雾港试航</a><a href="#release">发布与复现</a><a href="#performance">绘制性能</a>
   </nav></div>
   <div class="wrap story">
    <section id="case">
@@ -185,6 +185,14 @@
     <p>七班里共有 575 种合成会用尽某笔待交订单的材料。固定班次、当前订单、物品数量和合成种类，得到 548 组。23 组对应不止一种到船进度，其中 3 组的最少额外步数会改变。这里展示的是其中一组。</p>
     <p class="secondary">用 studies/dock_pairs.js 枚举，由 studies/dock_audit.py 用物品计数与独立最短路复核。该结果用于检查规则，无法预测玩家行为。试玩工坊按 2 MB 内部预算打包，检查两种语言的首屏布局和两组交单路径。没有连接广告 SDK 或上报事件。</p>
    </section>
+   <section id="transfer">
+    <div class="ch">LF-T1 · 下一班</div>
+    <h2>看过缺料提醒，就能自己判断了吗？</h2>
+    <p>合成两盏锦鲤灯后，第 2 单少了一盏。提醒可以帮玩家躲开眼前的失误。若玩家因此只记住「见到订单就别合成」，有三件库存时也可能放弃一次安全的机会。</p>
+    <p>把同一个示范做成两版。A 直接说明合成代价，B 先让玩家预测一次。接着换成风铃，一班恰好用完，一班还能剩下一个。两次判断后，还要独立选一对能保住订单的材料。最后才逐题回看。</p>
+    <div class="links"><a href="../transfer/">试一轮</a><a href="../transfer/#A">直接看示范</a><a href="../transfer/#desk">比较方案与合成样例</a></div>
+    <p class="secondary">五个局面均由正式排班操作重放生成。每两份邀请组成一对，平衡题序和选材场景。主指标为两次判断都答对的比例，另看选材和退出。研究台的例子是合成回执。没有真人实验结果，这个任务也不测长期记忆。</p>
+   </section>
    <section id="fog">
     <div class="ch">LF-F1 · 雾港试航</div>
     <h2>给出建议之前，要看多远？</h2>
@@ -261,6 +269,6 @@ node studies/features.js | python studies/fit.py</code></pre>
   </div>
  </article>
 </main>
-<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.7.0</span></footer>
+<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.8.0</span></footer>
 <script type="module" src="./notes.js"></script>
 </body></html>
