@@ -10,7 +10,9 @@
 
 ![同一版海图固定随机种子，替换第一步](preview/one-move.webp)
 
-**LW 1.6.0** · 主线与研究工具均可离线重放。立体推演使用 Three.js 0.188.0，随包保留 [MIT 许可](docs/helm/LICENSE.txt)。不支持 WebGL 2 时保留二维推演和接手操作。
+[SQL 工作台](https://qiqiyzhu.github.io/lantern-wake/sql/) · [沿转败明细回放](https://qiqiyzhu.github.io/lantern-wake/sql/#losses) · [查询提早解锁的账本](https://qiqiyzhu.github.io/lantern-wake/sql/#unlock) · [如何复查](studies/SQL.md)
+
+**LW 1.7.0** · 主线与研究工具均可离线重放。立体推演使用 Three.js 0.188.0，随包保留 [MIT 许可](docs/helm/LICENSE.txt)。不支持 WebGL 2 时保留二维推演和接手操作。
 
 [雾港试航](https://qiqiyzhu.github.io/lantern-wake/fog/) · [接手一次 Codex 实录](https://qiqiyzhu.github.io/lantern-wake/fog/#pilot) · [看 30 秒短片](https://qiqiyzhu.github.io/lantern-wake/fog/#film) · [13,032 局规划实验](https://qiqiyzhu.github.io/lantern-wake/fog/#report) · [复算方法](studies/FOG.md)
 
@@ -58,6 +60,8 @@
 
 ![发布前后同一随机流的对照回放](preview/replay.webp)
 
+[![用本地 SQL 拆分转胜与转败，点击第 12 关可逐局复查](preview/sql-desk.webp)](https://qiqiyzhu.github.io/lantern-wake/sql/)
+
 ## 二合活动与自愿试玩
 
 [造灯铺](https://qiqiyzhu.github.io/lantern-wake/#fair)有七套供货顺序。用两条合成链完成三份委托，完成后可为主线船只装备「鲸光」。[切换工作台规则](https://qiqiyzhu.github.io/lantern-wake/study/#festival)可以看到哪些局面会卡住。[试玩研究](https://qiqiyzhu.github.io/lantern-wake/lab/#field)提供不生成回执的 A、B 预览，以及供组织者在本机发放邀请、验证回执、核算未知项范围和复看操作的工具。
@@ -76,11 +80,17 @@ Use Node.js 24, run `node studies/serve.js 4328` and open [the English game](htt
 
 ## 本地运行
 
-完整版使用 Node.js 24。在本目录执行 `node studies/serve.js 4328`，打开 `http://127.0.0.1:4328/`、`/lab/`、`/study/`、`/helm/`、`/tales/`、`/fog/`、`/play/` 或 `/studio/`。停止时在终端按 Ctrl+C。支持任何能正确返回 ES 模块 MIME 的静态服务器。可直接部署 docs，子目录保留尾斜杠和对应的 index.html。
+完整版使用 Node.js 24。在本目录执行 `node studies/serve.js 4328`，打开 `http://127.0.0.1:4328/`、`/lab/`、`/study/`、`/helm/`、`/tales/`、`/fog/`、`/play/`、`/studio/` 或 `/sql/`。停止时在终端按 Ctrl+C。支持任何能正确返回 ES 模块 MIME 的静态服务器。可直接部署 docs，子目录保留尾斜杠和对应的 index.html。
 
 研究包不含页面与媒体，只含重跑实验所需的最小目录。无需启动服务器。
 
 在 `/lab/#tour` 播放 64 秒实机演示，点击章节可以定位到一次具体入账，或把两组参数带回计算页。`/#choice` 是不存档的造灯铺练习，含一个可立即交单的局面。可保留锦鲤灯或合成楼阁灯，确认前会比较剩余最少步数。七班 5,154 种合成选择中，575 种会耗尽未交委托需要的台面物品，其中 545 种仍能沿最短路线完成。按状态与合成种类计数，非玩家触发频率。
+
+## SQL 工作台
+
+在 `/sql/` 改查询、核对结果或下载数据库。关卡汇总中点击转败数字可打开相应的明细，再从明细跳到回放的首个分歧。引擎为 sql.js 1.17.0，随包提供 [MIT 许可](docs/sql/LICENSE.txt)。
+
+运行 `python studies/sql_audit.py` 在原生 SQLite 重建数据，核对六道题的全量和子集输出。可在命令后添加浏览器下载的 `Lantern-Wake.sqlite` 路径复查导出文件。在完整源码中另可运行 `node studies/wasm_smoke.js` 测试浏览器使用的引擎。详见 [复核记录](studies/SQL.md)。
 
 ## 看一条反例
 

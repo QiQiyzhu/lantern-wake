@@ -95,6 +95,10 @@
     <details open><summary>核对抽样与误差范围</summary>
     <p>每对由关卡、脚本、种子唯一定位。随机值再按回合和候选动作索引，避免某一版可选动作更多而错开后续的随机序列。测试种子为 20261228–20261739。每个种子包含 36 个配对，同一块内一起重采样，重复 2,000 次后取 2.5% 与 97.5% 分位数。</p>
     <p>另用 SQLite 逐关对账，核查 512 个完整种子块和 9,216 对行为不变的控制样本。使用另一条随机流重抽 10,000 次，区间为 +12.03 至 +12.85 个百分点。两个区间只量化种子带来的波动。</p>
+    <h3 id="sql">从通关率回到一局游戏</h3>
+    <p>调整后多了 2,380 组转胜，也有 87 组转败。两者相减，净增 2,293 场。转败中 70 组超时，17 组沉没。第 11 关占 19 组，第 12 关占 68 组。可以在浏览器改写查询，点开任一组回放。首个分歧用来定位，单凭这一步无法确定失败原因。</p>
+    <p>工作台用 SQLite 读取 18,432 组脚本数据，另用独立的 JavaScript 写法核对全量和前 64 个种子的子集。两次都相符只代表这两份输入下的输出一致。可导出数据库、SQL 和筛选后的 CSV 复查。</p>
+    <div class="links"><a href="../sql/">自己跑 SQL</a><a href="../sql/#losses/11">看第 11 关的 19 组转败</a><a href="../sql/#unlock">比较两种解锁方案</a></div>
     <div class="links"><a href="../data/scorecard.json" download>评测摘要</a><a href="../data/audit.json" download>SQL 核对结果</a><a href="../lab/#overview">筛选与导出</a></div>
     </details>
    </section>
@@ -230,6 +234,7 @@
     <pre><code>node --test tests/*.test.js
 node studies/benchmark.js
 python studies/audit.py
+python studies/sql_audit.py
 python studies/payout.py
 node studies/ablation.js
 node studies/fork.js
@@ -256,6 +261,6 @@ node studies/features.js | python studies/fit.py</code></pre>
   </div>
  </article>
 </main>
-<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.6.0</span></footer>
+<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.7.0</span></footer>
 <script type="module" src="./notes.js"></script>
 </body></html>

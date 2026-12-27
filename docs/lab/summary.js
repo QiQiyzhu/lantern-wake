@@ -77,7 +77,7 @@ export function overview(params){
       link('#tour','CirclePlay','64 秒演示')+button('export','Download','导出明细')+link('#tune?lv='+(f.level||12),'FlaskConical','新建实验','primary'))+
      `<div class="filters overview-filters"><div class="tools">${select('level',f.level,maps(),'样本关卡')+select('brain',f.brain,bots(),'策略筛选')}
       ${f.level||f.brain!==-1?button('reset','RotateCcw','清除','text'):''}</div>
-      <div class="tools meta">${I('Layers',16)} LW-01 <i></i> ${fmt(d.blocks)} 个种子 ${ib('permalink','Share2','复制筛选链接')}</div></div>`+
+      <div class="tools overview-links"><div class="tools meta">${I('Layers',16)} LW-01 <i></i> ${fmt(d.blocks)} 个种子 ${ib('permalink','Share2','复制筛选链接')}</div>${link('../sql/','Terminal','SQL 核对','text')}</div></div>`+
      tier(d,state.score)+
      `<div class="overview-grid">
       <section class="panel plot-panel">

@@ -4,4 +4,6 @@
 *.woff2 binary
 *.mp3 binary
 *.mp4 binary
+*.wasm binary
+docs/sql/sqlite.js linguist-vendored -whitespace
 docs/helm/engine.js linguist-vendored -whitespace

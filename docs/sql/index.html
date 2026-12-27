@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f7f6">
+<meta name="description" content="在浏览器运行真实 SQLite 查询。从关卡通关率下钻到同一种子的对局回放，拆解宝箱奖励与账本余额。全部为脚本模拟。">
+<meta name="referrer" content="no-referrer">
+<title>SQL 工作台 · 潮镜</title>
+<link rel="icon" href="../assets/lens.svg">
+<link rel="stylesheet" href="console.css">
+</head>
+<body>
+<a class="skip" href="#sql">跳到编辑器</a>
+<header>
+  <div class="shell mast">
+    <div class="brand"><a href="../lab/" title="返回潮镜分析台"><img src="../assets/lens.svg" alt=""><b>潮镜</b></a><span></span><h1>SQL 工作台</h1></div>
+    <nav aria-label="数据与说明">
+      <button data-action="help" aria-label="方法与说明"><i data-i="CircleHelp"></i><span class="wide">方法</span></button>
+      <button data-action="dict" aria-label="查看数据字典"><i data-i="BookOpen"></i><span class="wide">数据字典</span></button>
+      <button class="outline" id="saveDB" data-action="db" disabled aria-label="下载 SQLite 数据库"><i data-i="Download"></i><span class="wide">下载数据库</span></button>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <aside>
+    <div class="source"><span class="dbmark"><i data-i="Database"></i></span><div><strong>灯潮航线</strong><small>18,432 组脚本配对</small></div></div>
+    <nav id="questions" aria-label="分析题目"></nav>
+    <label class="compact">切换问题<select id="pick" aria-label="切换问题"></select></label>
+    <div class="more">
+      <a href="../lab/#overview"><i data-i="ChevronLeft"></i>返回分析台</a>
+      <a href="../study/"><i data-i="NotebookText"></i>实验方法与原始数据</a>
+    </div>
+  </aside>
+  <div class="workspace">
+    <section class="question">
+      <div class="qrow">
+        <div><p id="crumb"></p><h2 id="heading"></h2></div>
+        <button class="outline" data-action="mode" id="mode" type="button">自己写 SQL</button>
+      </div>
+      <p id="note"></p>
+      <div id="practice" hidden>
+        <p id="hint"></p><div class="fields"><b>核对列</b><code id="expected"></code></div>
+      </div>
+    </section>
+    <div class="split">
+      <section class="editor" aria-label="SQL 编辑器">
+        <div class="edbar"><span><i data-i="Terminal"></i><strong id="filename">query.sql</strong></span>
+          <div><button data-action="reset" id="reset"><i data-i="RotateCcw"></i>还原示例</button><button data-action="save" title="下载当前 SQL" aria-label="下载当前 SQL"><i data-i="FileDown"></i></button></div>
+        </div>
+        <div id="codewrap">
+          <pre id="numbers" aria-hidden="true">1</pre>
+          <div class="editbox"><pre id="colored" aria-hidden="true"></pre>
+            <textarea id="sql" aria-label="输入一条 SQL 查询" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="8000" wrap="off" placeholder="SELECT …"></textarea>
+          </div>
+        </div>
+        <div class="runbar">
+          <span id="ready"><i></i><span>正在加载 SQLite</span></span>
+          <div><kbd>Ctrl ↵</kbd><button class="primary" id="run" data-action="run" disabled><i data-i="Play"></i>运行查询</button></div>
+        </div>
+      </section>
+      <section id="insight" class="card" aria-label="查询解读">
+        <div class="empty">正在载入脚本记录…</div>
+      </section>
+    </div>
+    <section id="results" class="card" aria-label="查询结果" hidden>
+      <div class="resultbar">
+        <div><h3>查询结果</h3><span id="metrics"></span></div>
+        <div><label class="search"><i data-i="Search"></i><input aria-label="筛选结果" type="search" id="find" placeholder="筛选结果" autocomplete="off"></label>
+          <button id="csv" data-action="csv" aria-label="下载当前筛选结果 CSV"><i data-i="Download"></i>CSV</button>
+        </div>
+      </div>
+      <div id="audit" role="status"></div>
+      <div id="compactList" hidden></div>
+      <div id="tablewrap" tabindex="0" role="region" aria-label="数据表，可左右滚动"></div>
+      <div class="paging"><span id="range"></span>
+        <div><button data-action="prev" aria-label="上一页" id="prev"><i data-i="ChevronLeft"></i></button>
+        <span id="page"></span><button data-action="next" aria-label="下一页" id="next"><i data-i="ChevronRight"></i></button></div>
+      </div>
+    </section>
+    <footer>
+      <span><i data-i="ShieldCheck"></i>本机只读查询 · 脚本模拟，未采集玩家数据</span>
+      <div><a href="../lab/">分析台</a><button data-action="license">sql.js 许可</button></div>
+    </footer>
+  </div>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="modalbar"><h2 id="dialogTitle"></h2><button data-action="close" aria-label="关闭"><i data-i="X"></i></button></div>
+  <div id="detail"></div>
+</dialog>
+<output id="toast" aria-live="polite"></output>
+<noscript>需要启用 JavaScript 才能在本机运行 SQLite。也可下载<a href="../data/research-kit.zip" download>研究包</a>离线复算。</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

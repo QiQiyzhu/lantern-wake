@@ -1086,3 +1086,10 @@ details{margin-top:1rem}
 .dock-contrast svg{flex:none}
 @media(max-width:480px){.dock-replay .seg{display:flex;width:100%;min-width:0}.dock-replay .seg button{padding:.38rem .26rem;font-size:.81rem}.dock-ticket small{font-size:.72rem}}
 @media(max-width:375px){.dock-contrast{gap:.4rem;padding:.65rem}.dock-contrast svg:first-child{display:none}}
+@media (max-width:740px){
+ .overview-links .btn{padding-inline:.44rem;gap:.38rem;font-size:.87rem}
+}
+@media (max-width:370px){
+ .overview-links .btn svg{display:none}
+ .overview-links .btn{padding-inline:.14rem}
+}

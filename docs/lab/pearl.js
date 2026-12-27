@@ -124,7 +124,7 @@ export function pearl(params){
     <p>发布版对局来自 12 关、3 个脚本和 512 个固定种子。对每个脚本，从 ${limits.offset} 起，将相邻 ${set.k} 个种子作为一份模拟存档。同一组种子逐关使用，按关号、种子顺序排列。即使通关也完成该关剩余的尝试。每局只使用一次。</p>
     <p>原版宝箱为 ${chestCost} 颗，只有通关才计分。试验单独改变宝箱奖励和尾迹门槛。主线记录各关最高分之和，重复打出相同分数不会额外入账。提前与延后只在两边都解锁时统计。新增解锁和失去解锁单独列示。</p>
     <p>没有模拟意愿、学习或路线改变。调节尝试次数会同时改变存档数量，不能跨组直接比较总余额。分组是为了检查计分机制，不代表真人行为。可在下载的表格中复核交错分组结果。</p>
-    <div class="tools">${link('../study/#payout','BookOpen','阅读研究')}${link('../data/payout.json','Download','复算结果','','download="payout.json"')}</div></details></div>`;
+    <div class="tools">${link('../sql/#payout','Terminal','SQL 复算')}${link('../study/#payout','BookOpen','阅读研究')}${link('../data/payout.json','Download','复算结果','','download="payout.json"')}</div></details></div>`;
     seek(step);
   }
   function swap(v){use(v);$('#single').innerHTML=trace();seek(step)}
