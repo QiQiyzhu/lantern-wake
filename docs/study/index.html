@@ -21,7 +21,7 @@
    <figure class="cover"><img src="../assets/hero.webp" alt="红帆船、海灯与跃出海面的鲸" width="1672" height="941"></figure>
   </div>
   <div class="contents"><nav class="wrap" aria-label="文章目录">
-    <a href="#case">转败样本</a><a href="#product">产品设计</a><a href="#benchmark">评测方案</a><a href="#factor">单关拆解</a><a href="#model">风险模型</a><a href="#festival">合成活动</a><a href="#release">发布与复现</a>
+    <a href="#case">转败样本</a><a href="#diverge">单步干预</a><a href="#product">产品设计</a><a href="#benchmark">评测方案</a><a href="#factor">单关拆解</a><a href="#model">风险模型</a><a href="#festival">合成活动</a><a href="#release">发布与复现</a>
   </nav></div>
   <div class="wrap story">
    <section id="case">
@@ -34,8 +34,18 @@
        <div><div class="cap"><b>B · 发布版</b><span>15 步超时</span></div><canvas id="right" aria-label="发布版航迹"></canvas><div id="b-note" class="footnote"></div></div>
       </div>
       <div class="controls"><button id="toggle">播放</button><label for="step">逐步比较</label><input id="step" type="range" min="0" max="15" value="1"><output id="frame">1 / 15</output></div>
-      <figcaption>同一张海图和同一种子。亮青色线条代表已经走过的路径。<a href="../lab/#runs?lv=12&amp;bot=0&amp;kind=down&amp;seed=20261344&amp;step=1">核对每一步</a></figcaption>
+      <figcaption>同一张海图和同一种子。亮青色线条代表已经走过的路径。<a href="../lab/#runs?lv=12&amp;bot=0&amp;kind=down&amp;seed=20261344&amp;step=1">核对每一步</a>　<a href="../tales/">看 34 秒对照片</a></figcaption>
     </figure>
+    <h3 id="diverge">只把第一步改回去，会发生什么？</h3>
+    <p>先把两个版本的差异放在一边。都使用发布版，都有两点潮能。把第一步从乘潮到 F1 改为普通航行到 B1，之后仍让逐灯脚本自己走。它在第 14 步驶入灯塔。再试一次，乘潮到同一个 B1 却超时了。落点和动作都影响后续局面。</p>
+    <div class="finding"><b>一手之差 · 立体海图</b><p>试试普通航行到 C1，再改成乘潮。也可以接手掌舵，沿自己的路线通关。两条路线都会在本机按规则重算。</p><a href="../helm/">打开推演</a>　<a href="../helm/#lv=11&amp;bot=1&amp;seed=20261246">查看越改越差的反例</a></div>
+    <p>把这个办法推广到所有配对。找到初稿与发布版的第一条不同指令。若这条初稿指令在发布版可执行，只强制一次，后续沿用原脚本。没有分歧或不可执行时维持原航线。位置和访问记录按新路线更新，随机偏好仍按种子、步次与候选动作索引。</p>
+    <div class="table-wrap"><table><thead><tr><th>各 18,432 对</th><th>原转败中救回</th><th>新胜</th><th>新败</th><th>净增</th></tr></thead><tbody>
+      <tr><td>原评测集</td><td>57 / 87</td><td>139</td><td>437</td><td>−298</td></tr>
+      <tr><td>额外种子复查</td><td>52 / 76</td><td>128</td><td>464</td><td>−336</td></tr>
+    </tbody></table></div>
+    <p>原评测集的 139 局新胜包括 57 局原先转败的航线，以及 82 局原本两个版本都失败的航线。另有 437 局会丢掉胜利。只查转败样本会漏掉这些代价，所以保留自主决策。额外种子为 781000 至 781511，仍是同样的 12 关和 3 种脚本。没有观察真人。</p>
+    <p class="footnote">探索性分析 LW-D1。<a href="../data/fork.json" download>下载分组统计、种子与反例</a>。复现命令 <code>node studies/fork.js</code>。</p>
     <h3>是否要把能量改回去？</h3>
     <p>只看这对回放容易得出错误结论。换 128 个新种子，各用三种脚本重跑，并保持其他参数不变。把能量降回 1 之后，在 384 对模拟中，16 对转胜，91 对转败。通关数从 140 降至 65，差值为 −19.53 个百分点。</p>
     <div class="finding"><b>本轮决定</b><p>保留满潮能开局。下一轮邀请第一次见到这张图的人试玩，观察他们是否能区分可选宝箱与必须完成的目标。现有模拟无法证明真人也会犯同样的错。</p><a href="../lab/#tune?lv=12&amp;charge=-1&amp;n=128&amp;start=700100">复现实验配置</a></div>
@@ -152,6 +162,8 @@
 node studies/benchmark.js
 python studies/audit.py
 node studies/ablation.js
+node studies/fork.js
+node studies/check_fork.js | python studies/check_fork.py
 node studies/fair.js
 python studies/fair_audit.py
 node studies/features.js | python studies/fit.py</code></pre>
@@ -161,13 +173,13 @@ node studies/features.js | python studies/fit.py</code></pre>
     <p>后续先做小范围盲玩，观察第一步选择、第一处规则误解和提前结束的原因。若要正式验证新手引导，需先指定主指标、纳入标准、分配比例、观察窗和停止规则，检查分流质量。没有外部流量之前，不把模拟指标解释成留存、付费或商业影响。</p>
     <details><summary>方法资料与素材说明</summary>
     <ul id="sources"></ul>
-    <p>本项目在 AI 辅助下完成。场景插画、角色图集、音乐与操作音效为生成素材。棋盘、状态变化、轨迹和粒子由程序实时绘制。标题字体为 Noto Serif SC 子集，图标采用 Lucide。</p>
-    <div class="links"><a href="../assets/OFL.txt">字体许可</a><a href="../assets/lucide.txt">图标许可</a></div>
+    <p>本项目在 AI 辅助下完成。场景插画、角色图集、音乐与操作音效为生成素材。棋盘、状态变化、轨迹和粒子由程序实时绘制。标题字体为 Noto Serif SC 子集，图标采用 Lucide。立体推演采用 Three.js，模型由程序构建，支持在浏览器切换平面视图。</p>
+    <div class="links"><a href="../assets/OFL.txt">字体许可</a><a href="../assets/lucide.txt">图标许可</a><a href="../helm/LICENSE.txt">Three.js 许可</a></div>
     </details>
    </section>
   </div>
  </article>
 </main>
-<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.1</span></footer>
+<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.2</span></footer>
 <script type="module" src="./notes.js"></script>
 </body></html>

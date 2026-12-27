@@ -103,7 +103,7 @@ function home(){
         <span class="coin cyan">${I('Shell',17)} ${Math.floor(scores.pearl)}</span>
       </div>
     </div>
-    <footer class="title-bottom"><a href="./lab/" class="labdoor">${I('ChartNoAxesCombined',19)} ${t('潮镜 · 关卡分析台','TideLens · Analysis')}</a><a href="./study/">${t('开发手记','Field notes')}</a><span>LW 1.1</span></footer>
+    <footer class="title-bottom"><a href="./lab/" class="labdoor">${I('ChartNoAxesCombined',19)} ${t('潮镜 · 关卡分析台','TideLens · Analysis')}</a><a href="./helm/" class="helmd">${t('3D 推演','3D Helm')}</a><a href="./study/">${t('开发手记','Field notes')}</a><span>LW 1.2</span></footer>
     </section>`;
   signs();
 }
@@ -772,4 +772,3 @@ function fieldExit(){
   try{history.replaceState(null,'',location.pathname+location.search)}catch{}
   home()
 }
-

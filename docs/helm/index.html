@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#062630">
+<meta name="description" content="立体海图上的一次单步干预。用相同的航行脚本和随机数，尝试替换任意一步，比较结果，也可以自己接手掌舵。">
+<meta name="referrer" content="no-referrer">
+<title>一手之差 · 灯潮航线</title>
+<link rel="icon" href="../assets/wake.svg">
+<link rel="stylesheet" href="./helm.css">
+</head>
+<body>
+<header id="top"></header>
+<main>
+<section id="sea">
+ <div class="world">
+   <canvas id="sea-board"></canvas>
+   <div class="tags" id="tags"></div>
+ </div>
+ <div id="meta"></div>
+ <div id="camera"></div>
+ <div id="glass"></div>
+ <div id="readout" role="status"></div>
+ <div id="controls"></div>
+</section>
+<aside id="drawer"></aside>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="box"></dialog>
+<noscript>请启用 JavaScript 以使用航路推演。</noscript>
+<script type="module" src="./helm.js"></script>
+</body></html>

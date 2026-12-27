@@ -221,4 +221,3 @@ export function path(params){
   main.addEventListener('click',onClick);
   return {render,event,action,resize:paintMap,destroy(){main.removeEventListener('click',onClick)}};
 }
-

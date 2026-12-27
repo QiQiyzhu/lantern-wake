@@ -185,3 +185,5 @@ h2{text-wrap:balance}
 .perf-results strong{display:block;font:700 1.5rem/1.45 Georgia,serif;color:var(--brand)}.perf-results span{font-size:.93rem;color:var(--muted)}
 .perf-card p{font-size:1rem}.perf-card .border{background:transparent}.perf-card button[hidden]{display:none}
 @media(max-width:550px){.perf-results>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.45rem;align-items:center}.perf-results strong{font-size:1.25rem}}
+
+#diverge{scroll-margin-top:116px}.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.table-wrap th,.table-wrap td{white-space:nowrap}

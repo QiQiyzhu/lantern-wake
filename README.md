@@ -2,9 +2,13 @@
 
 一款可以从头玩到结局的六角格策略游戏，以及一套用来回答「为什么这关失败」的关卡分析工具 **潮镜 TideLens**。
 
-**[立即试玩](https://qiqiyzhu.github.io/lantern-wake/)　[打开分析台](https://qiqiyzhu.github.io/lantern-wake/lab/)　[交互式复盘](https://qiqiyzhu.github.io/lantern-wake/study/)　[下载复现实验](https://qiqiyzhu.github.io/lantern-wake/data/research-kit.zip)**
+**[立即试玩](https://qiqiyzhu.github.io/lantern-wake/)　[一手之差 · 3D 航路推演](https://qiqiyzhu.github.io/lantern-wake/helm/)　[打开分析台](https://qiqiyzhu.github.io/lantern-wake/lab/)　[34 秒同屏录像](https://qiqiyzhu.github.io/lantern-wake/tales/)　[交互式复盘](https://qiqiyzhu.github.io/lantern-wake/study/)　[下载复现实验](https://qiqiyzhu.github.io/lantern-wake/data/research-kit.zip)**
 
 ![红帆船在海灯之间寻找返航的路线](preview/lantern-wake.webp)
+
+![同一版海图固定随机种子，替换第一步](preview/one-move.webp)
+
+**LW 1.2** · 主线与研究工具均可离线重放。立体推演使用 Three.js 0.188.0，随包保留 [MIT 许可](docs/helm/LICENSE.txt)。不支持 WebGL 2 时保留二维推演和接手操作。
 
 ## 用一分钟检查作品
 
@@ -48,7 +52,7 @@
 
 ## Quick start
 
-Lantern Wake is a bilingual hex tactics game with deterministic simulation. TideLens is a local analytics and tuning workbench with an editor, a replay debugger, and reproducible model evaluation. The [Lantern Fair](https://qiqiyzhu.github.io/lantern-wake/?lang=en#fair) adds two merge chains and seven solvable manifests. All published benchmark runs are synthetic. No account, backend or API key is required.
+Lantern Wake is a bilingual hex tactics game with deterministic simulation. TideLens is a local analytics and tuning workbench with an editor, a replay debugger, and reproducible model evaluation. The [Lantern Fair](https://qiqiyzhu.github.io/lantern-wake/?lang=en#fair) adds two merge chains and seven solvable manifests. [Watch the synchronized replay](https://qiqiyzhu.github.io/lantern-wake/tales/#en) or [take the helm](https://qiqiyzhu.github.io/lantern-wake/helm/?lang=en) to change a move. All published benchmark runs are synthetic. No account, backend or API key is required.
 
 Use Node.js 24, run `node studies/serve.js 4328` and open [the English game](http://127.0.0.1:4328/?lang=en). Run `node --test tests/*.test.js` to verify the game and experiment suite.
 
@@ -58,7 +62,7 @@ Use Node.js 24, run `node studies/serve.js 4328` and open [the English game](htt
 
 ## 本地运行
 
-完整版使用 Node.js 24。在本目录执行 `node studies/serve.js 4328`，打开 `http://127.0.0.1:4328/`、`/lab/` 或 `/study/`。停止时在终端按 Ctrl+C。支持任何能正确返回 ES 模块 MIME 的静态服务器。可直接部署 docs，子目录保留尾斜杠和对应的 index.html。
+完整版使用 Node.js 24。在本目录执行 `node studies/serve.js 4328`，打开 `http://127.0.0.1:4328/`、`/lab/`、`/study/`、`/helm/` 或 `/tales/`。停止时在终端按 Ctrl+C。支持任何能正确返回 ES 模块 MIME 的静态服务器。可直接部署 docs，子目录保留尾斜杠和对应的 index.html。
 
 研究包不含页面与媒体，只含重跑实验所需的最小目录。无需启动服务器。
 
@@ -68,7 +72,15 @@ Use Node.js 24, run `node studies/serve.js 4328` and open [the English game](htt
 
 回到数值实验，选择「开局潮能回调」。基线为发布版，偏移 −1，种子从 700100 开始，各策略 128 个。通关数从 140 到 65，转胜 16、转败 91。检查同一脚本下的改动后，在评审记录导出假设与验证计划。
 
-## 两条可操作的验证路径
+## 一手之差
+
+观看 /tales/ 中的 34 秒同屏短片，点击时间点可以跳到试验与反例。另有英文版 /tales/#en。短片由游戏引擎按固定时间步生成，画面内的倍速剪辑不能用于估算实际帧率。
+
+访问 /helm/，在发布版固定海图、脚本和随机种子，强制替换某一个决策后放手。保留替换点前的所有历史，后续访问次数沿新路径累积。海图支持 WebGL 2 拖动旋转和滚轮缩放，无法启用时使用 Canvas 平面视图。可从任意在航步骤接手练习，练习结果不会写进故事存档。
+
+在 /helm/#lv=12&bot=0&seed=20261344，先试 B1 普通航行与 B1 乘潮。前者 14 步通关，后者 15 步超时。再看 /helm/#lv=11&bot=1&seed=20261246 的反例。脚本不是玩家，选择个例不能说明平均效果。复查组的种子未参与原校准，同样的地图与脚本仍限制外推范围。
+
+## 三条可操作的验证路径
 
 - 在游戏首页打开「造灯铺」，或访问 `/#fair`。将两卷灯纸合成方灯，把两枚扇贝合成海螺。交付第一单后选船补货。有同款时顺风靠岸不计步数。物品合过头可以拆分，日程与主线存档分开。全部七套排程都能自由选择。
 - 在开发手记的「合成活动」中复现第二单无法继续的情形。切换七格、禁用拆分时，2,438 个可达局面中有 20 个无法交齐。允许拆分后，3,454 个可达局面中全部有解。两组分母不同。局面由供货班次、订单阶段、两船进度和物品数量定义。
@@ -84,6 +96,8 @@ node studies/tune.js
 node studies/benchmark.js
 python studies/audit.py
 node studies/ablation.js
+node studies/fork.js
+node studies/check_fork.js | python studies/check_fork.py
 node studies/fair.js
 python studies/fair_audit.py
 ```

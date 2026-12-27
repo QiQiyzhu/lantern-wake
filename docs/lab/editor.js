@@ -225,4 +225,3 @@ export function editor(params){
   main.addEventListener('contextmenu',alternate);main.addEventListener('click',alternate,true);
   return {render,action,event,resize:paint,destroy(){stop();main.removeEventListener('contextmenu',alternate);main.removeEventListener('click',alternate,true)}};
 }
-

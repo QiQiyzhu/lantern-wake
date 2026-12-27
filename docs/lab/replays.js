@@ -141,7 +141,7 @@ export function runs(params){
       seed=null;params.delete('row');
     }
     ix=clamp(ix,0,Math.max(0,rows.length-1));r=rows[ix];
-    main.innerHTML=title('对照回放','同一策略与种子驱动两版海图，逐步核对差异。',button('export','Download','导出样本','',r?'':'disabled')+button('note','ClipboardCheck','记入评审','primary',r?'':'disabled'))+
+    main.innerHTML=title('对照回放','同一策略与种子驱动两版海图，逐步核对差异。',(r?link('../helm/#lv='+r.id+'&bot='+r.brain+'&seed='+r.seed,'ShipWheel','改走一步'):'')+button('export','Download','导出样本','',r?'':'disabled')+button('note','ClipboardCheck','记入评审','primary',r?'':'disabled'))+
      `<div class="filters"><div class="tools">${select('lv',lv,maps(),'关卡')+select('bot',bot,bots(),'脚本')+select('kind',kind,Object.entries(crit).map(([k,v])=>[k,v]),'结果')}</div>
        <div class="tools">${button('reset','RotateCcw','清除筛选','text')}${ib('permalink','Share2','复制当前步骤链接')}</div></div>`;
     if(issue){toast(issue);issue=''}
@@ -283,4 +283,3 @@ export function local(params){
   }
   return {render,action,event,resize:()=>box?.resize(),destroy:()=>box?.destroy()};
 }
-

@@ -23,7 +23,9 @@ const server=createServer((req,res)=>{
     if(range)res.setHeader('Content-Range','bytes '+start+'-'+end+'/'+st.size);
     res.writeHead(range?206:200);
     if(req.method==='HEAD')return res.end();
-    const f=createReadStream(file,{start,end});f.on('error',()=>res.destroy());f.pipe(res);
+    const f=createReadStream(file,{start,end});
+    res.once('close',()=>f.destroy());
+    f.on('error',()=>res.destroy());f.pipe(res);
   }catch{res.writeHead(404);res.end('Page not found')}
 });
 server.listen(+(process.argv[2]||4328),'127.0.0.1',()=>console.log('http://127.0.0.1:'+server.address().port+'/'));
