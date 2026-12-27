@@ -1,0 +1,26 @@
+config_version=5
+
+[application]
+config/name="Lantern Wake · Twin Harbours"
+config/version="1.0.0"
+run/main_scene="res://scene.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[display]
+window/size/viewport_width=1440
+window/size/viewport_height=900
+window/size/window_width_override=1152
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/handheld/orientation=0
+window/vsync/vsync_mode=1
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+environment/defaults/default_clear_color=Color(0.008, 0.059, 0.102, 1)
+
+[gui]
+theme/default_font_multichannel_signed_distance_field=false

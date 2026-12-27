@@ -1,0 +1,654 @@
+{
+  "format": "LF-G1",
+  "godot": "4.6.stable.official.89cea1439",
+  "node": "v24.16.0",
+  "files": {
+    "native/art/festival.webp": "35804baa8be55c8e4110d792b9b2d7efde0cb77748a7961582a2dbbd988f9a14",
+    "native/art/fx.mp3": "6cab328a5aaf4bf6ecd7298033eb7394294fb25cbdc90971410625483e468566",
+    "native/art/harbour.mp3": "65bcc9989c5bb7b9301048285eb3e4e4b2fb03ff8e9cc2252800c3d1ac050e94",
+    "native/art/hero.webp": "540949e06219315f64bef54460041ec2bb41696aba36f736c307c2ff2e62cae4",
+    "native/harbour.gd": "6f629abc164c74bd516515bf8d818be79d141664469784ea846f215433dc96c1",
+    "native/project.godot": "1b7320770b949b1a1c25a31fbd34c0737265eed657a494d9d6408c0261d01281",
+    "native/rules.gd": "54114c947f945f604a6a8b219fe1c4ff7d02878c83a26f497d3fdf53d670c46e",
+    "native/scene.tscn": "92c9e673fabb8bb3822eceddd08f8b7cece7cbe5537bc791959ec3bf2fc3b4cc",
+    "native/tests/check.gd": "5c020822a3bd832d0ec64b95ac820d62edc44409732c69aefd4be370e1d4a527",
+    "native/tests/scene_flow.gd": "49997fa9b57a10b07cb0c4f396e9ada8c98e358e3449569078d4ffa5e00decb7",
+    "native/workshop.gd": "5b9ddd3d4c080c07547900c8d4623fe51a699a637df72025ee5f44842e95f50d",
+    "reference/docks.js": "cff9ff5e80bd31cd0a5be81f8f77433e3e6d42754bde45e99c218735c88c4bc4",
+    "reference/fair_audit.py": "44d6bbd267e1c1d1223c3fb76f953e2ee63a343b692df35ddc199e5bc965a904",
+    "reference/festival.js": "633bcfb54690e71b7bf9f331d11de423de2f27ae79d48f26a33e70ab71c0dc68",
+    "reference/hints_audit.py": "7c52fa3dc1ee5f5571b935350c26c22b71c97d0d29cc538cd2b9e05639cc2337",
+    "evaluation/reference.mjs": "3aee753c65e7368b1484b4fb2f0ed12b428c2403d457d32d6df656dd25b8fa41",
+    "evaluation/run.py": "507b7c4b5eed6f66a51bbfb030c7c2ff361d84ca2d1861822ae56726435dfddc"
+  },
+  "mutations": [
+    {
+      "id": "R01",
+      "description": "固定只给第二单预警",
+      "file": "rules.gd",
+      "detected": true,
+      "trigger": {
+        "action": [
+          "pair",
+          0,
+          1
+        ],
+        "expected": 1,
+        "observed": 2,
+        "result": "extra inventory probe",
+        "samples": 0,
+        "where": "0/2260000/00/0/0/0/0/0"
+      }
+    },
+    {
+      "id": "R02",
+      "description": "合成时忽略剩下的同级物品",
+      "file": "rules.gd",
+      "detected": true,
+      "trigger": {
+        "action": [
+          "pair",
+          2,
+          3
+        ],
+        "expected": 0,
+        "observed": 2,
+        "result": "order at risk",
+        "samples": 375,
+        "where": "0/1077207/14/1/12/7/0/1"
+      }
+    },
+    {
+      "id": "R03",
+      "description": "认为两座港口共用一份来货表",
+      "file": "rules.gd",
+      "detected": true,
+      "trigger": {
+        "action": [],
+        "expected": "2/0635136/14/1/10/6/0/2",
+        "observed": "-",
+        "result": "dock",
+        "samples": 0,
+        "where": "dock0"
+      }
+    },
+    {
+      "id": "R04",
+      "description": "取消顺风接船免步",
+      "file": "rules.gd",
+      "detected": true,
+      "trigger": {
+        "action": [],
+        "expected": "2/0635136/14/1/10/6/0/2",
+        "observed": "2/0635136/14/1/12/6/0/2",
+        "result": "dock",
+        "samples": 0,
+        "where": "dock0"
+      }
+    },
+    {
+      "id": "R05",
+      "description": "把海螺拆成错误等级",
+      "file": "rules.gd",
+      "detected": true,
+      "trigger": {
+        "action": [
+          "split",
+          6
+        ],
+        "expected": "0/1150005/00/0/2/1/1/0",
+        "observed": "0/1160005/00/0/2/1/1/0",
+        "result": "next state",
+        "samples": 4,
+        "where": "0/1100006/00/0/1/1/0/0"
+      }
+    },
+    {
+      "id": "R06",
+      "description": "合成物放回错误格子",
+      "file": "rules.gd",
+      "detected": true,
+      "trigger": {
+        "action": [],
+        "expected": "2/0635136/14/1/10/6/0/2",
+        "observed": "-",
+        "result": "dock",
+        "samples": 0,
+        "where": "dock0"
+      }
+    },
+    {
+      "id": "R07",
+      "description": "免费移动被记作一步",
+      "file": "rules.gd",
+      "detected": true,
+      "trigger": {
+        "action": [
+          "slide",
+          0,
+          2
+        ],
+        "expected": "0/0110055/00/0/0/0/0/0",
+        "observed": "0/0110055/00/0/1/0/0/0",
+        "result": "next state",
+        "samples": 0,
+        "where": "0/1100055/00/0/0/0/0/0"
+      }
+    },
+    {
+      "id": "R08",
+      "description": "误收多余的交单参数",
+      "file": "rules.gd",
+      "detected": true,
+      "trigger": {
+        "action": [
+          "deliver",
+          1
+        ],
+        "expected": "-",
+        "observed": "0/0000000/00/1/3/2/0/0",
+        "result": "accepted illegal move",
+        "samples": 6,
+        "where": "0/0200006/00/0/2/2/0/0"
+      }
+    },
+    {
+      "id": "R09",
+      "description": "按道具等级合并，忽略材料种类",
+      "file": "rules.gd",
+      "detected": true,
+      "trigger": {
+        "action": [
+          "pair",
+          0,
+          5
+        ],
+        "expected": "-",
+        "observed": "0/0100025/00/0/1/1/0/0",
+        "result": "accepted illegal move",
+        "samples": 0,
+        "where": "0/1100055/00/0/0/0/0/0"
+      }
+    },
+    {
+      "id": "R10",
+      "description": "同一格自己合自己",
+      "file": "rules.gd",
+      "detected": true,
+      "trigger": {
+        "action": [
+          "pair",
+          0,
+          0
+        ],
+        "expected": "-",
+        "observed": "0/2100055/00/0/1/1/0/0",
+        "result": "accepted illegal move",
+        "samples": 0,
+        "where": "0/1100055/00/0/0/0/0/0"
+      }
+    },
+    {
+      "id": "R11",
+      "description": "提示只顾省步，忽略警告次数",
+      "file": "rules.gd",
+      "detected": true,
+      "trigger": {
+        "action": [],
+        "expected": 1,
+        "observed": 0,
+        "result": "fewest warnings",
+        "samples": 1354,
+        "where": "1/0123608/14/1/10/7/0/3"
+      }
+    },
+    {
+      "id": "R12",
+      "description": "只保留一种材料的库存状态",
+      "file": "rules.gd",
+      "detected": true,
+      "trigger": {
+        "action": [],
+        "expected": "1:12:18",
+        "observed": "1:12:1",
+        "result": "reachable state",
+        "samples": 187,
+        "where": "0/1008000/12/1/10/6/0/0"
+      }
+    },
+    {
+      "id": "R13",
+      "description": "第二笔订单按错等级扣货",
+      "file": "rules.gd",
+      "detected": true,
+      "trigger": {
+        "action": [],
+        "expected": 18,
+        "observed": 16,
+        "result": "optimal cost",
+        "samples": 0,
+        "where": "0/1100055/00/0/0/0/0/0"
+      }
+    },
+    {
+      "id": "R14",
+      "description": "允许覆盖已有物品",
+      "file": "rules.gd",
+      "detected": true,
+      "trigger": {
+        "action": [
+          "slide",
+          0,
+          1
+        ],
+        "expected": "-",
+        "observed": "0/0100055/00/0/0/0/0/0",
+        "result": "accepted illegal move",
+        "samples": 0,
+        "where": "0/1100055/00/0/0/0/0/0"
+      }
+    },
+    {
+      "id": "R15",
+      "description": "建议永远返回固定的起手式",
+      "file": "rules.gd",
+      "detected": true,
+      "trigger": {
+        "action": [
+          "pair",
+          0,
+          1
+        ],
+        "expected": [
+          2.0
+        ],
+        "observed": 6,
+        "result": "hint",
+        "samples": 8,
+        "where": "0/0000000/00/1/3/2/0/0"
+      }
+    },
+    {
+      "id": "U01",
+      "description": "取消预警后错误扣步",
+      "file": "workshop.gd",
+      "detected": true,
+      "trigger": {
+        "result": "scene",
+        "where": "@ready",
+        "frame": 18
+      }
+    },
+    {
+      "id": "U02",
+      "description": "西港与东港显示相同的额外步数",
+      "file": "workshop.gd",
+      "detected": true,
+      "trigger": {
+        "result": "scene",
+        "where": "@free",
+        "frame": 28
+      }
+    },
+    {
+      "id": "U03",
+      "description": "点击继续合成却丢弃操作",
+      "file": "workshop.gd",
+      "detected": true,
+      "trigger": {
+        "result": "scene",
+        "where": "@committed",
+        "frame": 30
+      }
+    },
+    {
+      "id": "U04",
+      "description": "预警还没确认就写入合成结果",
+      "file": "workshop.gd",
+      "detected": true,
+      "trigger": {
+        "result": "scene",
+        "where": "@warn",
+        "frame": 7
+      }
+    },
+    {
+      "id": "U05",
+      "description": "弹窗后仍能点到底层按钮",
+      "file": "harbour.gd",
+      "detected": true,
+      "trigger": {
+        "result": "scene",
+        "where": "modal controls",
+        "frame": 7
+      }
+    },
+    {
+      "id": "U06",
+      "description": "鼠标选格错位一格",
+      "file": "harbour.gd",
+      "detected": true,
+      "trigger": {
+        "result": "scene",
+        "where": "screen position for slot 1",
+        "frame": 4
+      }
+    },
+    {
+      "id": "U07",
+      "description": "按空格误撤销",
+      "file": "harbour.gd",
+      "detected": true,
+      "trigger": {
+        "result": "scene",
+        "where": "@delivered",
+        "frame": 20
+      }
+    },
+    {
+      "id": "U08",
+      "description": "退一步却回到错误的历史位置",
+      "file": "workshop.gd",
+      "detected": true,
+      "trigger": {
+        "result": "scene",
+        "where": "@restored",
+        "frame": 23
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "C01",
+      "description": "交单检查的等价写法",
+      "file": "rules.gd",
+      "detected": false,
+      "trigger": {
+        "result": "pass",
+        "samples": 6858
+      }
+    },
+    {
+      "id": "C02",
+      "description": "预警成本的等价移项",
+      "file": "workshop.gd",
+      "detected": false,
+      "trigger": {
+        "result": "pass"
+      }
+    }
+  ],
+  "initial": [
+    {
+      "id": "R01",
+      "initial": "pass",
+      "detected": false
+    },
+    {
+      "id": "R02",
+      "initial": "order at risk",
+      "detected": true
+    },
+    {
+      "id": "R03",
+      "initial": "dock",
+      "detected": true
+    },
+    {
+      "id": "R04",
+      "initial": "dock",
+      "detected": true
+    },
+    {
+      "id": "R05",
+      "initial": "next state",
+      "detected": true
+    },
+    {
+      "id": "R06",
+      "initial": "dock",
+      "detected": true
+    },
+    {
+      "id": "R07",
+      "initial": "next state",
+      "detected": true
+    },
+    {
+      "id": "R08",
+      "initial": "accepted illegal move",
+      "detected": true
+    },
+    {
+      "id": "R09",
+      "initial": "accepted illegal move",
+      "detected": true
+    },
+    {
+      "id": "R10",
+      "initial": "accepted illegal move",
+      "detected": true
+    },
+    {
+      "id": "R11",
+      "initial": "fewest warnings",
+      "detected": true
+    },
+    {
+      "id": "R12",
+      "initial": "reachable state",
+      "detected": true
+    },
+    {
+      "id": "R13",
+      "initial": "optimal cost",
+      "detected": true
+    },
+    {
+      "id": "R14",
+      "initial": "accepted illegal move",
+      "detected": true
+    },
+    {
+      "id": "R15",
+      "initial": "hint",
+      "detected": true
+    },
+    {
+      "id": "U01",
+      "initial": "scene",
+      "detected": true
+    },
+    {
+      "id": "U02",
+      "initial": "scene",
+      "detected": true
+    },
+    {
+      "id": "U03",
+      "initial": "scene",
+      "detected": true
+    },
+    {
+      "id": "U04",
+      "initial": "scene",
+      "detected": true
+    },
+    {
+      "id": "U05",
+      "initial": "scene",
+      "detected": true
+    },
+    {
+      "id": "U06",
+      "initial": "pass",
+      "detected": false
+    },
+    {
+      "id": "U07",
+      "initial": "scene",
+      "detected": true
+    },
+    {
+      "id": "U08",
+      "initial": "scene",
+      "detected": true
+    }
+  ],
+  "extraInventoryProbes": 1,
+  "reference": {
+    "routes": [
+      {
+        "route": 1,
+        "states": 475,
+        "edges": 1741,
+        "min": 18
+      },
+      {
+        "route": 2,
+        "states": 430,
+        "edges": 1460,
+        "min": 19
+      },
+      {
+        "route": 3,
+        "states": 436,
+        "edges": 1568,
+        "min": 19
+      },
+      {
+        "route": 4,
+        "states": 445,
+        "edges": 1568,
+        "min": 18
+      },
+      {
+        "route": 5,
+        "states": 558,
+        "edges": 2196,
+        "min": 20
+      },
+      {
+        "route": 6,
+        "states": 675,
+        "edges": 2664,
+        "min": 21
+      },
+      {
+        "route": 7,
+        "states": 435,
+        "edges": 1557,
+        "min": 18
+      }
+    ],
+    "samples": 6858,
+    "legal": 106508,
+    "illegal": 750742,
+    "warnings": 2298,
+    "states": 3454,
+    "edges": 12754,
+    "perLayout": 125,
+    "seed": 281226,
+    "dijkstra": 3454,
+    "fixtureSHA256": "f75433748eaf382c8fc6f437d6e109dc3f5f212a3d47d1b7cf4384027fae11a7"
+  },
+  "baseline": {
+    "illegal": 750742,
+    "legal": 106508,
+    "result": "pass",
+    "routes": [
+      [
+        475,
+        1741,
+        18
+      ],
+      [
+        430,
+        1460,
+        19
+      ],
+      [
+        436,
+        1568,
+        19
+      ],
+      [
+        445,
+        1568,
+        18
+      ],
+      [
+        558,
+        2196,
+        20
+      ],
+      [
+        675,
+        2664,
+        21
+      ],
+      [
+        435,
+        1557,
+        18
+      ]
+    ],
+    "samples": 6858,
+    "warnings": 2298
+  },
+  "scene": {
+    "chapters": [
+      [
+        0,
+        11,
+        13
+      ],
+      [
+        1,
+        10,
+        13
+      ],
+      [
+        2,
+        18,
+        25
+      ],
+      [
+        3,
+        19,
+        25
+      ],
+      [
+        4,
+        19,
+        25
+      ],
+      [
+        5,
+        18,
+        25
+      ],
+      [
+        6,
+        20,
+        25
+      ],
+      [
+        7,
+        21,
+        25
+      ],
+      [
+        8,
+        18,
+        25
+      ]
+    ],
+    "checks": 838,
+    "frames": 605,
+    "mode": "test",
+    "narrowest_scale": 0.95,
+    "overflow_px": 0.0,
+    "result": "pass"
+  }
+}

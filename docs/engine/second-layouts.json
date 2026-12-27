@@ -1,0 +1,183 @@
+{
+  "format": "LF-G1",
+  "godot": "4.6.stable.official.89cea1439",
+  "node": "v24.16.0",
+  "files": {
+    "native/art/festival.webp": "35804baa8be55c8e4110d792b9b2d7efde0cb77748a7961582a2dbbd988f9a14",
+    "native/art/fx.mp3": "6cab328a5aaf4bf6ecd7298033eb7394294fb25cbdc90971410625483e468566",
+    "native/art/harbour.mp3": "65bcc9989c5bb7b9301048285eb3e4e4b2fb03ff8e9cc2252800c3d1ac050e94",
+    "native/art/hero.webp": "540949e06219315f64bef54460041ec2bb41696aba36f736c307c2ff2e62cae4",
+    "native/harbour.gd": "6f629abc164c74bd516515bf8d818be79d141664469784ea846f215433dc96c1",
+    "native/project.godot": "1b7320770b949b1a1c25a31fbd34c0737265eed657a494d9d6408c0261d01281",
+    "native/rules.gd": "54114c947f945f604a6a8b219fe1c4ff7d02878c83a26f497d3fdf53d670c46e",
+    "native/scene.tscn": "92c9e673fabb8bb3822eceddd08f8b7cece7cbe5537bc791959ec3bf2fc3b4cc",
+    "native/tests/check.gd": "5c020822a3bd832d0ec64b95ac820d62edc44409732c69aefd4be370e1d4a527",
+    "native/tests/scene_flow.gd": "49997fa9b57a10b07cb0c4f396e9ada8c98e358e3449569078d4ffa5e00decb7",
+    "native/workshop.gd": "5b9ddd3d4c080c07547900c8d4623fe51a699a637df72025ee5f44842e95f50d",
+    "reference/docks.js": "cff9ff5e80bd31cd0a5be81f8f77433e3e6d42754bde45e99c218735c88c4bc4",
+    "reference/fair_audit.py": "44d6bbd267e1c1d1223c3fb76f953e2ee63a343b692df35ddc199e5bc965a904",
+    "reference/festival.js": "633bcfb54690e71b7bf9f331d11de423de2f27ae79d48f26a33e70ab71c0dc68",
+    "reference/hints_audit.py": "7c52fa3dc1ee5f5571b935350c26c22b71c97d0d29cc538cd2b9e05639cc2337",
+    "evaluation/reference.mjs": "3aee753c65e7368b1484b4fb2f0ed12b428c2403d457d32d6df656dd25b8fa41",
+    "evaluation/run.py": "507b7c4b5eed6f66a51bbfb030c7c2ff361d84ca2d1861822ae56726435dfddc"
+  },
+  "mutations": [],
+  "controls": [],
+  "initial": [],
+  "extraInventoryProbes": 1,
+  "reference": {
+    "routes": [
+      {
+        "route": 1,
+        "states": 475,
+        "edges": 1741,
+        "min": 18
+      },
+      {
+        "route": 2,
+        "states": 430,
+        "edges": 1460,
+        "min": 19
+      },
+      {
+        "route": 3,
+        "states": 436,
+        "edges": 1568,
+        "min": 19
+      },
+      {
+        "route": 4,
+        "states": 445,
+        "edges": 1568,
+        "min": 18
+      },
+      {
+        "route": 5,
+        "states": 558,
+        "edges": 2196,
+        "min": 20
+      },
+      {
+        "route": 6,
+        "states": 675,
+        "edges": 2664,
+        "min": 21
+      },
+      {
+        "route": 7,
+        "states": 435,
+        "edges": 1557,
+        "min": 18
+      }
+    ],
+    "samples": 6861,
+    "legal": 106598,
+    "illegal": 751027,
+    "warnings": 2296,
+    "states": 3454,
+    "edges": 12754,
+    "perLayout": 125,
+    "seed": 94171,
+    "dijkstra": 3454,
+    "fixtureSHA256": "fc9f2583208daeb17960dffcc2af2f14ae429fa0d208963b6720c77c1efc7973"
+  },
+  "baseline": {
+    "illegal": 751027,
+    "legal": 106598,
+    "result": "pass",
+    "routes": [
+      [
+        475,
+        1741,
+        18
+      ],
+      [
+        430,
+        1460,
+        19
+      ],
+      [
+        436,
+        1568,
+        19
+      ],
+      [
+        445,
+        1568,
+        18
+      ],
+      [
+        558,
+        2196,
+        20
+      ],
+      [
+        675,
+        2664,
+        21
+      ],
+      [
+        435,
+        1557,
+        18
+      ]
+    ],
+    "samples": 6861,
+    "warnings": 2296
+  },
+  "scene": {
+    "chapters": [
+      [
+        0,
+        11,
+        13
+      ],
+      [
+        1,
+        10,
+        13
+      ],
+      [
+        2,
+        18,
+        25
+      ],
+      [
+        3,
+        19,
+        25
+      ],
+      [
+        4,
+        19,
+        25
+      ],
+      [
+        5,
+        18,
+        25
+      ],
+      [
+        6,
+        20,
+        25
+      ],
+      [
+        7,
+        21,
+        25
+      ],
+      [
+        8,
+        18,
+        25
+      ]
+    ],
+    "checks": 838,
+    "frames": 605,
+    "mode": "test",
+    "narrowest_scale": 0.95,
+    "overflow_px": 0.0,
+    "result": "pass"
+  }
+}

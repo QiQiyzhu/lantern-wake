@@ -6,6 +6,8 @@
 
 [两步交单 · 轻量试玩](https://qiqiyzhu.github.io/lantern-wake/play/)　[试玩工坊 · 编辑与导出](https://qiqiyzhu.github.io/lantern-wake/studio/)　[四条航路复盘](https://qiqiyzhu.github.io/lantern-wake/play/#proof)
 
+[双港之夜 · Godot 4.6 实录和逐步复盘](https://qiqiyzhu.github.io/lantern-wake/engine/)　[原生源码](engine/)　[23 个故障验证记录](engine/evidence/result.json)
+
 ![红帆船在海灯之间寻找返航的路线](preview/lantern-wake.webp)
 
 ![同一版海图固定随机种子，替换第一步](preview/one-move.webp)

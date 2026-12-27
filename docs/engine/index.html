@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#071923">
+<title>双港之夜 · 造灯铺的 Godot 实录与评测</title>
+<meta name="description" content="同一块七格工作台，合掉两盏锦鲤灯的代价为什么不同？试看 Godot 引擎实录，逐步复盘两个港口的选择，下载离线源码和评测记录。">
+<link rel="icon" href="../assets/wake.svg">
+<link rel="stylesheet" href="harbour.css">
+<header><a class="brand" href="../"><img src="../assets/wake.svg" width="34" height="34" alt="">灯潮航线</a>
+<nav><a href="#board">逐步复盘</a><a href="#checks">评测记录</a><a class="repo" href="https://github.com/QiQiyzhu/lantern-wake/tree/main/engine">GitHub ↗</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="big">
+<div class="intro"><p class="kicker">造灯铺　 /　GODOT 4.6</p>
+<h1 id="big">双港之夜</h1>
+<p class="lede">拿两盏锦鲤灯合成一盏楼阁灯，一定会多花一步吗？<br>只换一艘船的来处，答案就变了。</p>
+<div class="cta"><a class="play" href="../play/">玩两步网页版 <span>↗</span></a>
+<a href="twin-harbours.zip" download>下载 Godot 源码 <span>↓</span></a></div>
+<p class="small">原生版离线运行，含两道谜题和七条完整航程。<br>网页版可直接体验第二笔委托。</p></div>
+<figure><div class="clip"><video width="1440" height="900" controls playsinline preload="none" poster="harbour.webp" src="twin-harbours.mp4" aria-describedby="transcript">可<a href="twin-harbours.mp4">下载实录</a>。</video><button id="start" aria-label="播放 23 秒引擎实录" hidden><span aria-hidden="true"></span></button></div>
+<figcaption><span>23 秒引擎实录　·　脚本输入</span><span>1440 × 900　 /　24 FPS</span></figcaption>
+<details><summary>实录中的操作</summary><p id="transcript">西港合成前，界面提示第二单会缺少锦鲤灯，完成全部订单至少多一步。玩家取消后合成两枚海螺，交出第二单。撤销两步，换到东港。再次合成锦鲤灯，这次总步数可以不变，玩家选择继续。</p></details></figure></section>
+
+<section class="board" id="board"><div class="sectionTitles"><div><p class="kicker">01　 /　选择与后果</p><h2>同样的七格，不同的代价</h2></div>
+<div class="switch" role="group" aria-label="选择港口"><button data-side="0" aria-pressed="true">西港</button><button data-side="1" aria-pressed="false">东港</button></div></div>
+<div class="blurb"><p>守塔人要一盏锦鲤灯和一串风铃。两枚海螺可以合成风铃。你也可以先把锦鲤灯合掉，后面再补。</p>
+<p>接船要两个空位。船上任一货物与桌上物品相同，就能免费接船。</p></div>
+<div id="dock" class="dock"><div id="rail"></div>
+<div class="story"><div id="events"><p id="turn">正在准备复盘</p><h3 id="action"></h3><p id="detail"></p></div>
+<div id="supply"></div></div>
+<div class="controls"><button id="back" aria-label="上一步">←</button><input type="range" min="0" max="15" value="0" id="pos" aria-label="操作进度"><button id="next">下一步 →</button><button id="reset">回到起点</button></div>
+<div id="readout" class="sr" aria-live="polite"></div></div>
+<div class="paths" role="group" aria-label="选择第一步"><button data-start="koi" aria-pressed="true"><small>先合锦鲤灯</small><span id="kt">—</span><b></b></button>
+<button data-start="conch" aria-pressed="false"><small>先合海螺</small><span id="ct">—</span><b></b></button></div>
+<p class="why" id="why"></p>
+<noscript>启用 JavaScript 可逐步复盘。西港先合锦鲤灯需 12 步，先合海螺需 11 步。东港两种选择都可用 10 步完成全部委托。</noscript>
+</section>
+
+<section id="checks"><p class="kicker">02　 /　故障验证</p>
+<h2>通过了测试，为什么仍会点错格子？</h2>
+<p class="measure">在原生客户端里故意改错一处，再运行同一套检查。首轮检出了 23 个预设错误中的 21 个。漏掉的两个，都来自测试本身的假设。</p>
+<div class="defects"><article><span class="tag">U06　 /　点击错位</span>
+<h3>测试和程序用了同一张错误地图</h3>
+<p>把七个格子的编号整体错开一格。首轮测试直接读取游戏的命中区域再点击，当然还能选中它。</p>
+<p>改用画布上独立约定的坐标，检查七个格子的中心和边缘内侧。错版在第一格就触发失败。</p></article>
+<article><span class="tag">R01　 /　固定答案</span>
+<h3>永远回答「第二单」也能过关</h3>
+<p>常规航程里，会被合成耗尽的订单物品只出现在第二单。把订单号写死，七条航线仍然能通过。</p>
+<p>单独加入一个假设场景，第一单前备有两盏方灯和一枚海螺。此时合掉方灯，应该提示第一单。这个场景不计入可达状态。</p></article></div>
+<div class="comparison"><div><strong>21 <span>/ 23</span></strong><small>首轮检出</small></div><div><strong>23 <span>/ 23</span></strong><small>补测后检出</small></div><div><strong>0 <span>/ 2</span></strong><small>等价改写误报</small></div></div>
+<details class="ledger"><summary>逐项查看 23 个故障和 2 个等价对照</summary><div id="matrix" aria-label="故障验证结果"></div></details>
+<p class="small">两次使用相同的已知故障，补测结果只说明新增用例覆盖了这两个盲点。无法据此估算未知故障的检出率。</p>
+</section>
+<section id="research"><p class="kicker">03　 /　复现方法</p>
+<h2>用三种实现核对同一笔账</h2>
+<p class="measure">网页 JavaScript 生成操作结果，Godot 的 GDScript 重新实现规则，Python 则只数材料库存，用反向最短路核对最少步数和最少预警数。</p>
+<div class="tally"><div><strong>3,454</strong><small>可达状态，忽略空格位置</small></div><div><strong>6,858</strong><small>第一组测试布局</small></div><div><strong>857,250</strong><small>逐项输入对照</small></div><div><strong>838</strong><small>原生场景检查</small></div></div>
+<p class="small">每个状态取原布局和一份带种子的重排，相同时只保留一个。每份测试 125 种输入，合计 106,508 次合法，750,742 次非法。更换种子又独立核对了 6,861 份布局。未穷举所有排列，也没有把脚本表现当作玩家表现。</p>
+<details class="ledger"><summary>离线启动和重新运行测试</summary>
+<p>下载并解压源码，用 Godot 4.6 标准版导入 <code>native/project.godot</code>，按 F5 开始。按 L 可切换中英文。声音默认关闭，按 M 开启。复现评测另需 Node 24 和 Python 3.11，安装后可离线运行。</p>
+<pre>godot --path native
+python evaluation/run.py --godot godot --mutations --out check.json</pre>
+<p>首组种子为 281226，第二组为 94171。逐轮生成参考结果，故障只注入临时副本。源码保留首次及补测版本的验证逻辑。</p>
+</details>
+<div class="cta"><a href="twin-harbours.zip" download class="play">完整源码与测试 ↓</a><a href="result.json">逐项记录 ↗</a><a href="second-layouts.json">第二组布局 ↗</a></div>
+</section></main>
+<footer><p>项目发起者提出保留七格、合成前说明受影响订单、由玩家决定。AI 协助代码、素材与评测。</p><a href="../">返回灯潮航线 ↑</a></footer>
+<script type="module" src="harbour.js"></script></html>
