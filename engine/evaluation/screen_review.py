@@ -134,6 +134,10 @@ def tune(rows,field):
   return (c['fp']+c['fn'],c['fp'],-t)
  return min(FRACTIONS,key=penalty)
 def evaluate(out,folder,receipts):
+ expected={p+'/'+k for p in PROFILES for k in ['original','repeat']+[v[0] for v in EDITS]}
+ if set(receipts)!=expected or any(not v['checks'] for v in receipts.values()):
+  raise ValueError('Incomplete run log.')
+ hashes={key:{name:sha(folder/key/(name+'.png')) for name in FRAMES} for key in sorted(receipts)}
  samples={profile:[sample(folder,profile,k)for k,*_ in EDITS] for profile in PROFILES}
  repeat={profile:sample(folder,profile,'repeat')for profile in PROFILES}
  train=[row for row in samples['wide']if row['id'] in CALIBRATION]
@@ -148,7 +152,7 @@ def evaluate(out,folder,receipts):
  for p,rr in samples.items():
   print(p,[(r['id'],round(100*r['focus'],3),r['zone'],r['peak'])for r in rr],flush=True)
  proof=dict(schema="TwinHarbours-Screen-1",initial=CALIBRATION,trial=TRIAL,logicalSize=[1440,900],
-  pixel=PIXEL_LIMIT,grid=FRACTIONS,limits=thresholds,profiles=PROFILES,shots=FRAMES,runs=receipts,framesPerRun=len(FRAMES),
+  pixel=PIXEL_LIMIT,grid=FRACTIONS,limits=thresholds,profiles=PROFILES,shots=FRAMES,runs=receipts,pngSHA256=hashes,framesPerRun=len(FRAMES),
   samples=samples,repeat=repeat,summary=summary,labels={tag:label for tag,label,_,_ in EDITS},
   camera={'backend':'OpenGL 3.3 compatibility','motion':False,'timeStep':'1/24 s','language':'wide zh, compact en. Last capture switches language.'},
   renderer='Godot 4.6',library=PIL_VERSION,system=platform.system())
