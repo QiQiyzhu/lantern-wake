@@ -13,7 +13,7 @@ export const canDeliver=s=>!done(s)&&orders[s.sent].every(x=>s.board.includes(x)
 export const spaces=s=>s.board.filter(x=>!x).length;
 export function sailing(s,lane){
   if(!s.sent||done(s)||s.pier[lane]>=4)return null;
-  return packs[+routes[s.id][lane*4+s.pier[lane]]];
+  return packs[+(s.schedule??routes[s.id])[lane*4+s.pier[lane]]];
 }
 export function isFairWind(s,lane){return !!sailing(s,lane)?.some(x=>s.board.includes(x))}
 export function openFair(id=0,capacity=7){
@@ -72,7 +72,7 @@ export function manifest(s){
   const add=(arr,x)=>{if(x)arr[+(x>4)]+=material(x)};
   s.board.forEach(x=>add(bag,x));
   for(let j=0;j<s.sent;j++)orders[j].forEach(x=>add(delivered,x));
-  for(const lane of [0,1])for(let i=s.pier[lane];i<4;i++)packs[+routes[s.id][4*lane+i]].forEach(x=>add(sea,x));
+  for(const lane of [0,1])for(let i=s.pier[lane];i<4;i++)packs[+(s.schedule??routes[s.id])[4*lane+i]].forEach(x=>add(sea,x));
   return {bag,delivered,sea,total:bag.map((x,j)=>x+delivered[j]+sea[j])};
 }
 export function replayFair(id,history){
@@ -83,13 +83,24 @@ export function replayFair(id,history){
 }
 // Directed graph including recoverable over-merges. A reverse 0/1 shortest
 // path pass marks every reachable state that can still complete all orders.
-export function fairGraph(id,capacity=7,allowSplit=true){
+// A workshop schedule may change order but never the cargo of either pier.
+export function validSchedule(id,code){
+  if(!Number.isInteger(id)||id<0||id>=routes.length||typeof code!=='string'||!/^\d{8}$/.test(code))return false;
+  const bag=(s,i)=>s.slice(i,i+4).split('').sort().join('');
+  return [0,4].every(i=>bag(code,i)===bag(routes[id],i));
+}
+export function fairGraph(id,capacity=7,allowSplit=true,schedule=null){
   const states=[],keys=new Map(),back=[],edges=[];
   function intern(s){
     const k=keyOf(s);if(keys.has(k))return keys.get(k);
     const j=states.length;keys.set(k,j);states.push(s);back.push([]);edges.push([]);return j;
   }
-  intern(openFair(id,capacity));
+  const start=openFair(id,capacity);
+  if(schedule!==null){
+    if(!validSchedule(id,schedule))throw Error('Cargo does not match the selected piers');
+    start.schedule=schedule;
+  }
+  intern(start);
   for(let i=0;i<states.length;i++){
     const s=states[i];
     for(const a of decisions(s,allowSplit)){

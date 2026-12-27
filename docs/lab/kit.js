@@ -62,6 +62,7 @@ async function asset(name){
 }
 export async function loadData(scope){
   if(scope==='light')return;
+  if(scope==='shipments'){state.shipments??=await asset('shipments');return}
   state.score??=await asset('scorecard');
   if(scope==='score')return;
   state.pairs??=expand(await asset('paired'));

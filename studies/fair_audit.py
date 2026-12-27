@@ -69,7 +69,7 @@ def audit(deck,cap,split):
             continue
         seen.add(q)
         queue.extend(reverse[q]-seen)
-    return dict(states=len(best),edges=edges,stuck=len(set(best)-seen),optimum=best[END])
+    return dict(states=len(best),edges=edges,stuck=len(set(best)-seen),optimum=best.get(END))
 
 if __name__=='__main__':
     source=Path(__file__).resolve().parent/'..'/'docs'/'data'/'fair.json'

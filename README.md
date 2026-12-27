@@ -8,9 +8,9 @@
 
 ![同一版海图固定随机种子，替换第一步](preview/one-move.webp)
 
-**LW 1.3.2** · 主线与研究工具均可离线重放。立体推演使用 Three.js 0.188.0，随包保留 [MIT 许可](docs/helm/LICENSE.txt)。不支持 WebGL 2 时保留二维推演和接手操作。
+**LW 1.4.0** · 主线与研究工具均可离线重放。立体推演使用 Three.js 0.188.0，随包保留 [MIT 许可](docs/helm/LICENSE.txt)。不支持 WebGL 2 时保留二维推演和接手操作。
 
-[64 秒产品演示](https://qiqiyzhu.github.io/lantern-wake/lab/#tour) · [造灯铺的一个选择](https://qiqiyzhu.github.io/lantern-wake/#choice) · [合成前的订单提示如何验证](https://qiqiyzhu.github.io/lantern-wake/study/#choice)
+[第三班换船实验](https://qiqiyzhu.github.io/lantern-wake/lab/#dispatch) · [64 秒产品演示](https://qiqiyzhu.github.io/lantern-wake/lab/#tour) · [造灯铺的一个选择](https://qiqiyzhu.github.io/lantern-wake/#choice) · [合成前的订单提示如何验证](https://qiqiyzhu.github.io/lantern-wake/study/#choice)
 
 [珍珠与解锁](https://qiqiyzhu.github.io/lantern-wake/lab/#pearl)可以改宝箱奖励和尾迹门槛，对照逐局计分与存档余额，再从任意一次入账跳回录像。[下载 Excel 数值表](https://qiqiyzhu.github.io/lantern-wake/data/balance.xlsx)，可修改撞击、奖励和订单参数，并用固定模拟记录检查结果。
 
@@ -86,7 +86,7 @@ Use Node.js 24, run `node studies/serve.js 4328` and open [the English game](htt
 
 游戏结算区同时显示本局得分、该关最高和累计余额。主线只加上超过旧纪录的部分。多次通关仍可提高星级和最少步数。每日挑战不增加主线珍珠。
 
-在 `/lab/#pearl` 里先比较「宝箱加一」与「门槛减一」，点开某一份模拟存档，选第 13 次尝试，再从余额回看对局。Excel 数值表也能从这里下载。表内原始计分数据来自 LW 1.2，1.3 没有改动关卡和计分标准。发布版的星蓝解锁仍为 45，宝箱仍为 5 颗。模拟结论只用于确定下一次试玩要比较的方案。
+在 `/lab/#pearl` 里先比较「宝箱加一」与「门槛减一」，点开某一份模拟存档，选第 13 次尝试，再从余额回看对局。Excel 数值表也能从这里下载。表内原始计分数据来自 LW 1.2，至 1.4 均未改动关卡和计分标准。发布版的星蓝解锁仍为 45，宝箱仍为 5 颗。模拟结论只用于确定下一次试玩要比较的方案。
 
 ## 一手之差
 
@@ -136,3 +136,14 @@ python studies/hints_audit.py
 脚本不代表玩家。没有实际用户量、留存、商业转化、生产服务承载或第三方认证数据。独立分流计算与关卡模拟是两种不同设计，严禁把两次关联的结果当作独立样本。地图和航迹完全在浏览器处理。对局分享只传递显式规则与操作序列。试玩邀请链接另含随机编号及分组。已保存的评审自由文本可能含用户输入，导出前需检查。
 
 素材与实现采用 AI 辅助。字体子集与图标各遵守 docs/assets 内的许可。静态版本不提供账户、远程存储、云同步或多人共编。
+
+## 换船实验 LF-S1
+
+在 `/lab/#dispatch` 复查第三班。西渡只交换一对船次，原本全程可解的班表仍能在 19 步完成，却出现 45 个无法继续交单的局面。选择“同局复测”保留进入死局之前和当时的八次操作，再看恢复后的最短路线。
+
+[数据、约束与推导](studies/DISPATCH.md) 说明如何分别用 Python 和游戏引擎复算 3,312 份排班。两种检查不依赖网络或数据库。可选的线性规划例子使用 SciPy / HiGHS。网页的提示与试排不依赖该求解器。
+
+```sh
+python studies/dispatch.py
+node studies/dispatch.js
+```

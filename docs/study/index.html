@@ -21,7 +21,7 @@
    <figure class="cover"><img src="../assets/hero.webp" alt="红帆船、海灯与跃出海面的鲸" width="1672" height="941"></figure>
   </div>
   <div class="contents"><nav class="wrap" aria-label="文章目录">
-    <a href="#case">转败样本</a><a href="#diverge">单步干预</a><a href="#product">产品设计</a><a href="#payout">珍珠入账</a><a href="#benchmark">评测方案</a><a href="#factor">单关拆解</a><a href="#model">风险模型</a><a href="#festival">合成活动</a><a href="#choice">订单预警</a><a href="#coach">提示路线</a><a href="#release">发布与复现</a><a href="#performance">绘制性能</a>
+    <a href="#case">转败样本</a><a href="#diverge">单步干预</a><a href="#product">产品设计</a><a href="#payout">珍珠入账</a><a href="#benchmark">评测方案</a><a href="#factor">单关拆解</a><a href="#model">风险模型</a><a href="#festival">合成活动</a><a href="#choice">订单预警</a><a href="#coach">提示路线</a><a href="#dispatch">到货排班</a><a href="#release">发布与复现</a><a href="#performance">绘制性能</a>
   </nav></div>
   <div class="wrap story">
    <section id="case">
@@ -158,6 +158,20 @@
     <div class="finding"><b>本轮决定</b><p>采用七格与可拆分规则。两格渡口加七格操作区，手机上正好一块九宫格。七班一共 3,454 个可达局面，都能继续走到结局。再加一格也能避免卡死，但会占掉一个渡口的位置。</p></div>
     <div class="links"><a class="primary" href="../#fair">打开造灯铺</a><a href="../data/fair.json" download>56 组配置与最短解</a></div>
    </section>
+   <section id="dispatch">
+    <div class="ch">06B　到货排班 · LF-S1</div>
+    <h2>只换两艘船，为什么又会卡住？</h2>
+    <p>第三班正式的西渡按 P6、P9、P8、P7 的顺序到货。只交换后两艘，货物总量不变，从开局走最短路线也仍是 19 步。变化发生在另一条路线。</p>
+    <div class="grid-table"><table><thead><tr><th>西渡船次</th><th>可达局面</th><th>无解局面</th><th>最短步数</th></tr></thead>
+    <tbody><tr><td>正式排班 6987</td><td>436</td><td>0</td><td>19</td></tr><tr><td>试排 6978</td><td>394</td><td>45</td><td>19</td></tr></tbody></table></div>
+    <p>两边都先走东渡。第 8 次操作收下东渡最后一船时，台面物品和位置完全相同，已用 7 步。此时试排局面再也交不齐三单，换回正式西渡顺序后还能用 14 步完成。保留前八次操作总计 21 步，比从开局重选路线多 2 步。</p>
+    <div class="links"><a class="primary" href="../lab/#dispatch">亲手调换两艘船</a><a href="../lab/#dispatch?shift=3&amp;seq=69785849&amp;target=19&amp;view=repair&amp;step=8">查看同局复测</a></div>
+    <h3>先验收所有岔路，再找改动最少的排班</h3>
+    <p>固定七格、可拆分，每个班次各在两座码头内重排四艘船。同货号不重复计数。七班共有 3,312 种不同排法，2,934 种从任一可达局面都能完成，324 种能通关但可能走进死局，54 种从开局就无解。只有第 3、7 班出现后两类情况。</p>
+    <p>新版工具根据目标步数过滤全程可解的排班，再按相邻两船的交换次数排序。第 3 班有 184 种排班全程可解且最短恰好 19 步，试排 6978 只需一次交换就能恢复，且只有一种这样的修复。</p>
+    <p class="secondary">枚举没有假定玩家等概率选择路线。无解只考虑继续操作，不含撤回和重开。按排班分别计数，同一库存可能在多种排班中出现。复算包中的 Python 代码与实际游戏引擎逐一核对所有排法，并用可选的线性规划模型复核七个正式班次。</p>
+    <div class="links"><a href="../data/shipments.json" download>排班结果 JSON</a><a href="../data/research-kit.zip" download>复算包</a></div>
+   </section>
    <section id="release">
     <div class="ch">07　实现与交付</div><h2>从一次点击到一份评审</h2>
     <div class="architecture"><div><b>游戏</b><span>操作序列 + 海图</span></div><i>→</i><div><b>共享规则</b><span>校验、重放、搜索</span></div><i>→</i><div><b>潮镜</b><span>比较、实验、导出</span></div></div>
@@ -208,6 +222,8 @@ node studies/hints.js
 python studies/hints_audit.py
 node studies/mutation.js
 python studies/motion.py
+python studies/dispatch.py
+node studies/dispatch.js
 node studies/features.js | python studies/fit.py</code></pre>
     <div class="links"><a class="primary" href="../data/research-kit.zip" download>下载研究包</a><a class="border" href="../lab/#ab">独立分流工具</a></div>
     <h3>上线边界与下一轮验证</h3>
@@ -222,6 +238,6 @@ node studies/features.js | python studies/fit.py</code></pre>
   </div>
  </article>
 </main>
-<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.3.2</span></footer>
+<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.4.0</span></footer>
 <script type="module" src="./notes.js"></script>
 </body></html>
