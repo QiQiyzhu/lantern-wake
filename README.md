@@ -4,11 +4,13 @@
 
 **[立即试玩](https://qiqiyzhu.github.io/lantern-wake/)　[一手之差 · 3D 航路推演](https://qiqiyzhu.github.io/lantern-wake/helm/)　[打开分析台](https://qiqiyzhu.github.io/lantern-wake/lab/)　[34 秒同屏录像](https://qiqiyzhu.github.io/lantern-wake/tales/)　[交互式复盘](https://qiqiyzhu.github.io/lantern-wake/study/)　[下载复现实验](https://qiqiyzhu.github.io/lantern-wake/data/research-kit.zip)**
 
+[两步交单 · 轻量试玩](https://qiqiyzhu.github.io/lantern-wake/play/)　[试玩工坊 · 编辑与导出](https://qiqiyzhu.github.io/lantern-wake/studio/)　[四条航路复盘](https://qiqiyzhu.github.io/lantern-wake/play/#proof)
+
 ![红帆船在海灯之间寻找返航的路线](preview/lantern-wake.webp)
 
 ![同一版海图固定随机种子，替换第一步](preview/one-move.webp)
 
-**LW 1.5.0** · 主线与研究工具均可离线重放。立体推演使用 Three.js 0.188.0，随包保留 [MIT 许可](docs/helm/LICENSE.txt)。不支持 WebGL 2 时保留二维推演和接手操作。
+**LW 1.6.0** · 主线与研究工具均可离线重放。立体推演使用 Three.js 0.188.0，随包保留 [MIT 许可](docs/helm/LICENSE.txt)。不支持 WebGL 2 时保留二维推演和接手操作。
 
 [雾港试航](https://qiqiyzhu.github.io/lantern-wake/fog/) · [接手一次 Codex 实录](https://qiqiyzhu.github.io/lantern-wake/fog/#pilot) · [看 30 秒短片](https://qiqiyzhu.github.io/lantern-wake/fog/#film) · [13,032 局规划实验](https://qiqiyzhu.github.io/lantern-wake/fog/#report) · [复算方法](studies/FOG.md)
 
@@ -74,7 +76,7 @@ Use Node.js 24, run `node studies/serve.js 4328` and open [the English game](htt
 
 ## 本地运行
 
-完整版使用 Node.js 24。在本目录执行 `node studies/serve.js 4328`，打开 `http://127.0.0.1:4328/`、`/lab/`、`/study/`、`/helm/`、`/tales/` 或 `/fog/`。停止时在终端按 Ctrl+C。支持任何能正确返回 ES 模块 MIME 的静态服务器。可直接部署 docs，子目录保留尾斜杠和对应的 index.html。
+完整版使用 Node.js 24。在本目录执行 `node studies/serve.js 4328`，打开 `http://127.0.0.1:4328/`、`/lab/`、`/study/`、`/helm/`、`/tales/`、`/fog/`、`/play/` 或 `/studio/`。停止时在终端按 Ctrl+C。支持任何能正确返回 ES 模块 MIME 的静态服务器。可直接部署 docs，子目录保留尾斜杠和对应的 index.html。
 
 研究包不含页面与媒体，只含重跑实验所需的最小目录。无需启动服务器。
 
@@ -159,3 +161,11 @@ node studies/dispatch.js
 同一份可见货物，换一下雾中还没到港的船序，最优的第一手就会反过来。两道可交互的问题、逐步重放和随时接手都在 `/fog/`。`/fog/#en/start` 切换到英文。独立游戏内记录和研究台不受试航影响。
 
 共 3,258 份可解排班、4 种信息条件、13,032 局规则规划。`node studies/fog.js` 逐份复核选择。`python studies/fog_audit.py` 用独立计数表示复算每一局。另附一次 Codex 通过文本选择动作的单局记录。每次输入都能同游戏引擎逐项核对。浏览器只重放记录，无须模型服务。
+
+## 两步交单与试玩工坊 LF-D1
+
+[守塔人的委托](https://qiqiyzhu.github.io/lantern-wake/play/) · [四条完整路线](https://qiqiyzhu.github.io/lantern-wake/play/#proof) · [潮镜试玩工坊](https://qiqiyzhu.github.io/lantern-wake/studio/) · [设计与交付记录](studies/CREATIVE.md)
+
+七格、同一订单，为什么先合锦鲤灯有时会多花一步，有时却没有影响？先自己交单，再逐步重放第三班的两种船序。`node studies/dock_pairs.js` 枚举 575 个触发提醒的选择，`python studies/dock_audit.py` 用独立算法逐一复核。548 组中，23 组有不同的码头进度，3 组会改变该手的额外步数。
+
+在工坊修改双语开场，复核十二条动作序列、两种语言和四种首屏尺寸。验收后可下载独立 HTML 与对应记录，接手方可在本机核对文件是否一致。完整版也可执行 `node studies/playable.js fair-en.html en 1 question` 导出预设。独立试玩没有外部数据上报或渠道 SDK。

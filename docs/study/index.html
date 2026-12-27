@@ -21,7 +21,7 @@
    <figure class="cover"><img src="../assets/hero.webp" alt="红帆船、海灯与跃出海面的鲸" width="1672" height="941"></figure>
   </div>
   <div class="contents"><nav class="wrap" aria-label="文章目录">
-    <a href="#case">转败样本</a><a href="#diverge">单步干预</a><a href="#product">产品设计</a><a href="#payout">珍珠入账</a><a href="#benchmark">评测方案</a><a href="#factor">单关拆解</a><a href="#model">风险模型</a><a href="#festival">合成活动</a><a href="#choice">订单预警</a><a href="#coach">提示路线</a><a href="#dispatch">到货排班</a><a href="#fog">雾港试航</a><a href="#release">发布与复现</a><a href="#performance">绘制性能</a>
+    <a href="#case">转败样本</a><a href="#diverge">单步干预</a><a href="#product">产品设计</a><a href="#payout">珍珠入账</a><a href="#benchmark">评测方案</a><a href="#factor">单关拆解</a><a href="#model">风险模型</a><a href="#festival">合成活动</a><a href="#choice">订单预警</a><a href="#coach">提示路线</a><a href="#dispatch">到货排班</a><a href="#fog">雾港试航</a><a href="#docks">七格短试玩</a><a href="#release">发布与复现</a><a href="#performance">绘制性能</a>
   </nav></div>
   <div class="wrap story">
    <section id="case">
@@ -172,6 +172,15 @@
     <p class="secondary">枚举没有假定玩家等概率选择路线。无解只考虑继续操作，不含撤回和重开。按排班分别计数，同一库存可能在多种排班中出现。复算包中的 Python 代码与实际游戏引擎逐一核对所有排法，并用可选的线性规划模型复核七个正式班次。</p>
     <div class="links"><a href="../data/shipments.json" download>排班结果 JSON</a><a href="../data/research-kit.zip" download>复算包</a></div>
    </section>
+   <section id="docks">
+    <div class="ch">LF-D1 · 七格短试玩</div>
+    <h2>桌上看起来一样，为什么不能一律禁止合成？</h2>
+    <p>第三班的第 11 次操作换个码头卸货。下一次操作完成后，七格工作台、委托与已经花费的步数都一样。两对物品中，先合海螺有了风铃，第 2 单马上能交。先合锦鲤灯则得再备一盏。</p>
+    <div class="links"><a href="../play/">亲手试一次</a><a href="../play/#proof">逐步看四条路线</a><a href="../studio/">在潮镜里编辑和导出</a></div>
+    <p>从这个台面算到全部交付，东渡已空时，先合锦鲤灯的最少步数从 11 变为 12。东渡还有一船时，留着楼阁灯也可以接货再做锦鲤灯，两种开局都能在 10 步内完成。短试玩只允许合成、拆回楼阁灯和交单。完整复盘放开进货限制。</p>
+    <p>七班里共有 575 种合成会用尽某笔待交订单的材料。固定班次、当前订单、物品数量和合成种类，得到 548 组。23 组对应不止一种到船进度，其中 3 组的最少额外步数会改变。这里展示的是其中一组。</p>
+    <p class="secondary">用 studies/dock_pairs.js 枚举，由 studies/dock_audit.py 用物品计数与独立最短路复核。该结果用于检查规则，无法预测玩家行为。试玩工坊按 2 MB 内部预算打包，检查两种语言的首屏布局和两组交单路径。没有连接广告 SDK 或上报事件。</p>
+   </section>
    <section id="fog">
     <div class="ch">LF-F1 · 雾港试航</div>
     <h2>给出建议之前，要看多远？</h2>
@@ -247,6 +256,6 @@ node studies/features.js | python studies/fit.py</code></pre>
   </div>
  </article>
 </main>
-<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.5.0</span></footer>
+<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.6.0</span></footer>
 <script type="module" src="./notes.js"></script>
 </body></html>

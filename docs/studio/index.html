@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8faf9">
+<meta name="description" content="借《灯潮航线》的真实规则制作可离线打开的短试玩。修改标题、切换局面，在手机尺寸下预览、验收并导出。">
+<meta name="referrer" content="no-referrer">
+<title>试玩工坊 · 潮镜</title>
+<link rel="icon" href="../assets/lens.svg">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<a class="skip" href="#title">跳到标题编辑</a>
+<header><div class="mast shell">
+  <div class="crumbs"><a class="brand" href="../lab/" title="返回潮镜分析台"><img src="../assets/lens.svg" alt=""><b>潮镜</b></a><i></i><h1>试玩工坊</h1></div>
+  <div class="actions">
+    <button class="quiet" type="button" data-cmd="guide" aria-label="查看使用说明"><span data-i="CircleHelp"></span><span class="long">说明</span></button>
+    <button class="quiet" type="button" data-cmd="import" aria-label="导入工程"><span data-i="FileUp"></span><span class="importLong">导入工程</span></button>
+    <button class="line" type="button" data-cmd="save"><span data-i="Save"></span><span>保存<span class="long">工程</span></span></button>
+    <button class="primary" type="button" data-cmd="download"><span data-i="Download"></span><span>导出<span class="long">试玩</span></span></button>
+  </div>
+</div></header>
+<main class="shell" id="main">
+  <div class="mainbar"><div class="workName"><img src="../assets/wake.svg" alt=""><h2>守塔人的委托</h2><span class="minor">造灯铺</span></div>
+    <div class="sync"><span id="persist" role="status">正在打开工程</span><span class="sep"></span><a href="../play/" target="_blank" rel="noopener noreferrer" title="打开游戏原始版本"><span data-i="CirclePlay"></span>原版试玩</a></div>
+  </div>
+  <nav class="compact" aria-label="工坊区块"><button type="button" data-go="control">编辑</button><button type="button" data-go="preview" aria-current="page">预览</button><button type="button" data-go="checks">验收</button></nav>
+  <div class="layout" id="layout" data-active="preview">
+   <section id="control" class="panel editor" aria-labelledby="editTitle">
+     <div class="bar"><h3 id="editTitle">开场设计</h3><button type="button" class="plainText" data-cmd="undo" id="undo" disabled><span data-i="Undo2"></span>撤销修改</button></div>
+     <div class="entry">
+       <div class="row"><span class="label" id="language">内容语言</span>
+        <div class="segment" role="group" aria-labelledby="language">
+          <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+       </div>
+       <div class="field"><div class="row"><label for="title">开场标题</label><span id="nTitle" class="number"></span></div>
+         <input id="title" type="text" autocomplete="off" maxlength="90" spellcheck="false" aria-describedby="nTitle">
+         <div class="presets"><button type="button" data-preset="goal">强调目标</button><button type="button" data-preset="question">提出问题</button></div>
+       </div>
+       <div class="field"><div class="row"><label for="hint">第一步提示</label><span id="nHint" class="number"></span></div>
+         <textarea id="hint" autocomplete="off" rows="2" maxlength="135" spellcheck="false" aria-describedby="nHint"></textarea>
+         <div id="issue" role="alert" hidden></div>
+       </div>
+     </div>
+     <div class="entry scene">
+        <div class="bar"><h4 id="decks">到船顺序</h4><button class="plainText" type="button" data-cmd="why"><span data-i="Info"></span>有什么区别</button></div>
+        <div class="sources" role="group" aria-labelledby="decks">
+         <button type="button" data-scene="0" aria-pressed="true"><span><b>西渡 3 船</b><small>东渡已卸完</small></span><span class="fleet" aria-hidden="true"></span></button>
+         <button type="button" data-scene="1" aria-pressed="false"><span><b>西渡 2 船</b><small>东渡余 1 船</small></span><span class="fleet" aria-hidden="true"></span></button>
+        </div>
+        <p id="sceneNote"></p>
+     </div>
+     <div class="entry bottom"><button class="soft" type="button" data-cmd="defaults"><span data-i="RotateCcw"></span>恢复当前语言的默认文案</button></div>
+   </section>
+   <section id="preview" class="stage" aria-label="可操作的试玩预览">
+     <div class="pophead"><span>守塔人的委托 · 试玩预览</span><button type="button" aria-label="关闭放大试玩" class="btnicon" data-cmd="shut"><span data-i="X"></span></button></div>
+     <div class="stagebar">
+       <span class="stageLabel">实时预览</span>
+       <div class="devicebar" role="group" aria-label="画布尺寸">
+         <button type="button" aria-label="竖屏，自适应尺寸" data-view="portrait" aria-pressed="true"><i></i>竖屏</button>
+         <button type="button" aria-label="横屏 844 乘 390" data-view="wide"><i></i>横屏</button>
+         <button type="button" aria-label="小屏 320 乘 568" data-view="small"><i></i>小屏</button>
+       </div>
+       <button type="button" class="btnicon" title="重新试玩" aria-label="重新试玩" data-cmd="retry"><span data-i="RefreshCw"></span></button>
+     </div>
+     <div class="canvas" id="canvas">
+       <div class="holder" id="holder"></div>
+       <div class="cover" id="cover" role="status">正在准备图集与规则</div>
+     </div>
+     <div class="stagefoot">
+       <span id="dimensions">390 × 844</span><span id="ratio"></span>
+       <button type="button" class="plainText" data-cmd="expand"><span data-i="Maximize"></span>放大试玩</button>
+     </div>
+   </section>
+   <aside id="checks" class="stack">
+     <section class="panel preflight">
+       <div class="bar"><h3>交付检查</h3><span id="gate" class="pill">待检查</span></div>
+       <div class="budget">
+         <div class="row"><span class="sub">独立文件</span><span class="metric"><b id="size">—</b> / 2 MB</span></div>
+         <progress id="barBytes" max="2000000" value="0" aria-label="文件大小"></progress>
+       </div>
+       <div class="results" id="qa" aria-live="polite"></div>
+       <button type="button" id="review" class="primary full" data-cmd="review" disabled><span data-i="ListChecks"></span>运行检查</button>
+       <p class="note" id="gateHint">编辑后，旧的检查结果会失效。</p>
+       <div id="proofline" hidden><button type="button" data-cmd="receipt" class="plainText" hidden><span data-i="ClipboardCheck"></span>下载验收记录</button><button type="button" class="plainText" data-cmd="paircheck" hidden>核对文件</button></div>
+     </section>
+     <section class="panel livePanel">
+       <div class="bar"><h3>本次试玩</h3><button class="plainText" data-cmd="events" type="button">操作记录</button></div>
+       <div class="stats" id="metrics"></div>
+       <div id="last" class="last"></div>
+     </section>
+     <button type="button" class="learn" data-cmd="test"><span data-i="GitCompare"></span><span><b>怎样对比两种开场？</b><small>查看测试方法和记录口径</small></span></button>
+   </aside>
+  </div>
+</main>
+<input type="file" id="file" hidden accept=".json,application/json">
+<div id="toaster" role="status" hidden></div>
+<div id="yard" aria-hidden="true" inert></div>
+<dialog id="dialog" aria-labelledby="dialogtitle"></dialog>
+<noscript>请使用启用 JavaScript 的浏览器打开这个页面。</noscript>
+<script type="module" src="studio.js"></script>
+</body>
+</html>

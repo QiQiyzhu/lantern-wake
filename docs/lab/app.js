@@ -21,7 +21,7 @@ const nav=()=>sets.map(([h,items])=>`<div class="nav-group"><h2>${h}</h2>${items
 rail.innerHTML=`<div class="brand"><a href="#overview"><img src="../assets/lens.svg" alt=""><span>潮镜<small>TideLens</small></span></a>${ib('menu','X','关闭导航')}</div>
  <div class="project-wrap"><a class="project" href="../"><img src="../assets/wake.svg" alt=""><span>灯潮航线<small>Lantern Wake</small></span>${I('Gamepad2',20)}</a></div>
  <nav aria-label="模块导航">${nav()}</nav>
- <div class="rail-bottom"><a data-pane="tour" href="#tour">${I('CirclePlay',18)}产品演示</a><a href="../study/">${I('BookOpenText',18)}开发手记</a><button data-a="help">${I('CircleHelp',18)}使用与数据说明</button><span class="version">TideLens 1.4 · LW-01</span></div>`;
+ <div class="rail-bottom"><a href="../studio/">${I('MonitorPlay',18)}试玩工坊</a><a data-pane="tour" href="#tour">${I('CirclePlay',18)}产品演示</a><a href="../study/">${I('BookOpenText',18)}开发手记</a><button data-a="help">${I('CircleHelp',18)}使用与数据说明</button><span class="version">TideLens 1.6 · LW-01</span></div>`;
 let current=null,screen='',revision=0;
 function updateCount(){
   const v=getStore(keys.issues);$('#noteCounter').textContent=Array.isArray(v)&&v.length?v.length:'';
