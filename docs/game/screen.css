@@ -671,3 +671,4 @@ body:not(.reduced) .fair-finish .fair-pic{animation:whale-arrival 1.1s cubic-bez
 .fair-delta.more strong{color:#ffc392}.fair-confirm small{display:block;padding:9px 0 1.28rem;font-size:.77rem;color:#a2c6cb;line-height:1.48}
 .fair-options{gap:11px}.fair-options button{flex:1 1 50%;min-height:44px;padding:.7rem .38rem;font-size:.95rem}
 @media(max-height:480px){.fair-confirm{padding:14px 20px}.fair-preview{width:54%;margin:auto}.fair-confirm h3{margin:.3rem 0;font-size:1.12rem}.fair-confirm p{margin:.4rem 0}.fair-confirm small{padding:5px 0 10px}.fair-delta{padding:6px}}
+.fog-entry{margin:13px auto 0;text-align:center}.fog-entry a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:5px 8px;color:var(--sea);font-size:.9rem}.fog-entry a:hover{text-decoration:underline}

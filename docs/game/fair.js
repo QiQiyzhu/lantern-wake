@@ -125,7 +125,7 @@ export function installFair({modal,dialog,opts,t,pair,sound,saveOptions}){
       t('合成、拆分、交付、普通靠岸各计一步。点选二级以上的成品，可消耗一个空格拆出两个低阶物品。','Merging, splitting, delivery and regular docking each cost a move. Select an upgraded piece and use an empty space to split it into two.'),
       t('合成会用完待交物品时，可先看受影响的委托和最少步数变化，再决定是否合成。保留不计步。','Before using the last items needed for an order, preview the remaining cost. Keeping the pair is free.'),
       t('每天轮换一套供货顺序，旧班次可以接着玩。七套都可以自由选，没有倒计时。提示先选最省步数的路线，步数相同则优先少触发订单提醒。','Seven schedules rotate daily. Resume or choose any route with no time limit. Hints minimise moves, then order alerts.')
-    ].map((r,j)=>`<p><b>0${j+1}</b>${r}</p>`).join('')}</div>${act('back','ArrowLeftRight',t('回到造灯铺','Back to the fair'),'primary')}</div>`;
+    ].map((r,j)=>`<p><b>0${j+1}</b>${r}</p>`).join('')}</div>${act('back','ArrowLeftRight',t('回到造灯铺','Back to the fair'),'primary')}<p class="fog-entry"><a href="./fog/${t('','#en/start')}" rel="noopener" target="_blank">${I('Wind',17)} ${t('雾港试航 · 猜猜先卸哪一船','Fog Harbor · Which boat comes first?')} ${I('ExternalLink',14)}</a></p></div>`;
   }
   function routes(){
     host().innerHTML=`<div class="fair-book"><h3>${t('选择补给班次','Choose a supply route')}</h3>

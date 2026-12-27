@@ -8,11 +8,15 @@
 
 ![同一版海图固定随机种子，替换第一步](preview/one-move.webp)
 
-**LW 1.4.0** · 主线与研究工具均可离线重放。立体推演使用 Three.js 0.188.0，随包保留 [MIT 许可](docs/helm/LICENSE.txt)。不支持 WebGL 2 时保留二维推演和接手操作。
+**LW 1.5.0** · 主线与研究工具均可离线重放。立体推演使用 Three.js 0.188.0，随包保留 [MIT 许可](docs/helm/LICENSE.txt)。不支持 WebGL 2 时保留二维推演和接手操作。
+
+[雾港试航](https://qiqiyzhu.github.io/lantern-wake/fog/) · [接手一次 Codex 实录](https://qiqiyzhu.github.io/lantern-wake/fog/#pilot) · [看 30 秒短片](https://qiqiyzhu.github.io/lantern-wake/fog/#film) · [13,032 局规划实验](https://qiqiyzhu.github.io/lantern-wake/fog/#report) · [复算方法](studies/FOG.md)
 
 [第三班换船实验](https://qiqiyzhu.github.io/lantern-wake/lab/#dispatch) · [64 秒产品演示](https://qiqiyzhu.github.io/lantern-wake/lab/#tour) · [造灯铺的一个选择](https://qiqiyzhu.github.io/lantern-wake/#choice) · [合成前的订单提示如何验证](https://qiqiyzhu.github.io/lantern-wake/study/#choice)
 
 [珍珠与解锁](https://qiqiyzhu.github.io/lantern-wake/lab/#pearl)可以改宝箱奖励和尾迹门槛，对照逐局计分与存档余额，再从任意一次入账跳回录像。[下载 Excel 数值表](https://qiqiyzhu.github.io/lantern-wake/data/balance.xlsx)，可修改撞击、奖励和订单参数，并用固定模拟记录检查结果。
+
+[![试着选一艘船，看相同第一手在不同船序下的代价](preview/fog-harbor.webp)](https://qiqiyzhu.github.io/lantern-wake/fog/)
 
 [两条同样短的提示路线](https://qiqiyzhu.github.io/lantern-wake/study/#coach)在第 14 次操作分开。同样 18 步交完三单，先帮玩家留住订单材料，少弹两次提醒。
 
@@ -70,7 +74,7 @@ Use Node.js 24, run `node studies/serve.js 4328` and open [the English game](htt
 
 ## 本地运行
 
-完整版使用 Node.js 24。在本目录执行 `node studies/serve.js 4328`，打开 `http://127.0.0.1:4328/`、`/lab/`、`/study/`、`/helm/` 或 `/tales/`。停止时在终端按 Ctrl+C。支持任何能正确返回 ES 模块 MIME 的静态服务器。可直接部署 docs，子目录保留尾斜杠和对应的 index.html。
+完整版使用 Node.js 24。在本目录执行 `node studies/serve.js 4328`，打开 `http://127.0.0.1:4328/`、`/lab/`、`/study/`、`/helm/`、`/tales/` 或 `/fog/`。停止时在终端按 Ctrl+C。支持任何能正确返回 ES 模块 MIME 的静态服务器。可直接部署 docs，子目录保留尾斜杠和对应的 index.html。
 
 研究包不含页面与媒体，只含重跑实验所需的最小目录。无需启动服务器。
 
@@ -147,3 +151,11 @@ python studies/hints_audit.py
 python studies/dispatch.py
 node studies/dispatch.js
 ```
+
+## 雾港试航 LF-F1
+
+[选一艘船](https://qiqiyzhu.github.io/lantern-wake/fog/) · [接手一次模型操作](https://qiqiyzhu.github.io/lantern-wake/fog/#pilot) · [看 30 秒短片](https://qiqiyzhu.github.io/lantern-wake/fog/#film) · [试算提示成本](https://qiqiyzhu.github.io/lantern-wake/fog/#report) · [实验方法](studies/FOG.md)
+
+同一份可见货物，换一下雾中还没到港的船序，最优的第一手就会反过来。两道可交互的问题、逐步重放和随时接手都在 `/fog/`。`/fog/#en/start` 切换到英文。独立游戏内记录和研究台不受试航影响。
+
+共 3,258 份可解排班、4 种信息条件、13,032 局规则规划。`node studies/fog.js` 逐份复核选择。`python studies/fog_audit.py` 用独立计数表示复算每一局。另附一次 Codex 通过文本选择动作的单局记录。每次输入都能同游戏引擎逐项核对。浏览器只重放记录，无须模型服务。

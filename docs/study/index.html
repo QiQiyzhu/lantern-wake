@@ -21,7 +21,7 @@
    <figure class="cover"><img src="../assets/hero.webp" alt="红帆船、海灯与跃出海面的鲸" width="1672" height="941"></figure>
   </div>
   <div class="contents"><nav class="wrap" aria-label="文章目录">
-    <a href="#case">转败样本</a><a href="#diverge">单步干预</a><a href="#product">产品设计</a><a href="#payout">珍珠入账</a><a href="#benchmark">评测方案</a><a href="#factor">单关拆解</a><a href="#model">风险模型</a><a href="#festival">合成活动</a><a href="#choice">订单预警</a><a href="#coach">提示路线</a><a href="#dispatch">到货排班</a><a href="#release">发布与复现</a><a href="#performance">绘制性能</a>
+    <a href="#case">转败样本</a><a href="#diverge">单步干预</a><a href="#product">产品设计</a><a href="#payout">珍珠入账</a><a href="#benchmark">评测方案</a><a href="#factor">单关拆解</a><a href="#model">风险模型</a><a href="#festival">合成活动</a><a href="#choice">订单预警</a><a href="#coach">提示路线</a><a href="#dispatch">到货排班</a><a href="#fog">雾港试航</a><a href="#release">发布与复现</a><a href="#performance">绘制性能</a>
   </nav></div>
   <div class="wrap story">
    <section id="case">
@@ -172,6 +172,15 @@
     <p class="secondary">枚举没有假定玩家等概率选择路线。无解只考虑继续操作，不含撤回和重开。按排班分别计数，同一库存可能在多种排班中出现。复算包中的 Python 代码与实际游戏引擎逐一核对所有排法，并用可选的线性规划模型复核七个正式班次。</p>
     <div class="links"><a href="../data/shipments.json" download>排班结果 JSON</a><a href="../data/research-kit.zip" download>复算包</a></div>
    </section>
+   <section id="fog">
+    <div class="ch">LF-F1 · 雾港试航</div>
+    <h2>给出建议之前，要看多远？</h2>
+    <p>第一单交付后，七格工作台清空。西渡先到的是灯纸与海螺，东渡先到的是扇贝与方灯。两份排班的第一船相同，有一份先卸西渡能省两步，另一份先卸东渡能省两步。只凭眼前的货物无法给出统一答案。</p>
+    <div class="links"><a href="../fog/">亲自选一次</a><a href="../fog/#pilot">接手一次 Codex 实录</a><a href="../fog/#report">试算提示成本</a></div>
+    <p>在 3,258 份开局可解的排班里，给规划器各跑一次。每岸只看当前一船，139 局多用了步数，合计 141 步。两岸都看两船，15 局各多走 1 步。仅当所有可能船序没有共同最优走法时，才允许规划器多看一轮。这一条件下，637 局的 661 次决策要加看，全程均能走到最短路线。</p>
+    <p class="secondary">规划器能精确求解每一种候选未来，额外信息按需给出。这里研究的是信息如何影响决策。模拟不能推断玩家表现。另附一次真实的模型选择记录，可在任何一步接手。单局演示不用于评估模型胜率。</p>
+    <div class="links"><a href="../data/fog.json" download>逐排班实验结果</a><a href="../data/captain.json" download>模型输入与动作</a></div>
+   </section>
    <section id="release">
     <div class="ch">07　实现与交付</div><h2>从一次点击到一份评审</h2>
     <div class="architecture"><div><b>游戏</b><span>操作序列 + 海图</span></div><i>→</i><div><b>共享规则</b><span>校验、重放、搜索</span></div><i>→</i><div><b>潮镜</b><span>比较、实验、导出</span></div></div>
@@ -238,6 +247,6 @@ node studies/features.js | python studies/fit.py</code></pre>
   </div>
  </article>
 </main>
-<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.4.0</span></footer>
+<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.5.0</span></footer>
 <script type="module" src="./notes.js"></script>
 </body></html>

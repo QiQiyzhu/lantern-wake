@@ -141,7 +141,7 @@ export function dispatch(params){
       <div class="dock-band">${totals.map(([g,n])=>`<span class="${g}" style="width:${n*100/rows.length}%"></span>`).join('')}</div>
       <div class="dock-labels">${totals.map(([g,n])=>`<span><i class="${g}"></i>${kindName[g]} <b>${n}</b></span>`).join('')}</div>
       <p>所有七班合计 3,312 种排法，其中 2,934 种全程可解，324 种存在死局，54 种开局无解。以上是规则枚举，不能当作玩家卡关概率。</p>
-      <div class="tools">${link('../study/#dispatch','BookOpen','计算与核验')+link('../data/research-kit.zip','FileDown','下载复算包','text','download="Lantern-research.zip"')}</div></section>`;
+      <div class="tools">${link('../study/#dispatch','BookOpen','计算与核验')+link('../fog/','Wind','雾港试航','text')+link('../data/research-kit.zip','FileDown','下载复算包','text','download="Lantern-research.zip"')}</div></section>`;
   }
   function update(id2,code2,t,anchor){
     if(!validSchedule(id2,code2))throw Error('未通过货物检查。');
