@@ -86,3 +86,4 @@ footer{align-items:start;padding:34px 0 86px;gap:24px}footer a{white-space:nowra
 #start span:before{content:'';display:block;width:31%;height:33%;margin-left:6%;background:#082635;clip-path:polygon(0 0,100% 50%,0 100%)}
 #start:hover span{background:var(--gold);transform:scale(1.065)}
 @media(prefers-reduced-motion:reduce){#start span{transition:none}#start:hover span{transform:none}}
+.verify.forecast{margin-bottom:14px;background:radial-gradient(ellipse at top right,#3d4643 0%,transparent 65%),#102d37;border-color:#706049}.verify.forecast strong,.verify.forecast .kicker{color:var(--gold)}.verify.forecast:hover{border-color:var(--gold)}

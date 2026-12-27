@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#081d26">
+<meta name="description" content="试着判断一次合成会不会让全局多花一步。用造灯铺的七格工作台，比较神经网络和精确搜索，复盘 19,618 个留出样本。">
+<title>合成前，再想一步 · 造灯铺</title>
+<link rel="icon" href="../../assets/wake.svg">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<a class="skip" href="#lab">跳到实验</a>
+<header><a class="brand" href="../"><img src="../../assets/wake.svg" width="36" height="36" alt="">双港之夜</a>
+<nav aria-label="本页导航"><a href="#try">猜一局</a><a href="#lab">看误差</a><a href="#method">复现实验</a></nav></header>
+<main>
+<section id="try">
+<div class="intro">
+<p class="label"><i></i>造灯铺　／　模型实验 01</p>
+<h1>合成前，<span>再想一步</span></h1>
+<p>前两题有相同的工作台，只交换两艘来船的顺序。<strong>先合锦鲤灯，会改变通关步数吗？</strong></p>
+</div>
+<p class="loading" id="loading" role="status">正在载入离线评测记录…</p>
+<noscript><p>此页需启用 JavaScript。可直接<a href="merge-cases.csv">下载测试样本</a>和<a href="merge-report.json">评测记录</a>。</p></noscript>
+<div id="ready" hidden>
+<div class="game">
+<div class="table">
+<div class="line"><h2 class="mini">七格工作台</h2><span id="number"></span></div>
+<div id="bench" class="bench" aria-label="七格工作台"></div>
+<div class="order"><div><span id="orderNo"></span><b id="target"></b></div><div><span>准备合成</span><b id="pair"></b></div></div>
+<div class="line"><span class="mini">接下来到港</span><span class="muted">从左到右 · 同类接货免费</span></div>
+<div class="manes" id="cargo"></div>
+<details class="how"><summary>这局怎么算步数？</summary><p>按顺序完成三单。每次接一艘船的两件货，需有两个空格。如果工作台上已摆有其中任意一种货，接货免费。否则花一步。合成、拆分、交单各花一步。挪动免费。</p>
+<p>两件相同物品可以合成下一级，也能拆回两件。灯纸 → 方灯 → 锦鲤灯 → 楼阁灯。扇贝 → 海螺 → 风铃 → 星盘。第三单需要楼阁灯和星盘。</p></details>
+</div>
+<div class="guess">
+<div class="line"><span class="label" id="category"></span><div class="arrows"><button id="sound" aria-pressed="false" aria-label="提示音" title="提示音">静音</button><button id="prev" aria-label="上一道精选题">←</button><button id="next" aria-label="下一道精选题">→</button></div></div>
+<h2 id="question"></h2>
+<p id="clue"></p>
+<div id="ask"><button class="big" id="yes">会多花步数 <span>↗</span></button>
+<button class="big" id="no">不用多花 <span>↗</span></button>
+<button class="link" id="skip">直接查看模型和最优路径</button></div>
+<div id="answer" hidden>
+<p class="decision" id="decision" role="status" tabindex="-1"></p>
+<div id="split"></div>
+<p id="reason"></p>
+<button class="big" id="swap"></button>
+</div>
+</div>
+</div>
+<div id="proof" hidden>
+<div class="proof-top"><div><p class="label">现场复算　／　七格 · 可拆分</p><h2 id="proofHead"></h2></div><div id="proofFlag"></div></div>
+<p id="why" class="story"></p><div id="paths"></div><p class="sub">路径由当前浏览器即时搜索。数字为累计消耗，绿色表示这次接货免费。相同步数可能有多条最优路径。</p>
+<details id="inference"><summary>检查这一局的模型输入和判断</summary><div id="features"></div></details>
+</div>
+</div>
+</section>
+<section id="lab">
+<div class="intro"><p class="label"><i></i>模型实验 02　／　19,618 个留出样本</p>
+<h2>什么时候该请搜索来复核？</h2>
+<p>多弹一次提示会打断玩家。漏报也有代价。这里先把一次漏报按三次误报计。试着改变复核比例，看看两种失误怎么变。</p></div>
+<div id="results" hidden>
+<div class="tools"><div class="tabs" aria-label="测试航线"><button data-part="all" aria-pressed="true">全部</button><button data-part="4" aria-pressed="false">航线 5</button><button data-part="6" aria-pressed="false">航线 7</button></div><label>模型 <select id="net"><option value="full">看工作台与船期</option><option value="partial">只看工作台和订单</option></select></label></div>
+<div class="tune"><div class="range"><label for="rate">按验证集设定复核比例　<output id="desired" for="rate">20%</output></label>
+<input type="range" min="0" max="100" step="5" value="20" id="rate">
+<div class="line muted"><span>只用模型</span><span>尽量多复核</span></div></div>
+<p id="band"></p><button class="reset" id="restore">回到原实验</button></div>
+<div class="headline" aria-live="polite">
+<div><span>实测复核比例</span><strong id="share"></strong><em id="share2"></em></div>
+<div><span>漏报</span><strong id="miss"></strong><em id="miss2"></em></div>
+<div><span>误报</span><strong id="false"></strong><em id="false2"></em></div>
+<div><span>每百例加权失误</span><strong id="cost"></strong><em id="cost2"></em></div>
+</div>
+<div class="graph">
+<div class="line"><h3>每百例加权失误</h3><span class="muted">越少越好</span></div>
+<div class="keys"><span>误报</span><span>漏报 × 3</span></div><div id="bars"></div>
+<p id="takeaway"></p>
+</div>
+<div class="scan"><div><p class="label">案例检索</p><h3 id="total"></h3><p class="sub" id="explain"></p></div>
+<div class="find"><select aria-label="筛选错误类型" id="outcome"><option value="fn">漏报</option><option value="fp">误报</option><option value="rescue">复核纠正</option><option value="all">全部样本</option></select><button id="sample" class="reset">查看一例 ↑</button></div></div>
+<details><summary>展开混淆矩阵与查准率、召回率</summary><div id="grid"></div><p class="sub">“耗尽订单材料”只关心最后两件材料是否被合走。它适合提醒玩家哪笔订单会受影响，不能直接判断能否省步。</p></details>
+</div>
+</section>
+<section id="method">
+<p class="label"><i></i>模型实验 03　／　决策记录</p>
+<h2>为什么游戏仍用精确搜索？</h2>
+<div class="notes">
+<article><h3>同一工作台，两种答案</h3><p>留出的 1,456 种工作台观察里，有 365 种同时出现过“会”和“不会”。即使事后挑最常见答案，只看工作台、订单阶段和合成对象也至少错 2,346 次。船期能提供额外信息。</p></article>
+<article><h3>平均值掩盖了误报</h3><p>原实验在航线 7 检出的 2,186 次风险里，只有 417 次真的多花了步数。即使召回率很高，在这一组里加权失误仍高于从不提示。</p></article>
+<article><h3>保留选择权</h3><p>本作规模小，搜索可以直接算清代价。游戏继续提示会影响哪笔订单，玩家自行决定合不合成。模型留在实验页，不替玩家操作。这里没有测量真实用户体验，也没有验证计算提速。</p></article>
+</div>
+<details><summary>取样、去重、训练和验证</summary>
+<p>同一座码头只调换到货顺序，七个航线家族各取 64 种船期。枚举第一单交付后可以继续通关的合成，每种物品只计一个合法动作。合成前后任一状态无法完成时排除，共排除 7,487 种动作。共 5 个船期起点无法完成。</p>
+<p>324,835 条可比合成先交换对称材料与港口，再按完整输入去重，保留 59,451 个样本。相同输入优先留给测试集，其次是验证集。训练用航线 1、2、4、6 共 31,459 例，验证用航线 3 共 8,374 例，测试用航线 5、7 共 19,618 例。航线名按 1 开始，下载文件编号按 0 开始。</p>
+<p>用精确搜索得出是否多花步数。PyTorch 两层各 32 单元的 ReLU 网络训练 24 轮，主模型 2,529 个参数。保留完整船期的输入有 44 维，只看工作台的对照有 12 维。模型不接收最优步数、航线编号和答案。按验证集加权失误选择分数阈值。原实验将最接近阈值的约 20% 验证样本交回搜索，测试时固定这个分数带。分数未校准，不表示准确概率。</p>
+<div id="seeds"></div>
+<p>这次训练只用合成局面。每个输入等权，不代表玩家真实操作频率。航线内样本相互关联，只有两个测试家族，不宜推断到其他玩法。AI 协助编程和测试。</p></details>
+<div class="downloads">
+<a href="merge-cases.csv" download>测试样本 CSV ↓</a><a href="merge-report.json" download>三组结果 JSON ↓</a><a href="merge-model.json" download>模型权重 ↓</a><a href="../twin-harbours.zip" download>源码与复现说明 ↓</a>
+<a href="https://github.com/QiQiyzhu/lantern-wake/blob/main/engine/evaluation/MERGE-STUDY.md">Protocol in English ↗</a></div>
+</section>
+</main>
+<footer><a href="../">← 引擎实录</a><a href="../scope/">检查游戏画面 →</a></footer>
+<script type="module" src="study.js"></script></body>
+</html>

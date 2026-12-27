@@ -66,3 +66,11 @@ native/rules.gd 为纯规则，workshop.gd 只管理玩家选择、确认和历�
 Twin Harbours is a standalone Godot implementation of the seven-slot crafting game in Lantern Wake. It contains two mid-game puzzles and seven full routes. Import native/project.godot and press F5. Press L to switch languages. Select equal pieces to merge. Press Escape to keep an item or Enter to confirm a warned merge. A free shipment can offset a costly choice. Compare the same seven pieces at the two docks.
 
 The shipped browser implementation supplies position-specific transitions. An independent Python count model verifies both optimal cost and the minimum number of warnings. All results describe synthetic input, authored faults and recorded runs. They do not measure player behaviour. The project owner proposed the seven-slot warning and final player choice. AI assisted with implementation, testing and assets.
+
+## 合成前，再想一步
+
+[切换船期，找一个模型猜错的局面](https://qiqiyzhu.github.io/lantern-wake/engine/learner/) · [复现训练与接入示例 / English](evaluation/MERGE-STUDY.md) · [测试记录 CSV](evidence/merge-cases.csv) · [三个种子完整结果](evidence/merge-report.json)
+
+从七条原始航线分别打乱同港到货顺序，得到 448 种船期。对 324,835 个可比合成动作按对称关系去重，按原始航线隔离训练、验证和测试。用精确搜索生成标签，训练两个小型全连接网络，检验未来船期能否弥补只看工作台时的信息缺口。
+
+在 19,618 个留出样本上，主实验将 4,473 个交给精确搜索，漏报从 468 降到 98，误报从 2,884 降到 2,374。单独看第七条航线，复核后仍有 1,769 次误报，按漏报权重为三计算，每百例失误高于从不提示。正式游戏保留精确搜索、订单影响说明和玩家决定权。结果只反映模拟局面。
