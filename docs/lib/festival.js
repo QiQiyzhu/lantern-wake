@@ -103,35 +103,56 @@ export function fairGraph(id,capacity=7,allowSplit=true){
   for(let d=0;front.length;d++){
     while(front.length){
       const u=front.pop();if(dist[u]!==d)continue;
+      stack.push(u);
       for(const [v,c] of back[u])if(d+c<dist[v]){
         dist[v]=d+c;(c===0?front:later).push(v);
       }
     }
-    stack.push(d);front=later;later=[];
+    front=later;later=[];
   }
   const dead=states.reduce((n,s,i)=>n+Number(!Number.isFinite(dist[i])),0);
-  return {keys,states,edges,dist,dead,opt:dist[0],max:stack.at(-1)};
+  // Among equally short completions, minimise order warnings. A zero cost
+  // shipment always advances a pier, so optimal edges form an acyclic graph.
+  const leastWarnings=new Float64Array(states.length).fill(Infinity);
+  const shipped=s=>s.pier[0]+s.pier[1];
+  stack.sort((a,b)=>dist[a]-dist[b]||shipped(states[b])-shipped(states[a]));
+  for(const i of stack){
+    if(done(states[i])){leastWarnings[i]=0;continue}
+    for(const {a,j,cost} of edges[i]){
+      if(dist[i]!==dist[j]+cost)continue;
+      const warns=Number(lostOrder(states[i],a,states[j])>=0);
+      leastWarnings[i]=Math.min(leastWarnings[i],warns+leastWarnings[j]);
+    }
+  }
+  return {keys,states,edges,dist,dead,opt:dist[0],max:dist[stack.at(-1)],leastWarnings,allowSplit};
 }
 export function nextWork(s,graph){
   const index=graph.keys.get(keyOf(s));
   if(index==null||!Number.isFinite(graph.dist[index])||done(s))return null;
   const D=graph.dist[index];
-  const choices=decisions(s).map(a=>{
-    const v=craft(s,a),d=graph.dist[graph.keys.get(keyOf(v))];
+  for(const a of decisions(s,graph.allowSplit)){
+    const v=craft(s,a),j=graph.keys.get(keyOf(v)),d=graph.dist[j];
     const cost=v.spent-s.spent;
-    return {a,d,cost};
-  });
-  return choices.find(x=>x.d+x.cost===D)||null;
+    if(d+cost!==D)continue;
+    const warns=Number(lostOrder(s,a,v)>=0);
+    if(warns+graph.leastWarnings[j]===graph.leastWarnings[index])return {a,d,cost};
+  }
+  return null;
 }
 
 // A reversible decision exercise, with no write access to the player's route.
 export const trialSteps=[['pair',0,1],['pair',5,6],['deliver'],['ship',0],['pair',0,1],['ship',0],['ship',0],['pair',0,4],['pair',2,4],['ship',1],['ship',1],['pair',2,6],['pair',4,6],['ship',0],['pair',0,4],['split',6]];
+function lostOrder(s,a,after){
+  if(a[0]!=='pair')return -1;
+  const piece=s.board[a[1]];
+  if(after.board.includes(piece))return -1;
+  return orders.findIndex((row,i)=>i>=s.sent&&row.includes(piece));
+}
 export function orderImpact(s,a,graph){
   if(a?.[0]!=='pair')return null;
   const after=craft(s,a);if(!after)return null;
   const piece=s.board[a[1]];
-  if(after.board.includes(piece))return null;
-  const n=orders.findIndex((row,i)=>i>=s.sent&&row.includes(piece));
+  const n=lostOrder(s,a,after);
   if(n<0)return null;
   const remaining=graph.dist[graph.keys.get(keyOf(s))];
   const committed=1+graph.dist[graph.keys.get(keyOf(after))];

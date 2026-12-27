@@ -102,3 +102,35 @@ test('Preview is read-only, a player can merge and recover or deliver immediatel
   A.equal(canDeliver(after),false);A.equal(canDeliver(craft(after,['split',6])),true);
   A.equal(orderImpact(s,['pair',0,1],g),null);
 });
+
+import {count} from '../studies/hints.js';
+import {coachReplay} from '../docs/lib/coach.js';
+test('LF-H1 minimise confirmations on all shortest completions without changing cost',()=>{
+  const records=count();
+  const sum=k=>records.reduce((r,x)=>r+x[k],0);
+  A.deepEqual(['n','ever','forced','forcedTwice','improved','avoided','before','after'].map(sum),[3454,565,104,0,463,461,696,104]);
+  A.deepEqual(records.map(x=>x.old),[2,0,0,0,0,0,0]);
+  A.equal(sum('new'),0);
+  const graph=fairGraph(0),old=coachReplay(0,graph,true),fresh=coachReplay(0,graph);
+  A.deepEqual(old.slice(0,14),fresh.slice(0,14));
+  A.equal(old[14].hit.piece,3);A.deepEqual(fresh[14].a,['ship',1]);
+  A.equal(old[18].hit.piece,7);A.equal(fresh[16].s.sent,2);
+  for(const series of [old,fresh]){
+    A.equal(series.length,26);A.equal(series.at(-1).s.spent,18);A.equal(series.at(-1).s.wind,7);
+  }
+});
+test('LF-H1 handles rearranged cells and unreachable states across alternate rules',()=>{
+  for(const allow of [false,true])for(const id of routes.keys()){
+    const g=fairGraph(id,7,allow);
+    for(const [i,s] of g.states.entries()){
+      const rotated={...s,board:[...s.board.slice(2),...s.board.slice(0,2)]};
+      const move=nextWork(rotated,g);
+      if(!Number.isFinite(g.dist[i])||done(s)){A.equal(move,null);continue}
+      const t=craft(rotated,move.a),j=g.keys.get(keyOf(t));
+      A.equal(g.dist[i],move.cost+g.dist[j]);
+      A.equal(g.leastWarnings[i],Number(!!orderImpact(rotated,move.a,g))+g.leastWarnings[j]);
+      A.ok(Number.isFinite(g.leastWarnings[i]));
+      if(!allow)A.notEqual(move.a[0],'split');
+    }
+  }
+});

@@ -8,11 +8,13 @@
 
 ![同一版海图固定随机种子，替换第一步](preview/one-move.webp)
 
-**LW 1.3** · 主线与研究工具均可离线重放。立体推演使用 Three.js 0.188.0，随包保留 [MIT 许可](docs/helm/LICENSE.txt)。不支持 WebGL 2 时保留二维推演和接手操作。
+**LW 1.3.1** · 主线与研究工具均可离线重放。立体推演使用 Three.js 0.188.0，随包保留 [MIT 许可](docs/helm/LICENSE.txt)。不支持 WebGL 2 时保留二维推演和接手操作。
 
 [64 秒产品演示](https://qiqiyzhu.github.io/lantern-wake/lab/#tour) · [造灯铺的一个选择](https://qiqiyzhu.github.io/lantern-wake/#choice) · [合成前的订单提示如何验证](https://qiqiyzhu.github.io/lantern-wake/study/#choice)
 
 [珍珠与解锁](https://qiqiyzhu.github.io/lantern-wake/lab/#pearl)可以改宝箱奖励和尾迹门槛，对照逐局计分与存档余额，再从任意一次入账跳回录像。[下载 Excel 数值表](https://qiqiyzhu.github.io/lantern-wake/data/balance.xlsx)，可修改撞击、奖励和订单参数，并用固定模拟记录检查结果。
+
+[两条同样短的提示路线](https://qiqiyzhu.github.io/lantern-wake/study/#coach)在第 14 次操作分开。同样 18 步交完三单，先帮玩家留住订单材料，少弹两次提醒。
 
 ## 用一分钟检查作品
 
@@ -113,12 +115,15 @@ node studies/fork.js
 node studies/check_fork.js | python studies/check_fork.py
 node studies/fair.js
 python studies/fair_audit.py
+node studies/hints.js
+python studies/hints_audit.py
 ```
 
 - `tune.js` 只在校准种子上探索配置，写入 studies/tuning.json，不自动改动锁定的版本。最终取舍还包含最短无伤路线、每关机制与关卡节奏的人工设计约束。第 11 关的一部分候选单独改动 E3 甲蟹，完整参数以每项的 c 字段为准。
 - `benchmark.js` 从 docs/lib/first.js 和 charts.js 重跑两版，覆盖 18,432 个脚本配对。写入 docs/data/scorecard.json 与 paired.json。独立测试通过规则层逐命令核验全部 36,864 条脚本航迹。
 - `audit.py` 用 Python 标准库与 SQLite 对照指标，按种子独立重复 10,000 次重采样，写入 docs/data/audit.json。
 - `ablation.js` 从新种子复核第 11 关的时限与相位组合，以及第 12 关的单变量回调。
+- `hints.js` 复测最短路线上的确认次数，`python studies/hints_audit.py` 用独立的优先队列实现逐状态核对全部 3,454 个成本对。可在 `/study/#coach` 对照第 1 班的第 14 次操作。
 - `fair.js` 校验七套供货在 56 组规则下的局面和最短解。独立的 `fair_audit.py` 用物品计数、堆搜索和反向可达性复算。浏览器内可在 `/study/#performance` 复测底图缓存，或直接核查 `docs/data/render.json` 的分位数和末帧差异。
 - 重训逻辑回归前在独立虚拟环境安装 `python -m pip install -r studies/requirements.txt`。运行 `node studies/features.js | python studies/fit.py`。特征提取输出为 ASCII 数值表，若终端自动使用非 UTF-8 编码，可分两步以 UTF-8 无 BOM 保存 CSV，并把内容传给 Python 标准输入。浮点优化结果随平台可能有末位差异。训练后重跑测试。
 

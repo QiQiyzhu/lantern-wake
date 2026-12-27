@@ -124,7 +124,7 @@ export function installFair({modal,dialog,opts,t,pair,sound,saveOptions}){
       t('交第一单后可从两艘船补货。每艘带四批货，每批占两格。若台上已有同款，到港顺风，不计步数。','After order one, each boat offers four loads of two items. A load costs no moves if an item matches one already on the bench.'),
       t('合成、拆分、交付、普通靠岸各计一步。点选二级以上的成品，可消耗一个空格拆出两个低阶物品。','Merging, splitting, delivery and regular docking each cost a move. Select an upgraded piece and use an empty space to split it into two.'),
       t('合成会用完待交物品时，可先看受影响的委托和最少步数变化，再决定是否合成。保留不计步。','Before using the last items needed for an order, preview the remaining cost. Keeping the pair is free.'),
-      t('每天轮换一套供货顺序，旧班次可以接着玩。七套都可以自由选，没有倒计时。提示按当前摆法找出最省步数的下一步。','Seven schedules rotate daily. Resume or choose any route with no time limit. Hints use the shortest remaining path from the current bench.')
+      t('每天轮换一套供货顺序，旧班次可以接着玩。七套都可以自由选，没有倒计时。提示先选最省步数的路线，步数相同则优先少触发订单提醒。','Seven schedules rotate daily. Resume or choose any route with no time limit. Hints minimise moves, then order alerts.')
     ].map((r,j)=>`<p><b>0${j+1}</b>${r}</p>`).join('')}</div>${act('back','ArrowLeftRight',t('回到造灯铺','Back to the fair'),'primary')}</div>`;
   }
   function routes(){
@@ -237,7 +237,10 @@ export function installFair({modal,dialog,opts,t,pair,sound,saveOptions}){
     if(kind==='deliver'){flash(['deliver']);return tell(t('两件齐了，现在交付。','Deliver your two pieces now.'))}
     if(kind==='ship'){flash(['s'+i]);return tell(i?t('让东渡靠岸。','Unload the East boat.'):t('让西渡靠岸。','Unload the West boat.'))}
     if(kind==='split'){active=i;render('hint');flash([i,'split']);return tell(t('将选中的'+name(s.board[i])+'拆为两件。','Split the selected '+name(s.board[i])+'.'))}
-    flash([i,j]);tell(t('把两个'+name(s.board[i])+'合起来。','Merge both '+name(s.board[i])+' pieces.'));
+    flash([i,j]);
+    const hit=orderImpact(s,q.a,graph);
+    if(hit)return tell(t('把两件'+name(s.board[i])+'合成'+name(s.board[i]+1)+'会影响第 '+hit.order+' 单，仍有最短解。','Merging '+name(s.board[i])+' affects order '+hit.order+' but still allows a shortest route.'));
+    tell(t('把两个'+name(s.board[i])+'合起来。','Merge both '+name(s.board[i])+' pieces.'));
   }
   function handle(k){
     last='';

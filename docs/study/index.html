@@ -21,7 +21,7 @@
    <figure class="cover"><img src="../assets/hero.webp" alt="红帆船、海灯与跃出海面的鲸" width="1672" height="941"></figure>
   </div>
   <div class="contents"><nav class="wrap" aria-label="文章目录">
-    <a href="#case">转败样本</a><a href="#diverge">单步干预</a><a href="#product">产品设计</a><a href="#benchmark">评测方案</a><a href="#factor">单关拆解</a><a href="#model">风险模型</a><a href="#festival">合成活动</a><a href="#release">发布与复现</a>
+    <a href="#case">转败样本</a><a href="#diverge">单步干预</a><a href="#product">产品设计</a><a href="#payout">珍珠入账</a><a href="#benchmark">评测方案</a><a href="#factor">单关拆解</a><a href="#model">风险模型</a><a href="#festival">合成活动</a><a href="#choice">订单预警</a><a href="#coach">提示路线</a><a href="#release">发布与复现</a><a href="#performance">绘制性能</a>
   </nav></div>
   <div class="wrap story">
    <section id="case">
@@ -136,6 +136,16 @@
     <p>在第二班试一次。此时锦鲤灯和风铃都齐了。先交单，最快还要 9 步完成全部委托。合成楼阁灯也能通关，连这次合成一起算，最快需要 11 步。</p>
     <div class="links"><a class="primary" href="../#choice">试试这一步 · 不改存档</a></div>
     <p>按班次、订单、两船进度和台面物品种类及数量去重。七班共有 5,154 种可选合成，其中 575 种会用尽订单所需物品。545 种仍有同样短的解，18 种多 1 步，12 种多 2 步。提示只说明后果，不拦截选择。这些是枚举结果，玩家会多常看到提示、会不会觉得打扰，仍需试玩核实。</p>
+    <h3 id="coach">同样 18 步，为何提醒两次？</h3>
+    <p>第 1 班，前 13 次操作完全一致。接下来，旧提示建议合成楼阁灯，马上又要提醒玩家第 2 单缺锦鲤灯。改进后，步数相同时优先挑少触发提醒的路线。试着往后推两次，看第 2 单何时交付。</p>
+    <div class="guideDiff">
+      <div class="guideHead"><label for="coachStep">操作 <b id="coachCount"></b></label>
+        <div><button type="button" class="border" id="coachPrev">上一次</button><button type="button" class="border" id="coachNext">下一次</button></div></div>
+      <input type="range" min="0" max="25" value="14" id="coachStep">
+      <div id="coachRows" role="status" aria-live="polite"></div>
+      <div class="guideHead"><small>各操作 25 次，顺风接货不计步。</small><button type="button" id="coachFork" class="border">回到分歧</button></div>
+    </div>
+    <p>再从七班的 3,454 个可达局面逐一出发，每个局面取一种固定摆法，全程照提示操作并确认合成。需要至少一次提醒的起点从 565 个降至 104 个。每个起点的最少步数都保持不变。余下 104 个起点若要保持最短解，至少要经过一次影响订单的合成。</p>
     <h3>改工作台，还是改规则？</h3>
     <p>选一个容量，再试试开关拆分。七套固定供货顺序都从第一单开始，先找出所有能到达的局面，再从终点反推哪些局面还能交齐三单。</p>
     <div class="audit-control">
@@ -195,6 +205,6 @@ node studies/features.js | python studies/fit.py</code></pre>
   </div>
  </article>
 </main>
-<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.3</span></footer>
+<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.3.1</span></footer>
 <script type="module" src="./notes.js"></script>
 </body></html>

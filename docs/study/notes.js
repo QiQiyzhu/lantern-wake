@@ -37,18 +37,20 @@ const sources=["https://www.statsmodels.org/stable/generated/statsmodels.stats.p
 sources.forEach((url,j)=>{
   const li=document.createElement('li'),a=document.createElement('a');a.href=url;a.textContent=labels[j];a.rel='noreferrer';li.append(a);$('#sources').append(li);
 });
-const sections=Array.from(document.querySelectorAll('section'));
 const tabs=Array.from(document.querySelectorAll('.contents a'));
-function current(){
-  const index=Math.max(0,sections.filter(e=>e.getBoundingClientRect().top<innerHeight*.33).length-1);
+const sections=tabs.map(a=>document.getElementById(a.hash.slice(1)));
+function current(event){
+  const index=Math.max(0,sections.filter(e=>e.getBoundingClientRect().top<Math.max(125,innerHeight*.26)).length-1);
   const changed=tabs[index]&&!tabs[index].classList.contains('active');
-  tabs.forEach((a,i)=>a.classList.toggle('active',index===i));
-  if(changed&&tabs[index].parentElement.scrollWidth>tabs[index].parentElement.clientWidth){
+  if(!changed&&event?.type!=='resize')return;
+  tabs.forEach((a,i)=>{a.classList.toggle('active',index===i);if(index===i)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  if(tabs[index].parentElement.scrollWidth>tabs[index].parentElement.clientWidth){
     const nav=tabs[index].parentElement;
-    nav.scrollLeft=tabs[index].offsetLeft-nav.offsetLeft-16;
+    const a=tabs[index],bounds=nav.getBoundingClientRect(),r=a.getBoundingClientRect();
+    if(r.left<bounds.left||r.right>bounds.right)nav.scrollLeft+=r.left-bounds.left-(nav.clientWidth-r.width)/2;
   }
 }
-window.addEventListener('scroll',current,{passive:true});current();
+window.addEventListener('scroll',current,{passive:true});window.addEventListener('resize',current);current();document.fonts.ready.then(()=>current({type:'resize'}));
 
 
 import {craft,replayFair,routes,fairGraph} from '../lib/festival.js';
@@ -103,3 +105,33 @@ trigger.addEventListener('click',async()=>{
   finally{trigger.disabled=false;trigger.textContent='在本机复测';measuring=false}
 });
 dl.addEventListener('click',()=>{if(session)download('LW-R1.json',session)});
+
+
+import {coachReplay} from '../lib/coach.js';
+// The first schedule has equal action counts. Index the timeline by action,
+// not paid move, because matching cargo may make an unload free.
+const coachGraph=fairGraph(0);
+const paths=[coachReplay(0,coachGraph,true),coachReplay(0,coachGraph)];
+const scrub=$('#coachStep');
+function showCoach(i){
+  const last=paths[0].length-1;
+  const k=Math.min(Math.max(i,0),last);
+  scrub.max=last;scrub.value=k;
+  $('#coachCount').textContent=`${k} / ${last}`;
+  $('#coachPrev').disabled=k===0;$('#coachNext').disabled=k===last;
+  $('#coachRows').innerHTML=paths.map((trail,n)=>{
+    const {s,a,piece,hit,warnings,before}=trail[k];
+    const [op,j]=a||[];
+    const action=op==='deliver'?'交付第 '+s.sent+' 单':op==='pair'?`合成${tileNames[piece+1]}`:op==='ship'?(j?'东渡':'西渡')+'接货'+(s.spent===before.spent?' · 顺风':''):op==='split'?'拆分'+tileNames[piece]:'工作台开张';
+    const board=s.board.map((x,j)=>`<div class="${before&&before.board[j]!==x?'changed':''}">${x?`<i style="--x:${(x-1)%3*50}%;--y:${Math.floor((x-1)/3)*50}%"></i>`:'<i></i>'}${tileNames[x]}</div>`).join('');
+    const alerts=hit?`第 ${hit.order} 单还需要${tileNames[hit.piece]}`:s.sent===3?'三单已交齐':'待交第 '+(s.sent+1)+' 单';
+    return `<div class="guideLine"><div class="guideLabel"><b>${n?'新':'旧'}提示 · ${action}</b><span class="${hit?'caution':''}">${alerts}</span></div>
+      <div class="guideBench">${board}</div>
+      <div class="guideLabel"><span>已用 ${s.spent} 步　已交 ${s.sent} / 3 单</span><b>累计提醒 ${warnings} 次</b></div></div>`
+  }).join('');
+}
+scrub.oninput=()=>showCoach(+scrub.value);
+$('#coachPrev').onclick=()=>showCoach(+scrub.value-1);
+$('#coachNext').onclick=()=>showCoach(+scrub.value+1);
+$('#coachFork').onclick=()=>showCoach(14);
+showCoach(14);
