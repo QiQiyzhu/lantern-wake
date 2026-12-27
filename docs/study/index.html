@@ -21,7 +21,7 @@
    <figure class="cover"><img src="../assets/hero.webp" alt="红帆船、海灯与跃出海面的鲸" width="1672" height="941"></figure>
   </div>
   <div class="contents"><nav class="wrap" aria-label="文章目录">
-    <a href="#case">转败样本</a><a href="#product">产品设计</a><a href="#benchmark">评测方案</a><a href="#factor">单关拆解</a><a href="#model">风险模型</a><a href="#release">发布与复现</a>
+    <a href="#case">转败样本</a><a href="#product">产品设计</a><a href="#benchmark">评测方案</a><a href="#factor">单关拆解</a><a href="#model">风险模型</a><a href="#festival">合成活动</a><a href="#release">发布与复现</a>
   </nav></div>
   <div class="wrap story">
    <section id="case">
@@ -39,6 +39,10 @@
     <h3>是否要把能量改回去？</h3>
     <p>只看这对回放容易得出错误结论。换 128 个新种子，各用三种脚本重跑，并保持其他参数不变。把能量降回 1 之后，在 384 对模拟中，16 对转胜，91 对转败。通关数从 140 降至 65，差值为 −19.53 个百分点。</p>
     <div class="finding"><b>本轮决定</b><p>保留满潮能开局。下一轮邀请第一次见到这张图的人试玩，观察他们是否能区分可选宝箱与必须完成的目标。现有模拟无法证明真人也会犯同样的错。</p><a href="../lab/#tune?lv=12&amp;charge=-1&amp;n=128&amp;start=700100">复现实验配置</a></div>
+    <h3>把猜想交给试玩者</h3>
+    <p>第 12 关有两种开局引导。A 组只看到收灯目标，B 组多一句「宝箱可跳过」。先看首步是否拾取宝箱，再看通关、提前结束和离场问答。如果拾取减少却有更多人放弃，就需要重新考虑这条提示。</p>
+    <p class="secondary">目前没有可报告的真人结果。潮镜会在本地等量随机分组。每位参与者决定是否交回单局文件。有效回执能逐步回放，没有回收的名额单独列出。页面也会计算未知结果可能把组间差值推到多远。</p>
+    <div class="links"><a class="primary" href="../lab/#field">创建一轮试玩</a><a href="../#field=previewA">预览 A</a><a href="../#field=previewB">预览 B</a></div>
    </section>
    <section id="product">
     <div class="ch">02　产品设计</div><h2>谁会为一条失败航迹停下来？</h2>
@@ -99,26 +103,62 @@
     <p>去掉领航策略后重新训练，只在未见过的领航脚本上测试，AUC 为 0.775，Brier 为 0.251。行为策略一变，不能照搬原本的风险概率。没有对真实玩家做训练、预测或个体评价。</p>
     <a class="inline" href="../lab/#risk?tab=details">查看校准图与分组测试</a>
    </section>
+   <section id="festival">
+    <div class="ch">06　活动数值</div><h2>材料够了，为什么还会卡住？</h2>
+    <p>造灯铺有两条合成链。灯纸和贝壳各有 14 份基础材料，三张委托分别消耗每条链上的 2、4、8 份。总量刚好够用，玩家却可能在第二张委托时就进退两难。</p>
+    <div class="fork">
+      <div><div class="ch">第 2 班　/　委托 2</div><h3>缺一盏锦鲤灯</h3>
+      <p id="forkText" role="status"></p><button type="button" class="primary" id="forkToggle">拆开楼阁灯</button></div>
+      <div id="forkBoard" aria-label="造灯铺的七格工作台与两个渡口"></div>
+    </div>
+    <p>供应船一次卸两件货。上面的局面是从起点经过 15 次操作抵达的。空位只剩一个，台上没有两件相同的东西。若不能拆分，玩家就必须撤回或重开。</p>
+    <h3>改工作台，还是改规则？</h3>
+    <p>选一个容量，再试试开关拆分。七套固定供货顺序都从第一单开始，先找出所有能到达的局面，再从终点反推哪些局面还能交齐三单。</p>
+    <div class="audit-control">
+      <label for="bench">可用格数 <select id="bench"><option>6</option><option selected>7</option><option>8</option><option>9</option></select></label>
+      <label><input type="checkbox" checked id="split"> 允许拆分</label>
+    </div>
+    <div class="audit-live" role="status"><span>可达局面<b id="fairStates"></b></span><span>无法交齐<b id="fairDead"></b></span><span>各班最短用步<b id="fairRange"></b></span></div>
+    <p id="fairFinding"></p>
+    <p class="secondary">局面由班次、委托、两船进度和物品数量决定。空格移动免费，排布不同但物品相同只算一个局面。无解表示从该状态不能继续交齐三单，未计撤回和重开。这是规则检查，不能据此预测玩家卡关率。</p>
+    <div class="finding"><b>本轮决定</b><p>采用七格与可拆分规则。两格渡口加七格操作区，手机上正好一块九宫格。七班一共 3,454 个可达局面，都能继续走到结局。再加一格也能避免卡死，但会占掉一个渡口的位置。</p></div>
+    <div class="links"><a class="primary" href="../#fair">打开造灯铺</a><a href="../data/fair.json" download>56 组配置与最短解</a></div>
+   </section>
    <section id="release">
-    <div class="ch">06　实现与交付</div><h2>从一次点击到一份评审</h2>
+    <div class="ch">07　实现与交付</div><h2>从一次点击到一份评审</h2>
     <div class="architecture"><div><b>游戏</b><span>操作序列 + 海图</span></div><i>→</i><div><b>共享规则</b><span>校验、重放、搜索</span></div><i>→</i><div><b>潮镜</b><span>比较、实验、导出</span></div></div>
     <p>六角格使用轴坐标。每步按消耗潮能、沿途拾取、开炮、幸存守卫反击、抵港、潮时的顺序结算。搜索器先在忽略守卫、允许不限次乘潮的松弛地图上求步数下界，再用广度优先搜索验证真实状态。编辑器会区分「已证明无解」和「搜索达到上限」。</p>
     <p>海图配置、操作序列和规则版本共同组成回放。客户端能在浏览器内重新核验终局。分享不携带本机局次标识、时间和辅助操作。这个机制用于复盘，没有反作弊或服务器权威排名能力。</p>
+    <h3 id="performance">哪些画面值得缓存？</h3>
+    <p>船只、水波和反击特效每帧都在动，六角格底色与警示斜纹通常要等到行动或换挡才变化。把静态层留在一张画布里，再叠加动态物体。切换关卡、移动、缩放或改变高对比度时重建缓存。</p>
+    <div class="perf-card">
+      <div class="ch" id="perfLabel">参考测试　/　Chrome 159 · 无界面模式</div>
+      <div class="perf-results">
+        <div><span>单帧中位数</span><strong id="perf50">4.6 → 1.5 ms</strong></div>
+        <div><span>第 95 百分位</span><strong id="perf95">7.7 → 5.5 ms</strong></div>
+        <div><span>重建帧中位数</span><strong id="perfFirst">4.8 → 4.9 ms</strong></div>
+      </div>
+      <p id="perfMessage" role="status">两组各 1,536 帧。对比 192 组末帧的 47,185,920 个像素，未发现差异。重建帧略慢，复用时收益更大。</p>
+      <div class="links"><button type="button" class="primary" id="perfStart">在本机复测</button><button type="button" class="border" hidden id="perfExport">导出本次结果</button><a href="../data/render.json" download>参考原始数据</a></div>
+    </div>
+    <p class="secondary">左右依次为逐帧全绘和缓存底图。512 × 480 的独立 Canvas，偏好软件回读，每帧绘制后读取一个像素。每组 8 帧，首帧刷新缓存。12 关分别测试静止、落点预览、高对比预判及移动。参考数据为 4 轮，本机按钮运行 1 轮，耗时因设备而异，不会上报。这里测量绘制和回读，不含页面排版、屏幕合成或输入延迟。</p>
     <h3>验证范围</h3>
     <ul><li>覆盖边界规则、存档回放、统计计算和模型数值一致性的自动化测试。随机生成 1,152 条操作历史，校验可行动作与逐步结算。</li>
     <li>从种子重建 36,864 条脚本航迹。每局重新执行操作，终局与冻结摘要逐项比对。</li>
-    <li>桌面与移动触控视口中的浏览器测试包含全部 12 关、远航、复盘、地图导入导出、撤回、异常文件与分流失衡。仍需更多真机与真实玩家验证。</li></ul>
+    <li>桌面与移动触控视口中的浏览器测试包含全部 12 关、远航、复盘、地图导入导出、撤回、异常文件与分流失衡。造灯铺另做了七套班次的操作和存档检查。仍需更多真机与真实玩家验证。</li></ul>
     <h3>复现研究</h3>
     <p>下载研究包后，使用 Node.js 24 执行游戏与实验计算。Python 标准库可完成 SQLite 复核。重训模型还需要 NumPy 和 scikit-learn，建议按指定版本单独创建环境。</p>
     <pre><code>node --test tests/*.test.js
 node studies/benchmark.js
 python studies/audit.py
 node studies/ablation.js
+node studies/fair.js
+python studies/fair_audit.py
 node studies/features.js | python studies/fit.py</code></pre>
     <div class="links"><a class="primary" href="../data/research-kit.zip" download>下载研究包</a><a class="border" href="../lab/#ab">独立分流工具</a></div>
     <h3>上线边界与下一轮验证</h3>
-    <p>当前发布为单机游戏与本地分析工具。游戏进度和最近 120 局仅存浏览器，清除站点数据后会丢失。可先导出再换设备。评审记录同样只写本机。样例 CSV 使用虚构的汇总数字。独立分流工具与脚本比较采用不同统计设计。</p>
-    <p>后续先做小范围盲玩，记录首次正确移动、第一处规则误解和返回修改的原因。若要正式验证新手引导，需先指定主指标、纳入标准、分配比例、观察窗和停止规则，检查分流质量。没有外部流量之前，不把模拟指标解释成留存、付费或商业影响。</p>
+    <p>当前发布为单机游戏与本地分析工具。游戏进度和最近 120 局仅存浏览器，清除站点数据后会丢失。游戏日志可导出，主线和活动进度不能跨设备同步。评审记录同样只写本机。样例 CSV 使用虚构的汇总数字。独立分流工具与脚本比较采用不同统计设计。</p>
+    <p>后续先做小范围盲玩，观察第一步选择、第一处规则误解和提前结束的原因。若要正式验证新手引导，需先指定主指标、纳入标准、分配比例、观察窗和停止规则，检查分流质量。没有外部流量之前，不把模拟指标解释成留存、付费或商业影响。</p>
     <details><summary>方法资料与素材说明</summary>
     <ul id="sources"></ul>
     <p>本项目在 AI 辅助下完成。场景插画、角色图集、音乐与操作音效为生成素材。棋盘、状态变化、轨迹和粒子由程序实时绘制。标题字体为 Noto Serif SC 子集，图标采用 Lucide。</p>
@@ -128,6 +168,6 @@ node studies/features.js | python studies/fit.py</code></pre>
   </div>
  </article>
 </main>
-<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.0</span></footer>
+<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.1</span></footer>
 <script type="module" src="./notes.js"></script>
 </body></html>

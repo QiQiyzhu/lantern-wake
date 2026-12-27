@@ -40,9 +40,15 @@
 
 ![发布前后同一随机流的对照回放](preview/replay.webp)
 
+## 二合活动与自愿试玩
+
+[造灯铺](https://qiqiyzhu.github.io/lantern-wake/#fair)有七套供货顺序。用两条合成链完成三份委托，完成后可为主线船只装备「鲸光」。[切换工作台规则](https://qiqiyzhu.github.io/lantern-wake/study/#festival)可以看到哪些局面会卡住。[试玩研究](https://qiqiyzhu.github.io/lantern-wake/lab/#field)提供不生成回执的 A、B 预览，以及供组织者在本机发放邀请、验证回执、核算未知项范围和复看操作的工具。
+
+![造灯铺的七格工作台与三份委托](preview/lantern-fair.webp)
+
 ## Quick start
 
-Lantern Wake is a bilingual hex tactics game with deterministic simulation. TideLens is a local analytics and tuning workbench with an editor, a replay debugger, and reproducible model evaluation. All benchmark runs are synthetic. No account, backend or API key is required.
+Lantern Wake is a bilingual hex tactics game with deterministic simulation. TideLens is a local analytics and tuning workbench with an editor, a replay debugger, and reproducible model evaluation. The [Lantern Fair](https://qiqiyzhu.github.io/lantern-wake/?lang=en#fair) adds two merge chains and seven solvable manifests. All published benchmark runs are synthetic. No account, backend or API key is required.
 
 Use Node.js 24, run `node studies/serve.js 4328` and open [the English game](http://127.0.0.1:4328/?lang=en). Run `node --test tests/*.test.js` to verify the game and experiment suite.
 
@@ -62,6 +68,12 @@ Use Node.js 24, run `node studies/serve.js 4328` and open [the English game](htt
 
 回到数值实验，选择「开局潮能回调」。基线为发布版，偏移 −1，种子从 700100 开始，各策略 128 个。通关数从 140 到 65，转胜 16、转败 91。检查同一脚本下的改动后，在评审记录导出假设与验证计划。
 
+## 两条可操作的验证路径
+
+- 在游戏首页打开「造灯铺」，或访问 `/#fair`。将两卷灯纸合成方灯，把两枚扇贝合成海螺。交付第一单后选船补货。有同款时顺风靠岸不计步数。物品合过头可以拆分，日程与主线存档分开。全部七套排程都能自由选择。
+- 在开发手记的「合成活动」中复现第二单无法继续的情形。切换七格、禁用拆分时，2,438 个可达局面中有 20 个无法交齐。允许拆分后，3,454 个可达局面中全部有解。两组分母不同。局面由供货班次、订单阶段、两船进度和物品数量定义。
+- 在潮镜的「试玩研究」预览两组开局提示，先不创建邀请也能体验。创建后请先保存备份，再为每位参与者分配一条链接。回执仅在参与者主动下载并自行交回后由发起人导入。回执会按规则复算，无法证明真人身份。缺失项使用可能范围，不能当作置信区间。
+
 ## 复现实验
 
 建议 Node.js 24、Python 3.11.0。回放模拟、统计与 SQLite 核对都不需要安装运行库。典型顺序如下。
@@ -72,16 +84,19 @@ node studies/tune.js
 node studies/benchmark.js
 python studies/audit.py
 node studies/ablation.js
+node studies/fair.js
+python studies/fair_audit.py
 ```
 
 - `tune.js` 只在校准种子上探索配置，写入 studies/tuning.json，不自动改动锁定的版本。最终取舍还包含最短无伤路线、每关机制与关卡节奏的人工设计约束。第 11 关的一部分候选单独改动 E3 甲蟹，完整参数以每项的 c 字段为准。
 - `benchmark.js` 从 docs/lib/first.js 和 charts.js 重跑两版，覆盖 18,432 个脚本配对。写入 docs/data/scorecard.json 与 paired.json。独立测试通过规则层逐命令核验全部 36,864 条脚本航迹。
 - `audit.py` 用 Python 标准库与 SQLite 对照指标，按种子独立重复 10,000 次重采样，写入 docs/data/audit.json。
 - `ablation.js` 从新种子复核第 11 关的时限与相位组合，以及第 12 关的单变量回调。
+- `fair.js` 校验七套供货在 56 组规则下的局面和最短解。独立的 `fair_audit.py` 用物品计数、堆搜索和反向可达性复算。浏览器内可在 `/study/#performance` 复测底图缓存，或直接核查 `docs/data/render.json` 的分位数和末帧差异。
 - 重训逻辑回归前在独立虚拟环境安装 `python -m pip install -r studies/requirements.txt`。运行 `node studies/features.js | python studies/fit.py`。特征提取输出为 ASCII 数值表，若终端自动使用非 UTF-8 编码，可分两步以 UTF-8 无 BOM 保存 CSV，并把内容传给 Python 标准输入。浮点优化结果随平台可能有末位差异。训练后重跑测试。
 
 ## 边界
 
-脚本不代表玩家。没有实际用户量、留存、商业转化、生产服务承载或第三方认证数据。独立分流计算与关卡模拟是两种不同设计，严禁把两次关联的结果当作独立样本。地图和航迹完全在浏览器处理。通过链接分享只传递显式规则与操作序列。已保存的评审自由文本可能含用户输入，导出前需检查。
+脚本不代表玩家。没有实际用户量、留存、商业转化、生产服务承载或第三方认证数据。独立分流计算与关卡模拟是两种不同设计，严禁把两次关联的结果当作独立样本。地图和航迹完全在浏览器处理。对局分享只传递显式规则与操作序列。试玩邀请链接另含随机编号及分组。已保存的评审自由文本可能含用户输入，导出前需检查。
 
 素材与实现采用 AI 辅助。字体子集与图标各遵守 docs/assets 内的许可。静态版本不提供账户、远程存储、云同步或多人共编。

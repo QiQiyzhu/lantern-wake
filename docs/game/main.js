@@ -4,15 +4,19 @@ import {keys,setStore,getStore,drop,localId,trial,storeLog,listLog,rawRecord,rem
 import {paint,surface,spritesLoaded,iconCanvas} from '../lib/board.js';
 import {icon as I} from '../lib/icons.js';
 import {createSound} from './sound.js';
+import {parseInvitation,replyFor,taskId} from '../lib/field.js';
+import {installFair,unlocked} from './fair.js';
 import {createSky} from './sky.js';
 const $=sel=>document.querySelector(sel),$$=s=>Array.from(document.querySelectorAll(s)),app=$('#app'),modal=$('#dialog'),notice=$('#notice');
 const saved=getStore(keys.opts,{})||{},query=new URLSearchParams(location.search);
 const opts={lang:(query.get('lang')||saved.lang)==='en'?'en':'zh',sound:saved.sound!==false,fx:clamp(Number(saved.fx??70),0,100),music:clamp(Number(saved.music??55),0,100),
-  reduce:saved.reduce??matchMedia('(prefers-reduced-motion: reduce)').matches,labels:!!saved.labels,ink:!!saved.ink,tail:['ice','gold'].includes(saved.tail)?saved.tail:'green',confirm:saved.confirm??false,keep:saved.keep!==false};
+  reduce:saved.reduce??matchMedia('(prefers-reduced-motion: reduce)').matches,labels:!!saved.labels,ink:!!saved.ink,tail:saved.tail==='whale'&&unlocked()?'whale':['ice','gold'].includes(saved.tail)?saved.tail:'green',confirm:saved.confirm??false,keep:saved.keep!==false};
 const sound=createSound(opts),sky=createSky($('#sky'),opts);
 const t=(a,b)=>opts.lang==='en'?b:a,pair=x=>x[opts.lang==='en'?1:0],p2=n=>String(n).padStart(2,'0');
 const stamp=(n,k=34)=>`<canvas class="item-icon" width="184" height="184" style="width:${k}px;height:${k}px" data-sprite="${n}" aria-hidden="true"></canvas>`;
 const signs=()=>$$('[data-sprite]').forEach(el=>{iconCanvas(el,el.dataset.sprite);el.removeAttribute('data-sprite')});
+const fair=installFair({modal,dialog,opts,t,pair,sound,saveOptions});
+let field=null;
 let page='home',layer='',timer=0,timer2=0,localWarn=false;
 let L,s,chart,mode,custom,logId,commands=[],assists=[],endRecord,choices=null,boost=false,forecast=false,hint=null,hover=null,locked=false,hold=null,lastDetail='',moves=null,face=false;
 let canvas,geom,ro,boardClock=0,request=0,epoch=0,lastTick=0,hintWorker=null,restartFor=null,undoCount=0,landmark=0;
@@ -81,7 +85,7 @@ function resumeButton(){
   return `<button class="primary go" data-do="${v?'resume':'start:'+next}">${I('Sailboat',25)}<b>${label}</b><span>${p2(v?.record.level||next)} · ${v?nameFor(v.record):pair(byId(next).name)}</span></button>`;
 }
 function home(){
-  teardown();page='home';document.body.dataset.page=page;sky.run('home');sound.theme('harbour');
+  field=null;teardown();page='home';document.body.dataset.page=page;sky.run('home');sound.theme('harbour');
   app.innerHTML=`<section class="title-screen">
     <header class="title-top"><div class="series">${I('Waves',28)}<span>${t('海上策略冒险','A tactical voyage')}</span></div>${toolbar()}</header>
     <div class="title-block">
@@ -94,11 +98,12 @@ function home(){
       </nav>
       <div class="home-records">
         ${btn('logs','NotebookText',t('航海日志','Logbook'),'quiet')}
+        ${btn('fair','Lamp',t('造灯铺','Fair'),'quiet fair-door')}
         <span class="coin">${I('Star',16,true)} ${totalStars()} / 36</span>
         <span class="coin cyan">${I('Shell',17)} ${Math.floor(scores.pearl)}</span>
       </div>
     </div>
-    <footer class="title-bottom"><a href="./lab/" class="labdoor">${I('ChartNoAxesCombined',19)} ${t('潮镜 · 关卡分析台','TideLens · Analysis')}</a><a href="./study/">${t('开发手记','Field notes')}</a><span>LW 1.0</span></footer>
+    <footer class="title-bottom"><a href="./lab/" class="labdoor">${I('ChartNoAxesCombined',19)} ${t('潮镜 · 关卡分析台','TideLens · Analysis')}</a><a href="./study/">${t('开发手记','Field notes')}</a><span>LW 1.1</span></footer>
     </section>`;
   signs();
 }
@@ -122,16 +127,16 @@ function guide(){
   ['chest','珍珠与航迹','Pearls and wakes','通关时，每盏灯 3 颗、宝箱 5 颗、普通守卫 2 颗、海眼 5 颗、每个剩余回合 1 颗。主线每关只记最佳收益，用珍珠解锁尾迹。','Clearing pays 3 per light, 5 for a chest, 2 per sentinel, 5 per eye and 1 per spare turn. Your best earnings per campaign chart unlock wakes.']
  ];
  dialog('guide',t('航海手册','Sailing guide'),`<div class="guide-list">${lines.map(([k,a,b,c,d])=>`<div>${stamp(k,50)}<div><b>${t(a,b)}</b><p>${t(c,d)}</p></div></div>`).join('')}</div>
- <p class="keys">${t('键盘可用方向键选格，回车确认，空格切换乘潮，Z 撤回，H 提示，Esc 暂停。每张图可撤回两次。','Arrow keys select a cell. Enter confirms, Space toggles Surge, Z rewinds, H gives a hint and Esc pauses. Two rewinds per chart.')}</p>${btn('close','Check',t('明白了','Got it'),'primary')}`,true);
+ <p class="keys">${field?t('方向键选格，回车确认，空格切换乘潮，Esc 暂停。本次无提示和撤回。','Arrows select a cell, Enter confirms, Space toggles Surge. Esc pauses. No hints or rewinds.'):t('键盘可用方向键选格，回车确认，空格切换乘潮，Z 撤回，H 提示，Esc 暂停。每张图可撤回两次。','Arrow keys select a cell. Enter confirms, Space toggles Surge, Z rewinds, H gives a hint and Esc pauses. Two rewinds per chart.')}</p>${btn('close','Check',t('明白了','Got it'),'primary')}`,true);
 }
 function prefs(){
   const ranges=[['music','音乐','Music'],['fx','音效','Effects']];
   const flags=[['sound','启用声音','Enable sound'],['confirm','航行前点两次确认','Tap twice to confirm'],['reduce','减少动态效果','Reduce motion'],['ink','高对比度','High contrast'],['labels','显示海格编号','Show coordinates'],['keep','在此设备保存进度和最近 120 局','Keep progress and the last 120 runs on this device']];
   dialog('prefs',t('航行设置','Settings'),`<div class="pref-list">
    ${ranges.map(([key,a,b])=>`<label>${t(a,b)}<input type="range" min="0" max="100" value="${opts[key]}" data-opt="${key}"><output>${Number(opts[key])}</output></label>`).join('')}
-   ${flags.map(([key,a,b])=>`<label>${t(a,b)}<input type="checkbox" role="switch" data-opt="${key}" ${opts[key]?'checked':''}></label>`).join('')}
-    <label>${t('船尾光迹','Wake')}<select data-opt="tail">${[['green','青波','Jade',0],['gold','鎏金','Amber',18],['ice','星蓝','Starlit',45]].map(([k,a,b,cost])=>`<option value="${k}" ${cost>scores.pearl?'disabled':''} ${opts.tail===k?'selected':''}>${t(a,b)}${cost>scores.pearl?' · '+cost+t(' 珍珠解锁',' pearls'):''}</option>`).join('')}</select></label>
-    <p class="note">${t('航局只保存在本浏览器。关掉记录后，已存的日志仍可查看或在日志页清除。','Runs stay in this browser. Turning storage off keeps earlier runs until cleared in Logbook.')}</p>
+   ${flags.filter(([k])=>!field||k!=='keep').map(([key,a,b])=>`<label>${t(a,b)}<input type="checkbox" role="switch" data-opt="${key}" ${opts[key]?'checked':''}></label>`).join('')}
+    <label>${t('船尾光迹','Wake')}<select data-opt="tail">${[['green','青波','Jade',0],['gold','鎏金','Amber',18],['ice','星蓝','Starlit',45],...((fair.eligible()||unlocked())?[['whale','鲸光','Whalelight',0]]:[])].map(([k,a,b,cost])=>`<option value="${k}" ${cost>scores.pearl?'disabled':''} ${opts.tail===k?'selected':''}>${t(a,b)}${cost>scores.pearl?' · '+cost+t(' 珍珠解锁',' pearls'):''}</option>`).join('')}</select></label>
+    <p class="note">${field?t('试玩不会写入航海日志或覆盖主线。','Sessions do not create log entries or replace campaign progress.'):t('航局只保存在本浏览器。关掉记录后，已存的日志仍可查看或在日志页清除。','Runs stay in this browser. Turning storage off keeps earlier runs until cleared in Logbook.')}</p>
     <div class="double">${btn('lang','Globe',t('Switch to English','切换到中文'))}${btn('close','Check',t('完成','Done'),'primary')}</div></div>`);
 }
 function voyageStart(){
@@ -152,7 +157,7 @@ function dailyStart(){
 const endWord=k=>pair(({won:['顺利抵港','Docked'],sunk:['小船沉没','Sunk'],late:['潮水已满','Out of time'],trapped:['航线封闭','Trapped'],sailing:['航行中','Sailing']})[k]);
 const enemyName=k=>pair(({squid:['墨哨','Scout'],crab:['甲蟹','Crab'],warden:['海眼','Eye']})[k]);
 const kindName=k=>pair(({custom:['自制海图','Custom'],daily:['每日挑战','Daily'],story:['海图','Chart'],voyage:['远航','Voyage'],practice:['演练','Practice'],sample:['模拟','Simulation']})[k]);
-const rTitle=()=>mode==='voyage'?`${t('远航','Voyage')} ${choices.loot.length+1}/5`:mode==='story'?pair(CHAPTERS[chart.chapter]):kindName(mode);
+const rTitle=()=>field?fieldName():mode==='voyage'?`${t('远航','Voyage')} ${choices.loot.length+1}/5`:mode==='story'?pair(CHAPTERS[chart.chapter]):kindName(mode);
 const isSaved=()=>['story','daily','voyage'].includes(mode);
 function record(){
   return {rules:RULES,id:logId,kind:mode,level:chart.id,spec:L.spec,par:chart.par,
@@ -197,7 +202,7 @@ function begin(x,m='story',trip=null,rec=null){
 function view(){
   if(ro)ro.disconnect();ro=null;
   app.innerHTML=`<section class="voyage-screen">
-    <header class="play-top"><div class="port-brand">${mark()}<span></span>${btn('map','Map',t('选关','Charts'),'quiet')}</div>
+    <header class="play-top"><div class="port-brand">${mark()}<span></span>${field?'':btn('map','Map',t('选关','Charts'),'quiet')}</div>
       <div class="now"><small>${rTitle()}</small><h2>${chart.id?p2(chart.id)+'　':''}${pair(chart.name)}</h2></div>
       ${toolbar()}</header>
     <div class="sea-layout">
@@ -214,7 +219,7 @@ function view(){
     </div>
     <div class="bottom-controls"><div class="portside">
       ${dotBtn('pause','Pause',t('暂停','Pause'))}
-      ${btn('restart','RotateCcw',t('重开','Restart'),'quiet')}
+      ${field?'':btn('restart','RotateCcw',t('重开','Restart'),'quiet')}
     </div>
     <div id="skills"></div>
     <div class="starboard">${btn('story','ScrollText',t('海域情报','Field notes'),'quiet')}${dotBtn('full',document.fullscreenElement?'Minimize':'Maximize',t('全屏切换','Full screen'))}</div>
@@ -239,7 +244,7 @@ const nextHelp=()=>{
 function draw(now=performance.now()){
   if(!canvas||!geom||page!=='play')return;
   const {ctx,w,h}=geom;
-  paint(ctx,w,h,L,s,{move:moves,boost,guide:nextHelp()??-1,forecast,hover,flip:face,ink:opts.ink,labels:opts.labels,tail:opts.tail},opts.reduce?.6:now/1000);
+  paint(ctx,w,h,L,s,{cacheTiles:true,move:moves,boost,guide:nextHelp()??-1,forecast,hover,flip:face,ink:opts.ink,labels:opts.labels,tail:opts.tail},opts.reduce?.6:now/1000);
 }
 function animate(now) {
   request=0;if(page!=='play'||!canvas?.isConnected||document.hidden||!geom)return;
@@ -301,6 +306,9 @@ function updateLedger(){
       ${taskLine(s.status==='won',t('抵达灯塔','Dock at beacon'),'port')}
       <div class="star-note">${I('Star',15,true)}${t('无伤且 '+chart.par+' 步内抵港','Full hull in ≤ '+chart.par+' turns')}</div>
     </div>`;
+  updateGuidance(lit);
+}
+function updateGuidance(lit=bitCount(s.lit)){
   const objective=s.status!=='sailing'?endWord(s.status):ready(L,s)?t('停在灯塔，带灯归港','Dock at the beacon'):s.lit===L.all?
     t('击破海眼，再归港','Defeat the eye, then dock'):t('收集海灯','Collect lights')+' '+lit+'/'+L.lights.length;
   let guidance='';
@@ -310,16 +318,20 @@ function updateLedger(){
   else if(boost)guidance=t('乘潮中 · 免伤，航程和炮力各 +1','Surge · shield, +1 range and fire');
   else if(hover!=null&&valid(L,s,hover))guidance=label(aim(hover))+' · '+moveText(preview(L,s,hover),true);
   else if(chart.id===3&&s.turn===0)guidance=t('红纹会受伤，停在墨哨旁可开炮','Avoid red. Land beside the scout to fire.');
+  else if(field?.arm==='B'&&s.turn===0)guidance=objective+t(' · 宝箱可跳过',' · Chest optional');
   else guidance=objective;
   $('#callout').innerHTML=`<span class="${hint!=null||boost?'is-boost':''}">${I(hint!=null?'Lightbulb':boost?'Zap':ready(L,s)?'Anchor':'Compass',19)}${guidance}</span>`;
 }
-function updateNav(){
+function readout(){
   const x=hover==null?null:preview(L,s,hover);
   const name=x?t('预览 · ','Preview · ')+label(x.at):t('领航提示','Navigator');
-  const dangerList=L.enemies.map((e,j)=>[e,s.health[j]]).filter(([e,h])=>h>0);
-  $('#navigator').innerHTML=`<h3>${I('Compass',18)} ${name}</h3><div class="readout">
+  return `<h3>${I('Compass',18)} ${name}</h3><div class="readout">
     ${x?`<div class="plot"><div>${label(s.at)} <span>·</span> ${label(x.at)}　${x.path.length} ${t('格','cells')}</div><strong class="${x.harm?'hurt':'ok'}">${moveText(x,true)}</strong><div>${infoIcon('Heart',x.next.hp,'heart')+infoIcon('Zap',x.next.energy,'electric')+infoIcon('Hourglass',L.limit-x.next.turn)}</div></div>`:`<p>${boost?t('乘潮能挡住本次所有反击，直航范围和火力各加一。','Surge blocks attacks and adds one to range and power.'):pair(chart.tip)}</p>`}
-    </div><div class="nearby">${dangerList.length?
+    </div>`;
+}
+function updateNav(){
+  const dangerList=L.enemies.map((e,j)=>[e,s.health[j]]).filter(([e,h])=>h>0);
+  $('#navigator').innerHTML=`<div id="liveCourse">${readout()}</div><div class="nearby">${dangerList.length?
       dangerList.map(([e,h])=>`<div>${stamp(e.kind,35)}<span>${enemyName(e.kind)} <em>${label(e.at)}</em></span><b>${h}</b></div>`).join(''):
       `<div>${stamp(L.chest<0?'tree':'chest',40)}<span>${L.chest<0?t('风平浪静','Clear waters'):s.loot?t('已拾取宝箱','Chest collected'):t('宝箱可选','Optional chest')}</span></div>`}
     </div><div class="last">${lastDetail||t('直航 1–'+L.reach+' 格','Sail 1–'+L.reach+' cells')}</div>`;
@@ -330,6 +342,7 @@ function updateNav(){
 function actions(){
   let a=btn('undo','Undo2',t('撤回','Undo')+' '+Math.max(0,2-undoCount),'skill',commands.length&&undoCount<2?'':'disabled');
   a+=btn('hint',hintWorker?'Hourglass':'Lightbulb',hintWorker?t('计算中','Solving'):t('提示','Hint'),'skill',hintWorker?'disabled':'');
+  if(field)a='';
   if(L.enemies.length)a+=btn('forecast','Eye',t('预判','Forecast'),'skill '+(forecast?'on':''),'aria-pressed="'+forecast+'"');
   a+=btn('boost','Zap',(boost?t('取消乘潮','Cancel'):t('乘潮','Surge'))+` <small>${s.energy}/2</small>`,'skill surge '+(s.energy===2?'charged ':'')+(boost?'on':''),'aria-pressed="'+boost+'" aria-disabled="'+(s.energy<2)+'"');
   $('#skills').innerHTML=a;
@@ -352,7 +365,7 @@ function showStep(u,persist=false){
   if(page!=='play'||locked||modal.open||!opts.confirm&&hold!=null)return;
   if(hold!==null&&!persist)return;
   if(u!=null&&!valid(L,s,u))return;
-  hover=u;updateLedger();updateNav();scheduleDraw();
+  hover=u;updateGuidance();$('#liveCourse').innerHTML=readout();scheduleDraw();
 }
 function go(a){
   if(locked||modal.open||!valid(L,s,a))return;
@@ -417,6 +430,7 @@ function getHint(){
   }catch{backup()}
 }
 function finish(){
+  if(field){sound.cue(s.status==='won'?'win':'fail');return fieldResults()}
   endRecord=record();locked=true;
   if(opts.keep){
     warnStore(storeLog(endRecord));
@@ -476,6 +490,7 @@ function relics(){
      <div class="relics">${all.map(i=>`<button class="relic" data-do="take:${i}">${I(['Shield','Zap','Timer','Flame','Sailboat'][i],24)}<div><b>${pair(RELICS[i].name)}</b><small>${pair(RELICS[i].text)}</small></div></button>`).join('')}</div>`,false,`${t('下一岛','Next')} · ${pair(byId(q.ids[k+1]).name)}`);
 }
 function pause(){
+  if(field)return fieldPause();
   dialog('pause',t('稍停片刻','Paused'),`<div class="v-stack">${btn('close','Play',t('继续航行','Resume'),'primary')}
   ${btn('restart','RotateCcw',t('重新开始','Restart'))}${btn('story','ScrollText',t('海域情报','Field notes'))}${btn('prefs','Settings2',t('设置','Settings'))}${btn('map','Map',t('选择海图','Select chart'))}
   ${btn('home','Home',t('返回首页','Main menu'),'quiet')}</div><p class="note">${opts.keep&&isSaved()?t('已在当前设备尝试自动保存。','Progress saves on this device when available.'):t('本局没有自动存档。','This run does not auto-save.')}</p>`);
@@ -558,6 +573,8 @@ async function share(){
 }
 function closeLayer(){
   stopReplay();const at=layer;
+  if(['fieldInvite','fieldEnd','fieldInvalid'].includes(at))return fieldExit();
+  if(at==='fair'&&location.hash==='#fair'){try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
   if(at==='result'){closeDialog();return home()}
   closeDialog();
   if(page==='play'&&s.status!=='sailing'&&endRecord)return result();
@@ -566,7 +583,7 @@ function closeLayer(){
 function lang(){
   if(locked)return;
   const at=layer;stopReplay();opts.lang=opts.lang==='en'?'zh':'en';saveOptions();closeDialog();
-  if(page==='play')view();else home();
+  if(page==='play')view();else if(at==='fieldInvite')return fieldStart(field.ticket);else home();
   if(at==='prefs')prefs();if(at==='guide')guide();
 }
 function soundToggle(){
@@ -585,8 +602,17 @@ function action(raw){
   if(locked&&doIt!=='sound')return;
   if(doIt!=='sound'&&doIt!=='boost')sound.cue(['guide','prefs','story','logs','map','pause'].includes(doIt)?'page':'button');
   if(!['auto','prev','after','share'].includes(doIt))stopReplay();
+  if(field){
+    if(['home','retry','restart','map'].includes(doIt))return fieldPause();
+    if(['hint','undo'].includes(doIt))return message(t('本次试玩不提供提示或撤回','Hints and rewinds are disabled in this session'));
+  }
   switch(doIt){
+    case 'fieldGo':if(field&&layer==='fieldInvite')return begin(byId(taskId),'practice');return;
+    case 'fieldQuit':if(field&&layer==='fieldPause')return fieldResults();return;
+    case 'fieldExit':return fieldExit();
+    case 'fieldFile':return fieldFile();
     case 'home':return home();
+    case 'fair':return fair.open();
     case 'close':return closeLayer();
     case 'lang':return lang();
     case 'sound':return soundToggle();
@@ -683,6 +709,7 @@ document.addEventListener('fullscreenchange',()=>{const b=$('[data-do=full]');if
 function route(){
   const hash=location.hash.slice(1),a=new URLSearchParams(hash),lv=+new URLSearchParams(location.search).get('level');
   home();
+  if(a.has('field'))return fieldStart(a.get('field'));
   if(a.has('chart')||a.has('replay')){
     try{
       if(a.has('chart'))return begin(customChart(fromToken(a.get('chart'))),'custom');
@@ -691,10 +718,58 @@ function route(){
   }
   if(hash==='map')return openMap();
   if(hash==='logs')return logs();
+  if(hash==='fair')return fair.open();
   if(hash==='daily')return dailyStart();
   if(byId(lv))return requestOpen(byId(lv));
 }
 window.addEventListener('storage',ev=>{if(ev.key===keys.scores)scores=getScore()});
 window.addEventListener('hashchange',route);
 saveOptions();route();
+
+
+
+// A facilitated, voluntary playtest. Its run never uses the campaign journal.
+// Only choosing "Download" creates a return file, including on an early exit.
+function fieldName(){return field.demo?t('预览 · ','Preview · ')+field.arm:t('单局试玩','Playtest')}
+function fieldStart(ticket){
+  try{
+    const demo=['previewA','previewB'].includes(ticket);
+    field={ticket,demo,...(demo?{arm:ticket.slice(-1)}:parseInvitation(ticket))};
+  }catch{
+    return dialog('fieldInvalid',t('邀请链接有缺失','Incomplete invitation'),`<p class="lede">${t('请向邀请人核对完整链接。没有开始试玩。','Ask the host to check the full link. No playtest has started.')}</p>${btn('fieldExit','Home',t('回到首页','Home'),'primary')}`)
+  }
+  dialog('fieldInvite',t('带五盏灯回家','Bring five lights home'),`<div class="prologue">
+    ${stamp('lamp',78)}
+    <p>${t('点发光的海格直航。沿途收灯，停在海眼旁会自动开炮。击破海眼后，带齐五盏灯停到灯塔。','Tap a glowing tile to sail. Collect lights on your path. Land beside the eye to fire automatically. Defeat it and dock at the beacon with all five lights.')}</p>
+    <div class="f-brief"><b>${I('Compass',18)} ${t('一次航行 · 最多 15 步','One voyage · Up to 15 turns')}</b>
+    <p>${t('这是一次关卡引导测试。没有提示或撤回，可以在暂停菜单里提前结束。不会覆盖存档。','This tests the game’s instructions. Hints and rewinds are disabled. End early from Pause. Your campaign save is safe.')}</p>
+    <p>${field.demo?t('这是预览模式，无法生成回执，也不会计入任何研究。','Preview only. No return file or study entry will be created.'):t('自愿参加。结束后可自行下载回执并交给邀请人。文件仅含随机编号、分组、走法、结局及可选回答，不含姓名或时间。游戏不会自动发送回执。','Participation is voluntary. After your run you may download and give the host a file containing random codes, group, moves, outcome and an optional answer. No name or time is recorded. Nothing is sent automatically.')}</p></div>
+    ${btn('fieldGo','Sailboat',field.demo?t('预览本局','Preview round'):t('同意并开始试玩','Agree and play'),'primary')}
+    <div class="double">${btn('lang','Languages',t('English','中文'),'quiet')}${btn('fieldExit','Home',t('先不参加','Decline'),'quiet')}</div></div>`,false,fieldName()+'  /  F1')
+}
+function fieldPause(){
+  dialog('fieldPause',t('靠岸休息','Take a break'),`<p class="lede">${t('结束后可以保留这次未走完的经历。直接离开将舍弃本局。','End now to keep a partial run, or leave to discard it.')}</p>
+    <div class="v-stack">${btn('close','Play',t('继续航行','Resume'),'primary')}
+    ${btn('fieldQuit','Anchor',t('提前结束','End early'))}${btn('fieldExit','Home',t('放弃并离开','Discard and leave'),'quiet')}</div>`,false,fieldName());
+}
+function fieldResults(){
+  const status=s.status==='sailing'?t('提前结束','Ended early'):endWord(s.status);
+  dialog('fieldEnd',status,`<div class="prologue">${stamp(s.status==='won'?'port':'ship',76)}
+    <p>${t('本次共航行 ','You sailed for ')+s.turn+t(' 步。感谢你参与试玩。',' turns. Thanks for playing.')}</p>
+    <label class="f-question"><span>${t('你认为通关一定要开宝箱吗？','Must you open the chest to win?')}</span>
+    <select id="fieldAnswer">${[['skip','跳过','Skip'],['yes','是','Yes'],['no','否','No'],['unsure','不确定','Not sure']].map(([k,a,b])=>`<option value="${k}">${t(a,b)}</option>`).join('')}</select></label>
+    <p class="note">${field.demo?t('预览不会生成文件或增加回收数。','Preview only. No file or study entry is created.'):t('如愿意反馈，请下载 JSON 文件，再自行交给邀请人。文件含随机编号、分组、走法、结局和上面的选择。没有自动上传。','To share feedback, download the JSON file and send it to your host. It contains random codes, group, moves, outcome and your selection. No automatic upload.')}</p>
+    <div class="v-stack">${field.demo?'':btn('fieldFile','Download',t('下载本局回执','Download return file'),'primary')}
+    ${btn('fieldExit','Home',t('离开试玩','Leave session'),field.demo?'primary':'quiet')}</div>
+    </div>`,false,fieldName()+'  /  F1');
+}
+function fieldFile(){
+  if(!field||field.demo||layer!=='fieldEnd')return;
+  download('TideLens-F1-'+field.key+'.json',replyFor(field.ticket,commands,$('#fieldAnswer').value));
+  message(t('已请求下载。本局未自动提交。','Download requested. Nothing has been sent.'));
+}
+function fieldExit(){
+  try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+  home()
+}
 

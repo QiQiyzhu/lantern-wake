@@ -1,0 +1,71 @@
+import {test} from 'node:test';
+import A from 'node:assert/strict';
+import fs from 'node:fs';
+import {routes,openFair,rank,done,manifest,craft,keyOf,decisions,fairGraph,nextWork,replayFair,canDeliver,fairDay} from '../docs/lib/festival.js';
+
+const fixture=JSON.parse(fs.readFileSync(new URL('../docs/data/fair.json',import.meta.url),'utf8'));
+test('LF-1 all 3,454 reachable release states are completable and conserve stock',()=>{
+  let seen=0,links=0;
+  for(const id of routes.keys()){
+    const g=fairGraph(id);A.equal(g.dead,0);
+    for(const [i,s] of g.states.entries()){
+      const x=manifest(s);
+      A.deepEqual(x.total,[14,14]);A.ok(s.board.every(x=>rank(x)<=4));
+      A.equal(s.board.filter(Boolean).length,4+s.pier.reduce((a,b)=>a+b)*2-s.sent*2+s.split-s.merged);
+      A.equal(s.spent,s.merged+s.split+s.sent+s.pier[0]+s.pier[1]-s.wind);
+      const move=nextWork(s,g);
+      if(done(s)){
+        A.deepEqual(x.bag,[0,0]);A.deepEqual(x.sea,[0,0]);A.equal(move,null);A.equal(g.dist[i],0);
+      }else{
+        A.equal(g.dist[i],move.d+move.cost);
+        A.ok(g.edges[i].every(e=>g.dist[i]<=e.cost+g.dist[e.j]));
+      }
+      links+=g.edges[i].length;seen++;
+    }
+  }
+  A.equal(seen,3454);A.equal(links,12754);
+});
+test('LF-1 next-step hints terminate even from over-merged positions, including free dock chains',()=>{
+  for(const id of routes.keys()){
+    const g=fairGraph(id);
+    for(const [i,origin] of g.states.entries()){
+      let s=origin,steps=0;
+      while(!done(s)){
+        const v=nextWork(s,g);
+        A.ok(v);s=craft(s,v.a);A.ok(++steps<64);
+      }
+      A.equal(s.spent-origin.spent,g.dist[i]);
+    }
+  }
+});
+test('LF-1 seven complete replays, every manifest and the free-dock accounting match',()=>{
+  const opt=[18,19,19,18,20,21,18];
+  for(const [id,e] of fixture.examples.entries()){
+    let s=openFair(id);
+    for(const command of e.moves){
+      const q=craft(s,command.a);
+      A.equal(q.spent-s.spent,command.cost);A.equal(q.board.join(''),command.bag);
+      A.equal(q.spent,command.spent);s=q;
+    }
+    A.ok(done(s));A.equal(s.spent,opt[id]);A.equal(s.spent,25+2*s.split-s.wind);
+    A.equal(craft(s,['deliver']),null);
+    A.deepEqual(replayFair(id,e.moves.map(x=>x.a)),s);
+  }
+});
+test('LF-1 removing split strands an exact inventory, restoring it yields a valid rescue',()=>{
+  const ex=fixture.counterexample,s=replayFair(ex.route-1,ex.actions);
+  A.deepEqual(s.board,[0,7,5,1,6,2,4]);
+  A.deepEqual(decisions(s,false),[]);A.ok(!canDeliver(s));
+  A.ok(canDeliver(craft(s,['split',6])));A.ok(done(replayFair(ex.route-1,[...ex.actions,...ex.rescue])));
+  const no=routes.reduce((n,_,i)=>n+fairGraph(i,7,false).dead,0);
+  A.equal(no,20);
+});
+test('LF-1 rejects bogus events and leaves room for withdrawal, repositioning and Shanghai day changes',()=>{
+  const s=openFair(1);A.equal(fairDay(Date.parse('2026-12-27T16:00:00Z')),0);
+  A.equal(fairDay(Date.parse('2026-12-27T15:59:59Z')),6);
+  for(const op of [['deliver'],['ship',1],['pair',1,1],['pair',0,5],['split',0],['slide',1,5],['slide',1,90],['bogus'],['pair','0',1],null]){
+    A.equal(craft(s,op),null);A.throws(()=>replayFair(1,[op]))
+  }
+  const a=craft(s,['slide',0,2]);A.equal(a.spent,0);A.equal(keyOf(a),keyOf(s));
+  A.deepEqual(craft(a,['slide',2,0]),s);A.throws(()=>openFair(7));
+});

@@ -41,6 +41,7 @@ export function createSound(opts){
   }
   function cue(k) {
     if(k==='win'){[1,1.25,1.5].forEach((v,j)=>one('bright',.42,v,.09*j));one('lamp',.58,1,.3)}
+    else if(k.startsWith('merge')){const j=Number(k.slice(5));one('pop',.32,.78);one('bright',.44,[1,1,.84,1,1.26][j],.045);if(j===4)one('lamp',.52,1.28,.14)}
     else if(k==='fail'){one('impact',.55,.7);one('pop',.35,.75,.26)}
     else if(k==='turn')one('ocean',.38,1.72);
     else if(k==='collect')one('lamp',.65,1.14,.16);

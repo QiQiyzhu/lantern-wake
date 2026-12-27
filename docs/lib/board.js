@@ -1,6 +1,7 @@
 import {GRID,N,cell,label,DIST,RAYS,legal,aim,preview,ready,danger,clamp} from './sea.js';
 const TAU=Math.PI*2, PI=Math.PI,cos=Math.cos,sin=Math.sin;
 const BASE=new URL('../assets/',import.meta.url);
+let whaleArt;
 const atlas=new Image();
 atlas.src=new URL('atlas.webp',BASE).href;
 export const spritesLoaded=atlas.decode().catch(()=>false);
@@ -18,7 +19,7 @@ export function stamp(ctx,name,x,y,size,alpha=1,flip=false) {
 }
 export function iconCanvas(el,name) {
   const c=el.getContext('2d');const put=()=>{c.clearRect(0,0,el.width,el.height);stamp(c,name,el.width/2,el.height/2,el.width)};
-  put();spritesLoaded.then(put);
+  put();if(!atlas.complete)spritesLoaded.then(put);
 }
 function hex(c,x,y,r) {
   c.beginPath();
@@ -82,6 +83,73 @@ function burst(c,p,u,time,col,n=22) {
 function drawRing(c,p,r,f,col,stroke=1.8) {
   c.lineWidth=stroke;c.strokeStyle=col;c.beginPath();c.arc(p.x,p.y,r,0,TAU*f);c.stroke();
 }
+// Only the current board gets a backing surface. In the shell all accepted
+// moves return a new immutable state. Heatmaps and editors always use direct paint.
+const waterLayers=new WeakMap();
+function shelves(c,u,ps,avail,hazard,ink,opts){
+  // Shallow tidal shelves, one per tile. Hatch and a warning marker remain in monochrome.
+  for(const p of GRID){
+    const i=p.id,{x,y}=ps[i],can=avail.includes(i),count=hazard[i];
+    const fade=.5+.5*Math.sin(.48+p.q+p.r*.35), hot=opts.heat?.[i]||0;
+    const accent=opts.boost?'#86ddff':'#85fbe5';
+    hex(c,x,y,u*.965);c.fillStyle='rgba(0,11,20,.36)';c.fill();c.save();c.clip();
+    const g=c.createLinearGradient(x,y-u,x,y+u);
+    if(count&&!opts.heat){
+      g.addColorStop(0,ink?'#874542':'rgba(190,55,71,.69)');g.addColorStop(1,'rgba(100,21,55,.81)');
+    }else if(can){
+      g.addColorStop(0,opts.boost?'rgba(64,174,219,.67)':'rgba(37,193,178,.58)');g.addColorStop(1,opts.boost?'rgba(16,69,120,.86)':'rgba(9,85,101,.9)');
+    }else{
+      g.addColorStop(0,'rgba(48,130,152,'+(.18+fade*.16)+')');
+      g.addColorStop(1,'rgba(1,34,56,.66)');
+    }
+    c.fillStyle=g;c.fillRect(x-u,y-u,2*u,2*u);
+    if(hot){c.fillStyle='rgba(255,110,57,'+(.16+.8*Math.sqrt(hot))+')';c.fillRect(x-u,y-u,2*u,2*u)}
+    if(count&&!opts.heat){
+      const gap=u*.30;
+      for(let z=-6;z<6;z++)line(c,{x:x+z*gap-u,y:y+u},{x:x+z*gap+u,y:y-u},ink?'rgba(255,223,199,.33)':'rgba(255,179,158,.16)',u*.062);
+    }
+    c.restore();
+    hex(c,x,y,u*.948);
+    c.lineWidth=can?Math.max(1.3,u*.035):Math.max(1,u*.022);
+    c.strokeStyle=count&&!opts.heat?can?'#ffb799':'rgba(248,126,127,.95)':can?accent:ink?'#78a9bd':'rgba(132,206,224,.43)';
+    c.stroke();
+    if(can&&count&&!opts.boost){hex(c,x,y,u*.861);c.setLineDash([3,4]);c.strokeStyle='rgba(255,238,192,.8)';c.stroke();c.setLineDash([])}
+  }
+}
+function shore(c,w,h,L,s,opts,u,ps,avail,hazard,ink,time,playable){
+  const cache=opts.cacheTiles&&!opts.edit&&!opts.heat;
+  const scale=c.getTransform();
+  const W=c.canvas.width,H=c.canvas.height;
+  if(cache&&scale.a===scale.d&&!scale.e&&!scale.f&&!scale.b&&!scale.c&&W*H<=4800000){
+    const last=waterLayers.get(c);
+    const same=last&&last.L===L&&last.s===s&&last.ink===ink&&last.boost===!!opts.boost&&last.playable===playable&&
+      last.w===w&&last.h===h&&last.W===W&&last.H===H&&last.scale===scale.a;
+    const sheet=last?.sheet||document.createElement('canvas');
+    if(!same){
+      if(sheet.width!==W)sheet.width=W;
+      if(sheet.height!==H)sheet.height=H;
+      const b=sheet.getContext('2d',{willReadFrequently:!!c.getContextAttributes?.().willReadFrequently});
+      b.setTransform(1,0,0,1,0,0);b.clearRect(0,0,W,H);
+      b.setTransform(scale.a,0,0,scale.a,0,0);b.lineCap='round';b.lineJoin='round';
+      shelves(b,u,ps,avail,hazard,ink,opts);
+      waterLayers.set(c,{sheet,L,s,ink,boost:!!opts.boost,playable,w,h,W,H,scale:scale.a});
+    }
+    c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(sheet,0,0);c.restore();
+  }else shelves(c,u,ps,avail,hazard,ink,opts);
+  // These short ripples stay inside the inscribed circle. Lighting, ship,
+  // attacks and tide remain animated independently of the cached layer.
+  for(const p of GRID){
+    const i=p.id,{x,y}=ps[i];
+    if((hazard[i]&&!opts.heat)||opts.heat?.[i])continue;
+    for(let j=0;j<3;j++){
+      const phase=i*2.56+time*(.5+j*.22)+j;
+      const a=(j-1)*.3;
+      const px=x+cos(phase)*.37*u,py=y+(a+.08*sin(phase*1.14))*u;
+      line(c,{x:px-u*.095,y:py},{x:px+u*.06,y:py},'rgba(135,240,255,'+(.055+.085*(.5+.5*sin(phase)))+')',Math.max(.65,u*.024));
+    }
+
+  }
+}
 export function paint(c,w,h,L,s,opts={},time=0) {
   if(w<5||h<5)return;
   c.clearRect(0,0,w,h);
@@ -101,41 +169,7 @@ export function paint(c,w,h,L,s,opts={},time=0) {
   }
   const goalReady=ready(L,active),ink=opts.ink||false;
   c.save();c.lineJoin='round';c.lineCap='round';
-  // Shallow tidal shelves, one per tile. Hatch and a warning marker remain in monochrome.
-  for(const p of GRID){
-    const i=p.id,{x,y}=ps[i],can=avail.includes(i),count=hazard[i];
-    const fade=.5+.5*Math.sin(time*.8+p.q+p.r*.35), hot=opts.heat?.[i]||0;
-    const accent=opts.boost?'#86ddff':'#85fbe5';
-    hex(c,x,y,u*.965);c.fillStyle='rgba(0,11,20,.36)';c.fill();c.save();c.clip();
-    const g=c.createLinearGradient(x,y-u,x,y+u);
-    if(count&&!opts.heat){
-      g.addColorStop(0,ink?'#874542':'rgba(190,55,71,.69)');g.addColorStop(1,'rgba(100,21,55,.81)');
-    }else if(can){
-      g.addColorStop(0,opts.boost?'rgba(64,174,219,.67)':'rgba(37,193,178,.58)');g.addColorStop(1,opts.boost?'rgba(16,69,120,.86)':'rgba(9,85,101,.9)');
-    }else{
-      g.addColorStop(0,'rgba(48,130,152,'+(.18+fade*.16)+')');
-      g.addColorStop(1,'rgba(1,34,56,.66)');
-    }
-    c.fillStyle=g;c.fillRect(x-u,y-u,2*u,2*u);
-    if(hot){c.fillStyle='rgba(255,110,57,'+(.16+.8*Math.sqrt(hot))+')';c.fillRect(x-u,y-u,2*u,2*u)}
-    if(count&&!opts.heat){
-      const gap=u*.30;
-      for(let z=-6;z<6;z++)line(c,{x:x+z*gap-u,y:y+u},{x:x+z*gap+u,y:y-u},ink?'rgba(255,223,199,.33)':'rgba(255,179,158,.16)',u*.062);
-    }else if(!hot){
-      for(let j=0;j<3;j++){
-        const phase=i*2.56+time*(.5+j*.22)+j;
-        const a=(j-1)*.3;
-        const px=x+cos(phase)*.37*u,py=y+(a+.08*sin(phase*1.14))*u;
-        line(c,{x:px-u*.095,y:py},{x:px+u*.06,y:py},'rgba(135,240,255,'+(.055+.085*(.5+.5*sin(phase)))+')',Math.max(.65,u*.024));
-      }
-    }
-    c.restore();
-    hex(c,x,y,u*.948);
-    c.lineWidth=can?Math.max(1.3,u*.035):Math.max(1,u*.022);
-    c.strokeStyle=count&&!opts.heat?can?'#ffb799':'rgba(248,126,127,.95)':can?accent:ink?'#78a9bd':'rgba(132,206,224,.43)';
-    c.stroke();
-    if(can&&count&&!opts.boost){hex(c,x,y,u*.861);c.setLineDash([3,4]);c.strokeStyle='rgba(255,238,192,.8)';c.stroke();c.setLineDash([])}
-  }
+  shore(c,w,h,L,s,opts,u,ps,avail,hazard,ink,time,playable);
   if(route.length>1) {
     for(let i=1;i<route.length;i++){
       const a=ps[route[i-1]],b=ps[route[i]];
@@ -248,6 +282,21 @@ export function paint(c,w,h,L,s,opts={},time=0) {
     }
     oval(c,x,y+u*.39,u*.83,u*.26,'rgba(0,26,42,.61)','#96f3e6',Math.max(1,u*.04));
     halo(c,x,y+.13*u,.84*u,'52,238,194',.18);
+    if(opts.tail==='whale'){
+      if(!whaleArt){whaleArt=new Image();whaleArt.src=new URL('festival.webp',BASE).href}
+      const sgn=flip?1:-1;
+      c.save();c.translate(x,y);
+      for(let j=0;j<7;j++){
+        const phase=(time*.77+j/7)%1,r=(.06+phase*.06)*u;
+        c.globalAlpha=.9*(1-phase);dot(c,sgn*u*(.32+phase*1.23),u*(.30+sin(time*4+phase*7)*.14),r,j%2?'#7efde7':'#ffd996')
+      }
+      if(whaleArt.complete&&whaleArt.naturalWidth){
+        c.globalAlpha=.97;c.translate(sgn*.94*u,(.30+.12*bob)*u);
+        if(flip)c.scale(-1,1);
+        c.drawImage(whaleArt,834,838,419,414,-.45*u,-.45*u,.9*u,.89*u)
+      }
+      c.restore()
+    }
     stamp(c,'ship',x,y+(-.23+bob*.046)*u,u*1.83,1,flip);
     if(opts.tail==='gold'||opts.tail==='ice')oval(c,x,y+.39*u,u*(.81+pulse*.21),u*(.27+pulse*.1),'',opts.tail==='gold'?'#ffd185':'#82c3ff',1.6);
   }
