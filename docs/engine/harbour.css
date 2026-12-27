@@ -11,6 +11,12 @@ header{height:92px;border-bottom:1px solid var(--stroke)}
 nav{font-size:15px;gap:34px;color:var(--muted)}
 h1,h2,h3,p,figure{margin:0}
 section{padding:76px 0;border-bottom:1px solid var(--stroke);scroll-margin-top:8px}
+.hero{border-bottom:0}.verify{background:linear-gradient(120deg,#0d333f,#092430);border:1px solid #32616b;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(18px,3vw,34px);margin:0 0 4px}
+.verify:hover{border-color:var(--mint);color:var(--ivory)}
+.verify strong{color:var(--mint);flex:none}
+.verify h2{font-size:clamp(24px,2.35vw,32px);margin:6px 0}
+.verify p{color:var(--muted);font-size:16px;margin:0}
+@media(max-width:680px){.verify{flex-direction:column;align-items:start;gap:12px}}
 .hero{display:grid;grid-template-columns: .86fr 1.28fr;align-items:center;gap:5%;padding:76px 0 74px}
 .kicker{color:var(--gold);font:bold 13px/1.55 system-ui;letter-spacing:.18em;margin-bottom:20px}
 h1,h2{font-family:var(--serif);font-weight:700;line-height:1.3;letter-spacing:.01em;text-wrap:balance}

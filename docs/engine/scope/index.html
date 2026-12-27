@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#061923">
+<title>放行之前 · 造灯铺的八次画面复查</title>
+<meta name="description" content="对比 Godot 引擎实际输出的两张截图，判断改动是否会影响玩家。查看分区对比与整屏对比的漏报和误报，调节判定阈值。">
+<link rel="icon" href="../../assets/wake.svg">
+<link rel="stylesheet" href="scope.css">
+<header><a class="brand" href="../"><img src="../../assets/wake.svg" width="34" height="34" alt="">双港之夜</a>
+<nav><a href="#bench">查看结果</a><a href="../twin-harbours.zip" download>复现包 ↓</a></nav></header>
+<main>
+<section class="review" id="review" aria-labelledby="title">
+<div class="eyebrow">造灯铺　 /　画面验收　<span>GODOT 4.6</span></div>
+<h1 id="title">画面改了，能放行吗？</h1>
+<p class="intro">切换两张实机截图。若改动会误导玩家就退回，纯装饰变化可以放行。</p>
+<div class="desk">
+<div class="viewer">
+ <div class="tools">
+  <div class="switch" role="group" aria-label="查看哪张截图"><button id="ref" aria-pressed="false">原版 <kbd>1</kbd></button><button id="rev" aria-pressed="true">改版 <kbd>2</kbd></button></div>
+  <button id="zoom" aria-pressed="false" class="subtle"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg>局部放大</button>
+ </div>
+ <div class="screen" id="display">
+  <div class="imagebox" id="imagebox"><img id="original" alt="" width="1440" height="900" draggable="false"><img id="candidate" alt="" width="1440" height="900" draggable="false"><i id="locator" hidden></i></div>
+  <span class="loading" id="loading">正在读取两张实录…</span>
+ </div>
+ <div class="below"><span id="viewState">改版</span><span>点击画面来回切换　·　1440 × 900</span></div>
+ <details id="access"><summary>用文字比较两张图</summary><p id="description"></p></details>
+</div>
+<aside class="panel">
+ <div class="meta"><b id="count">01 / 08</b><span id="points">已判 0 题</span></div>
+ <div id="progress" aria-label="选择画面"></div>
+ <div id="question">
+  <h2 id="situation"></h2><p id="task"></p>
+  <div class="buttons">
+   <button class="solid" id="fail" disabled>退回修改<span>有玩法信息错误</span></button>
+   <button class="outline" id="pass" disabled>可以放行<span>装饰变化</span></button>
+  </div>
+  <button class="hint" id="clue">看一条提示</button><p id="cue" hidden></p>
+ </div>
+ <div id="solution" hidden>
+  <div id="mark"></div><h2 id="verdict"></h2><p id="reason"></p>
+  <div class="finding" id="finding"></div>
+  <button id="next" class="solid">下一张 →</button>
+ </div>
+ <div id="end" hidden><h2 id="final"></h2><p id="summary"></p><div class="buttons"><a class="solid" href="#bench">核对机器判断 ↓</a><button class="outline" id="retry">再试一轮</button></div></div>
+ <p id="status" class="sr" aria-live="polite"></p>
+ <div class="security">选择只留在当前页面。刷新可重来。</div>
+</aside>
+</div>
+</section>
+<section class="bench" id="bench" aria-labelledby="resultTitle">
+<div class="eyebrow">对照实验　 /　<span>SCREEN REGRESSION</span></div>
+<h2 id="resultTitle">改错一个数字，整屏只有 0.0067% 不同</h2>
+<p class="intro">改版把空位数多算了一个。整屏比较没有报警，盯住空位计数就能发现。相反，只把空格里的装饰圆环放大，分区检查也会误报。</p>
+<div class="summaryGrid">
+ <div><b>36</b><span>次原生引擎运行</span></div><div><b>360</b><span>张同进度截图</span></div>
+ <div><b>16</b><span>处人工改动</span></div><div><b>2</b><span>套分辨率与语言组合</span></div>
+</div>
+<div class="lab">
+ <div class="head"><h3>调阈值，查误判</h3><button class="subtle" id="restore">还原校准值</button></div>
+ <label for="split">选择对照组</label><select id="split">
+  <option value="wide">复查组 · 1440 × 900 · 中文开场</option>
+  <option value="compact">同一复查组 · 1008 × 630 · 英文开场</option>
+  <option value="calibration">校准组 · 1440 × 900 · 中文开场</option>
+  <option value="repeat">同一校准组 · 1008 × 630 · 英文开场</option>
+ </select>
+ <div class="methods">
+  <article><h4>按整屏计算</h4><p id="aResult"></p><div id="acells" class="cells"></div><label for="full">报警阈值 <output id="aVal" for="full"></output></label><input type="range" id="full" step="1" min="0" max="13"></article>
+  <article><h4>按关键区域计算</h4><p id="bResult"></p><div id="bcells" class="cells"></div><label for="areas">报警阈值 <output id="bVal" for="areas"></output></label><input id="areas" type="range" step="1" min="0" max="13"></article>
+ </div>
+ <div class="legend"><span>✓　判断正确</span><span>漏　应退回却放行</span><span>误　仅装饰变化却报警</span></div>
+ <p id="learn" class="dynamic" aria-live="polite"></p>
+ <div class="tbl" role="region" tabindex="0" aria-label="每个改动的实测结果"><table><thead><tr><th>人工改动</th><th>整屏峰值</th><th>区域峰值</th><th>变化最大的区域</th><th>判定依据</th></tr></thead><tbody id="table"></tbody></table></div>
+ <p class="foot">表中各列独立取十帧最大值。前面的互动环节每题只展示一帧。两处的百分比可能不同。</p>
+</div>
+<details class="notes"><summary>数据怎么来的？</summary>
+<p>两种设置各自运行原版、原版复跑和 16 个单改动版本。每次按固定进度操作，截取从开场到切换语言的十帧。每轮截图流程都通过了 67 项检查。最后一帧会反转语言，两个设置同时改变了语言和分辨率，不能单独归因。</p>
+<p>同设置、同进度下，RGB 任一通道相差超过 32 就计为发生变化。整屏法用变化像素除以整张图的像素数。分区法分别统计预先划定的物品、订单、提示、按钮等矩形，取比例最大的一块。两个方法都在十帧中取峰值，严格大于所选阈值才报警。</p>
+<p>先用八个改动在大图上选阈值，再检查另八个改动。候选值从 0.005% 起逐级翻倍，共 14 档。漏报与误报权重相同，先减少总错误，同分时取误报少的一档，再同分取更高的阈值。原版重复运行在此判据下未触发差异。</p>
+<p>所有改动和区域由同一项目预先设计。两种设置用了相同的改动，样本量有限。这里只考察画面变化提示能力，没有测试视觉模型，也没有真人评分。真正发版前仍需人来判断变化是否合理。</p>
+</details>
+<div class="downloads"><a href="../screen-review.json">原始测量记录 ↗</a><a href="https://github.com/QiQiyzhu/lantern-wake/blob/main/engine/evaluation/screen_review.py">复现脚本 ↗</a><a href="../">规则测试与引擎实录 ↗</a></div>
+</section>
+</main>
+<footer><p>《灯潮航线》原创项目　·　项目方向、七格玩法与验收要求由项目发起者提出，代码、画面与评测有 AI 协助。</p><a href="#review">回到画面 ↑</a></footer>
+<noscript>请启用 JavaScript 以切换画面。原始测量记录和复现脚本可直接打开。</noscript>
+<script type="module" src="scope.js"></script>
+</html>
