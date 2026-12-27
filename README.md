@@ -8,7 +8,11 @@
 
 ![同一版海图固定随机种子，替换第一步](preview/one-move.webp)
 
-**LW 1.2** · 主线与研究工具均可离线重放。立体推演使用 Three.js 0.188.0，随包保留 [MIT 许可](docs/helm/LICENSE.txt)。不支持 WebGL 2 时保留二维推演和接手操作。
+**LW 1.3** · 主线与研究工具均可离线重放。立体推演使用 Three.js 0.188.0，随包保留 [MIT 许可](docs/helm/LICENSE.txt)。不支持 WebGL 2 时保留二维推演和接手操作。
+
+[64 秒产品演示](https://qiqiyzhu.github.io/lantern-wake/lab/#tour) · [造灯铺的一个选择](https://qiqiyzhu.github.io/lantern-wake/#choice) · [合成前的订单提示如何验证](https://qiqiyzhu.github.io/lantern-wake/study/#choice)
+
+[珍珠与解锁](https://qiqiyzhu.github.io/lantern-wake/lab/#pearl)可以改宝箱奖励和尾迹门槛，对照逐局计分与存档余额，再从任意一次入账跳回录像。[下载 Excel 数值表](https://qiqiyzhu.github.io/lantern-wake/data/balance.xlsx)，可修改撞击、奖励和订单参数，并用固定模拟记录检查结果。
 
 ## 用一分钟检查作品
 
@@ -66,11 +70,19 @@ Use Node.js 24, run `node studies/serve.js 4328` and open [the English game](htt
 
 研究包不含页面与媒体，只含重跑实验所需的最小目录。无需启动服务器。
 
+在 `/lab/#tour` 播放 64 秒实机演示，点击章节可以定位到一次具体入账，或把两组参数带回计算页。`/#choice` 是不存档的造灯铺练习，含一个可立即交单的局面。可保留锦鲤灯或合成楼阁灯，确认前会比较剩余最少步数。七班 5,154 种合成选择中，575 种会耗尽未交委托需要的台面物品，其中 545 种仍能沿最短路线完成。按状态与合成种类计数，非玩家触发频率。
+
 ## 看一条反例
 
 在潮镜选择「对照回放」，关卡选 12，脚本选逐灯，结果选通关变失败。种子 20261344 对应第一条。初稿 14 步通关，发布版 15 步超时。使用「首个分歧」定位第一步，分歧是可核对的观察，不能单独证明因果。
 
 回到数值实验，选择「开局潮能回调」。基线为发布版，偏移 −1，种子从 700100 开始，各策略 128 个。通关数从 140 到 65，转胜 16、转败 91。检查同一脚本下的改动后，在评审记录导出假设与验证计划。
+
+## 珍珠计分与存档
+
+游戏结算区同时显示本局得分、该关最高和累计余额。主线只加上超过旧纪录的部分。多次通关仍可提高星级和最少步数。每日挑战不增加主线珍珠。
+
+在 `/lab/#pearl` 里先比较「宝箱加一」与「门槛减一」，点开某一份模拟存档，选第 13 次尝试，再从余额回看对局。Excel 数值表也能从这里下载。表内原始计分数据来自 LW 1.2，1.3 没有改动关卡和计分标准。发布版的星蓝解锁仍为 45，宝箱仍为 5 颗。模拟结论只用于确定下一次试玩要比较的方案。
 
 ## 一手之差
 
@@ -95,6 +107,7 @@ node --test tests/*.test.js
 node studies/tune.js
 node studies/benchmark.js
 python studies/audit.py
+python studies/payout.py
 node studies/ablation.js
 node studies/fork.js
 node studies/check_fork.js | python studies/check_fork.py

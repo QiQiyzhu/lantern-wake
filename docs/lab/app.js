@@ -2,23 +2,25 @@
 import {I,E,$,$$,state,main,close,root,loadData,popup,toast,link,button,ib,empty,head,urlFor,share,fmt,keys,getStore} from './kit.js';
 const rail=$('#rail');
 const entries={
+  tour:['产品演示','CirclePlay','tour','tour','light'],
   overview:['关卡总览','LayoutDashboard','summary','overview','all'],
   path:['路径诊断','Route','summary','path','all'],
   runs:['对照回放','GitCompare','replays','runs','all'],
   risk:['风险排序','Radar','risk','risk','risk'],
   tune:['数值实验','FlaskConical','experiment','tune','all'],
+  pearl:['珍珠与解锁','Shell','pearl','pearl','all'],
   editor:['海图编辑','PencilRuler','editor','editor','light'],
   local:['我的航迹','NotebookText','replays','local','light'],
   field:['试玩研究','Users','field','field','light'],
   ab:['独立分流检验','Scale','external','ab','light'],
   review:['评审记录','ClipboardCheck','review','review','light']
 };
-const sets=[['版本分析',['overview','path','runs','risk']],['设计与调试',['tune','editor','local']],['评审工具',['field','ab','review']]];
+const sets=[['版本分析',['overview','path','runs','risk']],['设计与调试',['tune','pearl','editor','local']],['评审工具',['field','ab','review']]];
 const nav=()=>sets.map(([h,items])=>`<div class="nav-group"><h2>${h}</h2>${items.map(key=>`<a href="#${key}" data-pane="${key}">${I(entries[key][1],19)}<span>${entries[key][0]}</span>${key==='review'?'<small id="noteCounter"></small>':''}</a>`).join('')}</div>`).join('');
 rail.innerHTML=`<div class="brand"><a href="#overview"><img src="../assets/lens.svg" alt=""><span>潮镜<small>TideLens</small></span></a>${ib('menu','X','关闭导航')}</div>
  <div class="project-wrap"><a class="project" href="../"><img src="../assets/wake.svg" alt=""><span>灯潮航线<small>Lantern Wake</small></span>${I('Gamepad2',20)}</a></div>
  <nav aria-label="模块导航">${nav()}</nav>
- <div class="rail-bottom"><a href="../study/">${I('BookOpenText',18)}开发手记</a><button data-a="help">${I('CircleHelp',18)}使用与数据说明</button><span class="version">TideLens 1.1 · LW-01</span></div>`;
+ <div class="rail-bottom"><a data-pane="tour" href="#tour">${I('CirclePlay',18)}产品演示</a><a href="../study/">${I('BookOpenText',18)}开发手记</a><button data-a="help">${I('CircleHelp',18)}使用与数据说明</button><span class="version">TideLens 1.3 · LW-01</span></div>`;
 let current=null,screen='',revision=0;
 function updateCount(){
   const v=getStore(keys.issues);$('#noteCounter').textContent=Array.isArray(v)&&v.length?v.length:'';
@@ -30,7 +32,7 @@ function help(){
   popup('使用与数据说明',`<div class="reading">
   <h3>从一条反例开始</h3>
   <p>在总览中选一关，查看超时、沉没和卡点。进入对照回放，找到结果翻转的一步。带着猜想进入数值实验，只改一个参数，再用评审记录导出结论和待验证事项。</p>
-  <h3>五种数据不能混用</h3><ul><li><b>版本分析</b>以 12 关、3 个固定脚本、512 个种子形成 18,432 对模拟，A 为初稿，B 为发布版。两边共享随机输入。没有采集玩家数据。</li>
+  <h3>五种数据不能混用</h3><ul><li><b>版本分析</b>以 12 关、3 个固定脚本、512 个种子形成 18,432 对模拟，A 为初稿，B 为发布版。两边共享随机输入。没有采集玩家数据。珍珠与解锁只重新计分，模拟存档按同一脚本的相邻种子分组。</li>
    <li><b>数值实验</b>在本机生成一批新对局。不同参数、筛选或种子都会改变结果。</li>
    <li><b>我的航迹</b>只读本浏览器已结算的对局和显式导入的记录。可在游戏日志里清除本机航迹。</li>
    <li><b>试玩研究</b>只复核主动交回的单局回执。名额不等同于真人数量。邀请表与回执在本机保存，可备份或清除。</li>
@@ -47,8 +49,8 @@ const canonical=hash=>{
 };
 function mast(id){
   const name=entries[id][0];
-  const cat=sets.find(([,a])=>a.includes(id))[0];
-  const type=['overview','path','runs','risk'].includes(id)?'脚本模拟':id==='ab'?'外部数据 · 本地计算':id==='tune'?'本机模拟':'本地工作区';
+  const cat=id==='tour'?'作品介绍':sets.find(([,a])=>a.includes(id))[0];
+  const type=id==='tour'?'实机与脚本模拟':['overview','path','runs','risk','pearl'].includes(id)?'脚本模拟':id==='ab'?'外部数据 · 本地计算':id==='tune'?'本机模拟':'本地工作区';
   $('#mast').innerHTML=`<button class="btn square" type="button" id="drawer" aria-label="打开导航" aria-expanded="false" data-a="menu">${I('Menu')}</button>
   <div class="crumb"><img src="../assets/lens.svg" alt=""><span>${cat}</span>${I('ChevronRight',14)}<b>${name}</b></div>
   <div class="mast-tools"><button data-a="help" class="data-src"><i></i>${type}</button>${link('../','Gamepad2','试玩','play-link')}${ib('help','CircleHelp','使用说明')}</div>`;

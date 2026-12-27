@@ -62,6 +62,15 @@
      <div><span>测试与开发</span><b>目标本身可达吗？</b><p>移动海灯或调整相位，分别搜索最短通关和最短无伤路线。预算耗尽显示「未判定」。</p><a href="../lab/#editor?lv=11">打开海图编辑</a></div>
      <div><span>产品评审</span><b>得到什么，代价多大？</b><p>检查通关、超时、沉没和平均回合，保留参数、范围、证据链接和下一轮验证计划。</p><a href="../lab/#review">打开评审记录</a></div>
     </div>
+    <h3 id="payout">多给一颗珍珠，能提早解锁吗？</h3>
+    <p>主线里，每关只把最高分计入存档。第一关拿 10 颗，重玩再拿 10 颗，余额仍是 10。结算面板现在同时展示本局得分、本关纪录和实际增量，避免把重复通关当成重复入账。</p>
+    <p>把发布版 18,432 局按策略和相邻的四个种子组成 384 份模拟存档，每档从第一关到末关，各尝试四次。逐局把通关宝箱从 5 颗改为 6 颗，总分多 2,134，但余额只多 1,172。到达「星蓝」门槛 45 颗的时间只在两份存档中提前。</p>
+    <div class="grid-table"><table><thead><tr><th>同一批 384 份存档</th><th>最终余额之和</th><th>提前解锁</th><th>同次解锁</th></tr></thead>
+     <tbody><tr><td>原版</td><td>66,973</td><td>基准</td><td>基准</td></tr>
+     <tr><td>只把宝箱加一</td><td>68,145</td><td>2</td><td>382</td></tr>
+     <tr><td>只把门槛减一</td><td>66,973</td><td>7</td><td>377</td></tr></tbody></table></div>
+    <p><b>下一轮先测门槛。</b>如果目标是更早看到新尾迹，门槛更直接，也不改变其他尾迹的余额。把每档改为四个间隔 128 的种子，两个方案分别提前 1 份和 8 份。分组方式能影响结果。固定脚本不会学习、退出或主动取箱，还需要让玩家自己决定是否重试。</p>
+    <div class="links"><a class="primary" href="../lab/#pearl">打开存档试算</a><a href="../data/balance.xlsx" download>下载数值工作簿</a><a href="../data/payout.json" download>复核运算结果</a></div>
     <h3>一份能执行的验收约定</h3>
     <div class="checkpoints">
       <div><b>01</b><div><h4>定位与复现</h4><p>从任意关卡进入样本，重放命令后，终局、步数和关键计数必须与摘要吻合。若不吻合，中止比较。</p></div></div>
@@ -122,6 +131,11 @@
       <div id="forkBoard" aria-label="造灯铺的七格工作台与两个渡口"></div>
     </div>
     <p>供应船一次卸两件货。上面的局面是从起点经过 15 次操作抵达的。空位只剩一个，台上没有两件相同的东西。若不能拆分，玩家就必须撤回或重开。</p>
+    <h3 id="choice">合成前，把选择留给玩家</h3>
+    <p>保留七格。点选两件同级物品时，只有在合成会用完某一笔未交委托的同款物品时，才展示订单号、物品和最少剩余步数。保留不扣步数，确认才消耗材料。已经合成了，仍可拆回。</p>
+    <p>在第二班试一次。此时锦鲤灯和风铃都齐了。先交单，最快还要 9 步完成全部委托。合成楼阁灯也能通关，连这次合成一起算，最快需要 11 步。</p>
+    <div class="links"><a class="primary" href="../#choice">试试这一步 · 不改存档</a></div>
+    <p>按班次、订单、两船进度和台面物品种类及数量去重。七班共有 5,154 种可选合成，其中 575 种会用尽订单所需物品。545 种仍有同样短的解，18 种多 1 步，12 种多 2 步。提示只说明后果，不拦截选择。这些是枚举结果，玩家会多常看到提示、会不会觉得打扰，仍需试玩核实。</p>
     <h3>改工作台，还是改规则？</h3>
     <p>选一个容量，再试试开关拆分。七套固定供货顺序都从第一单开始，先找出所有能到达的局面，再从终点反推哪些局面还能交齐三单。</p>
     <div class="audit-control">
@@ -161,6 +175,7 @@
     <pre><code>node --test tests/*.test.js
 node studies/benchmark.js
 python studies/audit.py
+python studies/payout.py
 node studies/ablation.js
 node studies/fork.js
 node studies/check_fork.js | python studies/check_fork.py
@@ -180,6 +195,6 @@ node studies/features.js | python studies/fit.py</code></pre>
   </div>
  </article>
 </main>
-<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.2</span></footer>
+<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.3</span></footer>
 <script type="module" src="./notes.js"></script>
 </body></html>

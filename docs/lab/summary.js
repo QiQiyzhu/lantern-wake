@@ -74,7 +74,7 @@ export function overview(params){
     const why=counter?`${nameOf(top.id)}有 ${fmt(top.lost)} 对从通关变成失败，占选中范围内转败样本的 ${pct(top.lost/d.lost,1)}。`:
       d.gained?`有 ${fmt(d.gained)} 对从失败变成通关，暂无反向变化。`:'当前范围通关结果一致。可查看基础路径或切换其他关卡。';
     main.innerHTML=title('关卡总览',`初稿 A 与发布版 B 的同种子对照 · ${fmt(rows.length)} 对脚本模拟`,
-      button('export','Download','导出明细')+link('#tune?lv='+(f.level||12),'FlaskConical','新建实验','primary'))+
+      link('#tour','CirclePlay','64 秒演示')+button('export','Download','导出明细')+link('#tune?lv='+(f.level||12),'FlaskConical','新建实验','primary'))+
      `<div class="filters overview-filters"><div class="tools">${select('level',f.level,maps(),'样本关卡')+select('brain',f.brain,bots(),'策略筛选')}
       ${f.level||f.brain!==-1?button('reset','RotateCcw','清除','text'):''}</div>
       <div class="tools meta">${I('Layers',16)} LW-01 <i></i> ${fmt(d.blocks)} 个种子 ${ib('permalink','Share2','复制筛选链接')}</div></div>`+

@@ -3,7 +3,7 @@ import {createReadStream,statSync} from 'node:fs';
 import {join,resolve,extname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../docs/',import.meta.url));
-const MIME={'.mp3':'audio/mpeg','.js':'text/javascript;charset=utf-8','.html':'text/html;charset=utf-8','.json':'application/json','.css':'text/css;charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.webp':'image/webp','.ico':'image/x-icon','.txt':'text/plain;charset=utf-8','.zip':'application/zip','.csv':'text/csv;charset=utf-8','.pdf':'application/pdf','.png':'image/png','.mp4':'video/mp4'};
+const MIME={'.mp3':'audio/mpeg','.js':'text/javascript;charset=utf-8','.html':'text/html;charset=utf-8','.json':'application/json','.css':'text/css;charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.webp':'image/webp','.ico':'image/x-icon','.txt':'text/plain;charset=utf-8','.zip':'application/zip','.csv':'text/csv;charset=utf-8','.pdf':'application/pdf','.png':'image/png','.xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','.mp4':'video/mp4'};
 const server=createServer((req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Cache-Control','no-cache');
   try{

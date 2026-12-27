@@ -186,6 +186,7 @@ export function start3D({canvas,reduced,lost}){
     canvas.removeEventListener('webglcontextlost',onLoss);
     for(let obj of cache.values())obj.geometry.dispose();
     tiles.dispose();sun.dispose();disposeGroup(scene);renderer.dispose();
+    if(!context.isContextLost())context.getExtension('WEBGL_lose_context')?.loseContext();
   }
   function onLoss(e){e.preventDefault();if(!removed)lost()}
   canvas.addEventListener('webglcontextlost',onLoss);

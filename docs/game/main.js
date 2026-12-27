@@ -5,6 +5,7 @@ import {paint,surface,spritesLoaded,iconCanvas} from '../lib/board.js';
 import {icon as I} from '../lib/icons.js';
 import {createSound} from './sound.js';
 import {parseInvitation,replyFor,taskId} from '../lib/field.js';
+import {balance,tails,updateRecord} from '../lib/bounty.js';
 import {installFair,unlocked} from './fair.js';
 import {createSky} from './sky.js';
 const $=sel=>document.querySelector(sel),$$=s=>Array.from(document.querySelectorAll(s)),app=$('#app'),modal=$('#dialog'),notice=$('#notice');
@@ -24,7 +25,7 @@ const scoreInit=()=>({levels:{},days:{},pearl:0,voyage:0});
 function getScore() {
   const d=getStore(keys.scores);if(!d?.levels||!d.days||!Number.isFinite(d.pearl))return scoreInit();return d;
 }
-let scores=getScore();
+let scores=getScore(),payout=null;
 const totalStars=()=>LEVELS.reduce((r,l)=>r+Math.max(0,Math.min(3,scores.levels[l.id]?.stars||0)),0);
 const tag=n=>`<span class="chapter-tag">${t('第 '+n+' 海域','Sector '+n)}</span>`;
 const stars=(n,max=3)=>`<span class="stars" aria-label="${n}/${max}">${Array.from({length:max},(_,i)=>`<i class="${i<n?'lit':''}">${I('Star',16,i<n)}</i>`).join('')}</span>`;
@@ -103,7 +104,7 @@ function home(){
         <span class="coin cyan">${I('Shell',17)} ${Math.floor(scores.pearl)}</span>
       </div>
     </div>
-    <footer class="title-bottom"><a href="./lab/" class="labdoor">${I('ChartNoAxesCombined',19)} ${t('潮镜 · 关卡分析台','TideLens · Analysis')}</a><a href="./helm/" class="helmd">${t('3D 推演','3D Helm')}</a><a href="./study/">${t('开发手记','Field notes')}</a><span>LW 1.2</span></footer>
+    <footer class="title-bottom"><a href="./lab/" class="labdoor">${I('ChartNoAxesCombined',19)} ${t('潮镜 · 关卡分析台','TideLens · Analysis')}</a><a href="./helm/" class="helmd">${t('3D 推演','3D Helm')}</a><a href="./study/">${t('开发手记','Field notes')}</a><span>LW 1.3</span></footer>
     </section>`;
   signs();
 }
@@ -135,7 +136,7 @@ function prefs(){
   dialog('prefs',t('航行设置','Settings'),`<div class="pref-list">
    ${ranges.map(([key,a,b])=>`<label>${t(a,b)}<input type="range" min="0" max="100" value="${opts[key]}" data-opt="${key}"><output>${Number(opts[key])}</output></label>`).join('')}
    ${flags.filter(([k])=>!field||k!=='keep').map(([key,a,b])=>`<label>${t(a,b)}<input type="checkbox" role="switch" data-opt="${key}" ${opts[key]?'checked':''}></label>`).join('')}
-    <label>${t('船尾光迹','Wake')}<select data-opt="tail">${[['green','青波','Jade',0],['gold','鎏金','Amber',18],['ice','星蓝','Starlit',45],...((fair.eligible()||unlocked())?[['whale','鲸光','Whalelight',0]]:[])].map(([k,a,b,cost])=>`<option value="${k}" ${cost>scores.pearl?'disabled':''} ${opts.tail===k?'selected':''}>${t(a,b)}${cost>scores.pearl?' · '+cost+t(' 珍珠解锁',' pearls'):''}</option>`).join('')}</select></label>
+    <label>${t('船尾光迹','Wake')}<select data-opt="tail">${[['green','青波','Jade',0],...tails,...((fair.eligible()||unlocked())?[['whale','鲸光','Whalelight',0]]:[])].map(([k,a,b,cost])=>`<option value="${k}" ${cost>scores.pearl?'disabled':''} ${opts.tail===k?'selected':''}>${t(a,b)}${cost>scores.pearl?' · '+cost+t(' 珍珠解锁',' pearls'):''}</option>`).join('')}</select></label>
     <p class="note">${field?t('试玩不会写入航海日志或覆盖主线。','Sessions do not create log entries or replace campaign progress.'):t('航局只保存在本浏览器。关掉记录后，已存的日志仍可查看或在日志页清除。','Runs stay in this browser. Turning storage off keeps earlier runs until cleared in Logbook.')}</p>
     <div class="double">${btn('lang','Globe',t('Switch to English','切换到中文'))}${btn('close','Check',t('完成','Done'),'primary')}</div></div>`);
 }
@@ -431,7 +432,7 @@ function getHint(){
 }
 function finish(){
   if(field){sound.cue(s.status==='won'?'win':'fail');return fieldResults()}
-  endRecord=record();locked=true;
+  endRecord=record();locked=true;payout=null;
   if(opts.keep){
     warnStore(storeLog(endRecord));
     if(getStore(keys.stage)?.id===logId)drop(keys.stage);
@@ -441,9 +442,10 @@ function finish(){
     if(opts.keep)scores=getScore();
     const row=mode==='story'?scores.levels:mode==='daily'?scores.days:null;
     if(row){
-      const id=mode==='story'?chart.id:chart.day,was=row[id]||{};
-      row[id]={stars:Math.max(star,was.stars||0),best:Math.min(s.turn,was.best||99),earned:Math.max(prize,was.earned||0)};
-      scores.pearl=Object.values(scores.levels).reduce((n,v)=>n+(v.earned||0),0);
+      const id=mode==='story'?chart.id:chart.day;
+      const result=updateRecord(row,id,s.turn,star,prize);
+      scores.pearl=balance(scores.levels);
+      if(mode==='story')payout={...result,total:scores.pearl};
       const days=Object.keys(scores.days).sort();while(days.length>60)delete scores.days[days.shift()];
     }
     if(mode==='voyage'&&choices.loot.length===4)scores.voyage=(scores.voyage||0)+1;
@@ -464,12 +466,22 @@ function result(){
   else if(['custom','practice'].includes(mode))focus=`<a href="${urlFor('lab/','edit='+token(endRecord))}" class="primary">${I('PencilRuler')} ${t('编辑海图','Edit chart')}</a>`;
   else focus=btn('map','Map',t('其他海图','More charts'),'primary');
   const report=t('复盘','Analyze');
+  let payoutNote=t('仅主线珍珠计入尾迹解锁。','Only campaign pearls unlock wakes.');
+  if(payout){
+    const {total,gain,best}=payout;
+    const open=tails.filter(x=>x[3]<=total&&x[3]>total-gain),next=tails.find(x=>x[3]>total);
+    const unlocked=open.map(x=>t(x[1],x[2])).join(' / ');
+    payoutNote=t('本局 '+prize+' · 本关最高 '+best+' · 累计 '+total,'Run '+prize+' · Chart best '+best+' · Total '+total);
+    payoutNote+='<br>'+(open.length?t('已解锁「'+unlocked+'」，可在设置中装备。',unlocked+' unlocked. Equip it in Settings.'):
+      gain===0?t('本关只记最高分，这次未增加珍珠。','Only a new best adds pearls.'):
+      next?t('再得 '+(next[3]-total)+' 颗解锁「'+next[1]+'」。',(next[3]-total)+' more to unlock '+next[2]+'.'):t('已解锁全部珍珠尾迹。','All pearl wakes unlocked.'));
+  }
   dialog('result',win&&mode==='voyage'&&!more?t('五岛凯旋','Voyage complete'):endWord(s.status),
    `<div class="settle ${win?'win':''}">
      ${win?stars(count):stamp('ship',76)}
      ${win?`<div class="results-mini">${[[true,t('抵达灯塔','Docked')],[s.hp===L.hp,t('全程无伤','Full hull')],[s.turn<=chart.par,t(chart.par+' 步内','Par '+chart.par)]].map(([ok,txt])=>`<span class="${ok?'yes':''}">${I(ok?'CircleCheck':'Circle',16)}${txt}</span>`).join('')}</div>`:`<p>${details}</p>`}
-     <div class="receipt">${infoIcon('Hourglass',s.turn+' / '+L.limit)}${infoIcon('Heart',s.hp,'heart')}${infoIcon('Shell','+'+prize,'electric')}</div>
-     <p class="note">${win?(mode==='story'?t('珍珠累计按每关历史最高收益计算。','Only your best pearl total per story chart counts.'):t('仅主线珍珠计入尾迹解锁。','Only campaign pearls unlock wakes.')):pair(chart.tip)}</p>
+     <div class="receipt">${infoIcon('Hourglass',s.turn+' / '+L.limit)}${infoIcon('Heart',s.hp,'heart')}${infoIcon('Shell',payout?'+'+payout.gain:String(prize),'electric')}</div>
+     <p class="note payout-note">${win?payoutNote:pair(chart.tip)}</p>
      <div class="double">${focus}${win||undoCount<2?btn('retry','RotateCcw',mode==='voyage'&&!win?t('重走五岛','New voyage'):t('再来一局','Retry')):btn('map','Map',t('其他海图','Charts'))}</div>
      <div class="result-actions">
        ${btn('watch','CirclePlay',t('回放','Replay'),'quiet')}
@@ -574,7 +586,7 @@ async function share(){
 function closeLayer(){
   stopReplay();const at=layer;
   if(['fieldInvite','fieldEnd','fieldInvalid'].includes(at))return fieldExit();
-  if(at==='fair'&&location.hash==='#fair'){try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
+  if(at==='fair'&&['#fair','#choice'].includes(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
   if(at==='result'){closeDialog();return home()}
   closeDialog();
   if(page==='play'&&s.status!=='sailing'&&endRecord)return result();
@@ -719,6 +731,7 @@ function route(){
   if(hash==='map')return openMap();
   if(hash==='logs')return logs();
   if(hash==='fair')return fair.open();
+  if(hash==='choice')return fair.open(true);
   if(hash==='daily')return dailyStart();
   if(byId(lv))return requestOpen(byId(lv));
 }

@@ -40,7 +40,7 @@ export function startView({onCell,onFallback,onReady,t,reduced,flatOnly}){
     id=params?.moves.includes(id)?id:-1;
     if(id===active)return;
     active=id;canvas.style.cursor=id>=0?'pointer':view?.flat?'default':'grab';
-    if(params&&view){params.hover=id;view.update(params);next=true}
+    if(params&&view){params.hover=id;view.update(params);revive()}
   }
   world.addEventListener('pointerdown',e=>{
     if(!view||!e.isPrimary||e.button!==0)return;
@@ -73,12 +73,12 @@ export function startView({onCell,onFallback,onReady,t,reduced,flatOnly}){
     if(e.ctrlKey||!view||view.flat||matchMedia('(max-width: 865px)').matches)return;
     e.preventDefault();orient({dz:-Math.sign(e.deltaY)*.09});
   },{passive:false});
-  function orient(change){if(view){view.orient(change);align();next=true}}
+  function orient(change){if(view){view.orient(change);align();revive()}}
   function resize(){
     if(!view)return;
     const {width,height}=world.getBoundingClientRect();
     if(!width||!height)return;
-    view.resize(width,height);align();next=true;
+    view.resize(width,height);align();revive();
   }
   const observer=new ResizeObserver(resize);observer.observe(world);
   const vis=new IntersectionObserver(entries=>{visible=entries.at(-1).isIntersecting;next=true;schedule()});vis.observe(world);

@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import A from 'node:assert/strict';
 import fs from 'node:fs';
-import {routes,openFair,rank,done,manifest,craft,keyOf,decisions,fairGraph,nextWork,replayFair,canDeliver,fairDay} from '../docs/lib/festival.js';
+import {routes,openFair,rank,done,manifest,craft,keyOf,decisions,fairGraph,nextWork,replayFair,canDeliver,fairDay,orderImpact,trialSteps,orders} from '../docs/lib/festival.js';
 
 const fixture=JSON.parse(fs.readFileSync(new URL('../docs/data/fair.json',import.meta.url),'utf8'));
 test('LF-1 all 3,454 reachable release states are completable and conserve stock',()=>{
@@ -68,4 +68,37 @@ test('LF-1 rejects bogus events and leaves room for withdrawal, repositioning an
   }
   const a=craft(s,['slide',0,2]);A.equal(a.spent,0);A.equal(keyOf(a),keyOf(s));
   A.deepEqual(craft(a,['slide',2,0]),s);A.throws(()=>openFair(7));
+});
+
+test('Order preview covers every lost requirement, no spare or past items',()=>{
+  let merges=0;const sums=[0,0,0];
+  for(const id of routes.keys()){
+    const g=fairGraph(id);
+    for(const [i,s] of g.states.entries()){
+      for(const e of g.edges[i]){
+        const hit=orderImpact(s,e.a,g),q=g.states[e.j];
+        if(e.a[0]!=='pair'){A.equal(hit,null);continue}
+        merges++;
+        const k=orders.findIndex((o,n)=>n>=s.sent&&o.some(x=>s.board.includes(x)&&!q.board.includes(x)));
+        if(k<0)A.equal(hit,null);
+        else{
+          A.equal(hit.order,k+1);A.equal(hit.ready,canDeliver(s));
+          A.equal(hit.piece,s.board[e.a[1]]);A.equal(hit.remaining,g.dist[i]);
+          A.equal(hit.committed,g.dist[e.j]+e.cost);A.ok(hit.extra>=0&&hit.extra<=2);
+          sums[hit.extra]++;
+          A.deepEqual(orderImpact(s,['pair',e.a[2],e.a[1]],g),hit);
+        }
+      }
+    }
+  }
+  A.equal(merges,5154);A.deepEqual(sums,[545,18,12]);
+});
+test('Preview is read-only, a player can merge and recover or deliver immediately',()=>{
+  const s=replayFair(1,trialSteps),g=fairGraph(1),prior=structuredClone(s),a=['pair',0,6];
+  A.deepEqual(orderImpact(s,a,g),{order:2,piece:3,ready:true,remaining:9,committed:11,extra:2});
+  A.deepEqual(s,prior);
+  A.equal(g.dist[g.keys.get(keyOf(craft(s,['deliver'])))],8);
+  const after=craft(s,a);
+  A.equal(canDeliver(after),false);A.equal(canDeliver(craft(after,['split',6])),true);
+  A.equal(orderImpact(s,['pair',0,1],g),null);
 });

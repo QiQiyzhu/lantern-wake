@@ -123,3 +123,17 @@ export function nextWork(s,graph){
   });
   return choices.find(x=>x.d+x.cost===D)||null;
 }
+
+// A reversible decision exercise, with no write access to the player's route.
+export const trialSteps=[['pair',0,1],['pair',5,6],['deliver'],['ship',0],['pair',0,1],['ship',0],['ship',0],['pair',0,4],['pair',2,4],['ship',1],['ship',1],['pair',2,6],['pair',4,6],['ship',0],['pair',0,4],['split',6]];
+export function orderImpact(s,a,graph){
+  if(a?.[0]!=='pair')return null;
+  const after=craft(s,a);if(!after)return null;
+  const piece=s.board[a[1]];
+  if(after.board.includes(piece))return null;
+  const n=orders.findIndex((row,i)=>i>=s.sent&&row.includes(piece));
+  if(n<0)return null;
+  const remaining=graph.dist[graph.keys.get(keyOf(s))];
+  const committed=1+graph.dist[graph.keys.get(keyOf(after))];
+  return {order:n+1,piece,ready:n===s.sent&&canDeliver(s),remaining,committed,extra:committed-remaining};
+}
