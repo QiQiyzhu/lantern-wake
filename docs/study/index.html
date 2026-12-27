@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f5ee"><meta name="referrer" content="no-referrer">
+<title>多一格潮能，会更容易赢吗？ · 灯潮航线开发手记</title>
+<meta name="description" content="一款海上策略游戏和一套关卡分析工具，怎样从一对异常回放走到一次可复现的参数实验。">
+<link rel="icon" href="../assets/wake.svg"><link rel="stylesheet" href="./notes.css">
+</head>
+<body>
+<header class="mast"><div class="wrap"><a href="../" class="home"><img src="../assets/wake.svg" alt="">灯潮航线 <span>开发手记</span></a><nav><a href="../">试玩</a><a class="strong" href="../lab/">潮镜分析台</a></nav></div></header>
+<main>
+ <article>
+  <div class="wrap hero">
+   <div>
+    <div class="kicker">设计复盘　/　LW-01</div>
+    <h1>多一格潮能，<br>会更容易赢吗？</h1>
+    <p>第 12 关开放了满能量出发。三种脚本的整体通关率提高了，却有 68 条原来能赢的航线转为失败。回到第一步，能看清其中一条航线为什么走偏。</p>
+    <div class="links"><a href="#case" class="primary">看第一步</a><a class="border" href="../?level=12">亲自试这一关</a></div>
+   </div>
+   <figure class="cover"><img src="../assets/hero.webp" alt="红帆船、海灯与跃出海面的鲸" width="1672" height="941"></figure>
+  </div>
+  <div class="contents"><nav class="wrap" aria-label="文章目录">
+    <a href="#case">转败样本</a><a href="#product">产品设计</a><a href="#benchmark">评测方案</a><a href="#factor">单关拆解</a><a href="#model">风险模型</a><a href="#release">发布与复现</a>
+  </nav></div>
+  <div class="wrap story">
+   <section id="case">
+    <div class="ch">01　回放</div><h2>第一步走向了宝箱</h2>
+    <p>《灯潮航线》是一款回合制策略游戏。玩家驾船直线穿行，在潮水淹没航线前收齐海灯、击破海眼、回到灯塔。每盏灯提供一点潮能。花两点乘潮可以多航行一格、增加火力，并免疫这一回合的反击。</p>
+    <p>在第 12 关「长夜归航」，逐灯脚本使用种子 20261344。初稿先向北，发布版因起始潮能从 1 增至 2，第一步就能用乘潮，向右下方驶入 F1，拿到宝箱并击破一名守卫。到第 15 步，它还没有抵港。</p>
+    <figure class="compare">
+      <div class="boards">
+       <div><div class="cap"><b>A · 初稿</b><span>14 步通关</span></div><canvas id="left" aria-label="初稿航迹"></canvas><div id="a-note" class="footnote"></div></div>
+       <div><div class="cap"><b>B · 发布版</b><span>15 步超时</span></div><canvas id="right" aria-label="发布版航迹"></canvas><div id="b-note" class="footnote"></div></div>
+      </div>
+      <div class="controls"><button id="toggle">播放</button><label for="step">逐步比较</label><input id="step" type="range" min="0" max="15" value="1"><output id="frame">1 / 15</output></div>
+      <figcaption>同一张海图和同一种子。亮青色线条代表已经走过的路径。<a href="../lab/#runs?lv=12&amp;bot=0&amp;kind=down&amp;seed=20261344&amp;step=1">核对每一步</a></figcaption>
+    </figure>
+    <h3>是否要把能量改回去？</h3>
+    <p>只看这对回放容易得出错误结论。换 128 个新种子，各用三种脚本重跑，并保持其他参数不变。把能量降回 1 之后，在 384 对模拟中，16 对转胜，91 对转败。通关数从 140 降至 65，差值为 −19.53 个百分点。</p>
+    <div class="finding"><b>本轮决定</b><p>保留满潮能开局。下一轮邀请第一次见到这张图的人试玩，观察他们是否能区分可选宝箱与必须完成的目标。现有模拟无法证明真人也会犯同样的错。</p><a href="../lab/#tune?lv=12&amp;charge=-1&amp;n=128&amp;start=700100">复现实验配置</a></div>
+   </section>
+   <section id="product">
+    <div class="ch">02　产品设计</div><h2>谁会为一条失败航迹停下来？</h2>
+    <p>潮镜是为关卡设计、测试与产品评审做的浏览器工具。这个原型从一个具体问题出发。改版后的总体通关率上升，设计者仍要知道哪一类路径变坏了，能否重现，应该保留还是撤回。</p>
+    <div class="matrix">
+     <div><span>关卡策划</span><b>哪一步开始走偏？</b><p>从转败样本跳到版本对照，同步播放，自动定位首次操作或结算分歧。</p><a href="../lab/#runs?kind=down">检查 87 对转败</a></div>
+     <div><span>测试与开发</span><b>目标本身可达吗？</b><p>移动海灯或调整相位，分别搜索最短通关和最短无伤路线。预算耗尽显示「未判定」。</p><a href="../lab/#editor?lv=11">打开海图编辑</a></div>
+     <div><span>产品评审</span><b>得到什么，代价多大？</b><p>检查通关、超时、沉没和平均回合，保留参数、范围、证据链接和下一轮验证计划。</p><a href="../lab/#review">打开评审记录</a></div>
+    </div>
+    <h3>一份能执行的验收约定</h3>
+    <div class="checkpoints">
+      <div><b>01</b><div><h4>定位与复现</h4><p>从任意关卡进入样本，重放命令后，终局、步数和关键计数必须与摘要吻合。若不吻合，中止比较。</p></div></div>
+      <div><b>02</b><div><h4>修改与验证</h4><p>关卡不得重叠放置物件。发布前提供三星路径。零改动实验的配对结果应完全一致。</p></div></div>
+      <div><b>03</b><div><h4>保留反例</h4><p>评审记录必须能附上证据和验证计划，可导出 Markdown。调整参数后清空过期结果，防止用旧数据解释新配置。</p></div></div>
+    </div>
+    <p class="secondary">需求来自可复现的设计任务，尚未通过外部用户访谈验证。工具目前支持本地编辑、链接交接和导出，没有多人权限、实时协作或线上玩家统计。</p>
+   </section>
+   <section id="benchmark">
+    <div class="ch">03　版本评测</div><h2>让两版面对同一批随机选择</h2>
+    <p>评测分两步。先用 500–627 号种子校准 192 组关卡配置，检查难度区间和无伤可达性。固定版本后再用 512 个不同种子对照，覆盖 12 关、3 种脚本。每关、每种脚本等权。</p>
+    <div class="stat"><strong>51.70% <span>→</span> 64.14%</strong><p>初稿通关 9,530 / 18,432，发布版通关 11,823 / 18,432。增加 <b>12.44 个百分点</b>，配对 95% 区间为 +12.04 至 +12.86 个百分点。</p></div>
+    <h3>通关率提升的代价</h3>
+    <div class="grid-table"><table><thead><tr><th>观察量</th><th>初稿</th><th>发布</th><th>变化</th></tr></thead><tbody>
+    <tr><td>超时局数</td><td>6,318</td><td>4,142</td><td>−2,176</td></tr>
+    <tr><td>沉没局数</td><td>2,584</td><td>2,467</td><td>−117</td></tr>
+    <tr><td>平均回合</td><td>8.145</td><td>8.693</td><td>+0.548</td></tr>
+    <tr><td>存在三星路线的关卡</td><td>5 / 12</td><td>12 / 12</td><td>+7 关</td></tr>
+    </tbody></table></div>
+    <p>给第 5、6、9、10 关增加回合上限，第 11 关调整相位和回合，第 12 关调整初始潮能。另按最短无伤步数修订三星目标。延长时限减少了因超时结束的局次，也使平均对局变长。第 4 关只改星级目标，不影响通关判定。</p>
+    <p>干预对三种脚本的作用不同。逐灯脚本通关率增加约 4.0 个百分点，领航脚本增加约 22.5 个百分点。若真人策略构成不同，汇总结果也会不同。</p>
+    <details open><summary>核对抽样与误差范围</summary>
+    <p>每对由关卡、脚本、种子唯一定位。随机值再按回合和候选动作索引，避免某一版可选动作更多而错开后续的随机序列。测试种子为 20261228–20261739。每个种子包含 36 个配对，同一块内一起重采样，重复 2,000 次后取 2.5% 与 97.5% 分位数。</p>
+    <p>另用 SQLite 逐关对账，核查 512 个完整种子块和 9,216 对行为不变的控制样本。使用另一条随机流重抽 10,000 次，区间为 +12.03 至 +12.85 个百分点。两个区间只量化种子带来的波动。</p>
+    <div class="links"><a href="../data/scorecard.json" download>评测摘要</a><a href="../data/audit.json" download>SQL 核对结果</a><a href="../lab/#overview">筛选与导出</a></div>
+    </details>
+   </section>
+   <section id="factor">
+    <div class="ch">04　单关拆解</div><h2>第 11 关卡在哪里？</h2>
+    <p>初稿的甲蟹起航时先攻击距离两格的水域。即便把时限从 12 加到 15，搜索仍无法找到无伤通关路线。把 E3 甲蟹的初始相位从 1 调至 0，改变它先打近圈还是远圈，才有了 10 步无伤路径。</p>
+    <p>为拆开两项修改的贡献，用 847000–848023 号种子做一次额外的 2 × 2 比较。每种设置 3,072 局，保持其余因素相同。</p>
+    <div class="grid-table"><table><thead><tr><th>设置</th><th>通关率</th><th>沉没</th><th>超时</th><th>无伤</th></tr></thead><tbody>
+      <tr><td>12 回合 · 原相位</td><td>31.05%</td><td>870</td><td>1,248</td><td>无解</td></tr>
+      <tr><td>13 回合 · 原相位</td><td>36.10%</td><td>878</td><td>1,085</td><td>无解</td></tr>
+      <tr><td>12 回合 · 调相位</td><td>43.13%</td><td>205</td><td>1,542</td><td>10 步</td></tr>
+      <tr><td>13 回合 · 调相位</td><td>50.03%</td><td>214</td><td>1,321</td><td>10 步</td></tr>
+    </tbody></table></div>
+    <p>相位变化让许多原本会沉没的航局继续下去，部分最终超时。只看超时次数会误判。两项改动一同使用，比单项效果简单相加多约 1.86 个百分点。这是看过主评测后的探索性分析。</p>
+    <div class="links"><a href="../data/ablation.json" download>四组结果</a><a href="../lab/#path?lv=11">查看失败分布</a></div>
+   </section>
+   <section id="model">
+    <div class="ch">05　模型评测</div><h2>抽检时间有限，先看哪几局？</h2>
+    <p>只拿第 3 回合结束时仍在航行的局面，预测这局最终是否会失败。模型读取收灯比例、耐久、能量、剩余路线余量、重复落点等 10 个局面特征，加上关卡截距。不输入脚本编号、种子、后续路径或结局。</p>
+    <div class="grid-table"><table><thead><tr><th>方法</th><th>ROC AUC ↑</th><th>AP ↑</th><th>Brier ↓</th></tr></thead><tbody>
+      <tr><td>仅训练集关卡均值</td><td>0.712</td><td>0.558</td><td>0.204</td></tr>
+      <tr><td>逻辑回归</td><td>0.868</td><td>0.814</td><td>0.144</td></tr>
+    </tbody></table></div>
+    <p>按种子分开训练和测试，分别有 30,852 和 15,425 局。测试集中实际失败比例为 40.05%。选风险最高的一成并保留并列，1,571 局中 92.04% 最终失败。这个数字是抽检命中率。</p>
+    <p>去掉领航策略后重新训练，只在未见过的领航脚本上测试，AUC 为 0.775，Brier 为 0.251。行为策略一变，不能照搬原本的风险概率。没有对真实玩家做训练、预测或个体评价。</p>
+    <a class="inline" href="../lab/#risk?tab=details">查看校准图与分组测试</a>
+   </section>
+   <section id="release">
+    <div class="ch">06　实现与交付</div><h2>从一次点击到一份评审</h2>
+    <div class="architecture"><div><b>游戏</b><span>操作序列 + 海图</span></div><i>→</i><div><b>共享规则</b><span>校验、重放、搜索</span></div><i>→</i><div><b>潮镜</b><span>比较、实验、导出</span></div></div>
+    <p>六角格使用轴坐标。每步按消耗潮能、沿途拾取、开炮、幸存守卫反击、抵港、潮时的顺序结算。搜索器先在忽略守卫、允许不限次乘潮的松弛地图上求步数下界，再用广度优先搜索验证真实状态。编辑器会区分「已证明无解」和「搜索达到上限」。</p>
+    <p>海图配置、操作序列和规则版本共同组成回放。客户端能在浏览器内重新核验终局。分享不携带本机局次标识、时间和辅助操作。这个机制用于复盘，没有反作弊或服务器权威排名能力。</p>
+    <h3>验证范围</h3>
+    <ul><li>覆盖边界规则、存档回放、统计计算和模型数值一致性的自动化测试。随机生成 1,152 条操作历史，校验可行动作与逐步结算。</li>
+    <li>从种子重建 36,864 条脚本航迹。每局重新执行操作，终局与冻结摘要逐项比对。</li>
+    <li>桌面与移动触控视口中的浏览器测试包含全部 12 关、远航、复盘、地图导入导出、撤回、异常文件与分流失衡。仍需更多真机与真实玩家验证。</li></ul>
+    <h3>复现研究</h3>
+    <p>下载研究包后，使用 Node.js 24 执行游戏与实验计算。Python 标准库可完成 SQLite 复核。重训模型还需要 NumPy 和 scikit-learn，建议按指定版本单独创建环境。</p>
+    <pre><code>node --test tests/*.test.js
+node studies/benchmark.js
+python studies/audit.py
+node studies/ablation.js
+node studies/features.js | python studies/fit.py</code></pre>
+    <div class="links"><a class="primary" href="../data/research-kit.zip" download>下载研究包</a><a class="border" href="../lab/#ab">独立分流工具</a></div>
+    <h3>上线边界与下一轮验证</h3>
+    <p>当前发布为单机游戏与本地分析工具。游戏进度和最近 120 局仅存浏览器，清除站点数据后会丢失。可先导出再换设备。评审记录同样只写本机。样例 CSV 使用虚构的汇总数字。独立分流工具与脚本比较采用不同统计设计。</p>
+    <p>后续先做小范围盲玩，记录首次正确移动、第一处规则误解和返回修改的原因。若要正式验证新手引导，需先指定主指标、纳入标准、分配比例、观察窗和停止规则，检查分流质量。没有外部流量之前，不把模拟指标解释成留存、付费或商业影响。</p>
+    <details><summary>方法资料与素材说明</summary>
+    <ul id="sources"></ul>
+    <p>本项目在 AI 辅助下完成。场景插画、角色图集、音乐与操作音效为生成素材。棋盘、状态变化、轨迹和粒子由程序实时绘制。标题字体为 Noto Serif SC 子集，图标采用 Lucide。</p>
+    <div class="links"><a href="../assets/OFL.txt">字体许可</a><a href="../assets/lucide.txt">图标许可</a></div>
+    </details>
+   </section>
+  </div>
+ </article>
+</main>
+<footer class="wrap"><a href="../">返回灯潮航线</a><a href="../lab/">打开潮镜</a><span>LW 1.0</span></footer>
+<script type="module" src="./notes.js"></script>
+</body></html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>潮镜 TideLens · 关卡分析台</title>
+<meta name="theme-color" content="#083436">
+<meta name="description" content="关卡决策和试验工作台。定位掉队的关卡，逐步对照录像，试改数值，验证自制地图，生成一份可核对的评审记录。">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../assets/lens.svg">
+<link rel="stylesheet" href="./workspace.css">
+</head>
+<body>
+<a class="skip" href="#content">跳到主要内容</a>
+<aside class="rail" id="rail"></aside>
+<button class="shade" id="shade" type="button" aria-label="关闭导航"></button>
+<div class="studio">
+<header id="mast"></header>
+<main id="content" tabindex="-1"><div class="loading">正在读取本地数据…</div></main>
+<footer id="foot"></footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="pop" aria-labelledby="popup-name"></dialog>
+<noscript>需要启用 JavaScript 来核验和分析对局。</noscript>
+<script type="module" src="./app.js"></script>
+</body></html>
