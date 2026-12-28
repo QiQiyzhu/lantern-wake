@@ -74,3 +74,9 @@ The shipped browser implementation supplies position-specific transitions. An in
 从七条原始航线分别打乱同港到货顺序，得到 448 种船期。对 324,835 个可比合成动作按对称关系去重，按原始航线隔离训练、验证和测试。用精确搜索生成标签，训练两个小型全连接网络，检验未来船期能否弥补只看工作台时的信息缺口。
 
 在 19,618 个留出样本上，主实验将 4,473 个交给精确搜索，漏报从 468 降到 98，误报从 2,884 降到 2,374。单独看第七条航线，复核后仍有 1,769 次误报，按漏报权重为三计算，每百例失误高于从不提示。正式游戏保留精确搜索、订单影响说明和玩家决定权。结果只反映模拟局面。
+
+## 速度和判断一起测
+
+[在浏览器运行 C++ 推理实验](https://qiqiyzhu.github.io/lantern-wake/engine/relay/) · [选择一例改判，重算最短路径](https://qiqiyzhu.github.io/lantern-wake/engine/relay/#inspect-74) · [复现说明 / English](evaluation/relay/README.md) · [每轮耗时](evidence/timings.json)
+
+固定模型、19,618 个模拟样本和搜索复核区间。在同一台机器的 Node.js 环境里，转置权重再跳过零值，将 SIMD 版双精度整批计算的中位数从 22.86 毫秒降到 5.78 毫秒，所有分数一致。权重压到 8 位后多出 25 次净误报，所以保留双精度方案作为基准。以上只测推理内核。游戏继续使用精确规则，玩家自己决定是否合成。

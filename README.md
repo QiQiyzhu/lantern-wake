@@ -8,6 +8,8 @@
 
 [双港之夜 · Godot 4.6 实录和逐步复盘](https://qiqiyzhu.github.io/lantern-wake/engine/)　[原生源码](engine/)　[23 个故障验证记录](engine/evidence/result.json)
 
+[模型在哪些局面会猜错？](https://qiqiyzhu.github.io/lantern-wake/engine/learner/)　[在浏览器跑 C++ 推理，重放 71 次改判](https://qiqiyzhu.github.io/lantern-wake/engine/relay/)　[复现实验 / English](engine/evaluation/relay/)
+
 ![红帆船在海灯之间寻找返航的路线](preview/lantern-wake.webp)
 
 ![同一版海图固定随机种子，替换第一步](preview/one-move.webp)

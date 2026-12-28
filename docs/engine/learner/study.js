@@ -233,7 +233,17 @@ async function start(){
  cases=readCases(csv);report=metrics;networks=models;main=report.runs[0];
  if(cases.length!==report.sets.test.n||report.protocol!==1)throw Error('dataset');
  $('seeds').replaceChildren(table(['种子','仅工作台 AP','完整模型 AP','只用模型失误 / 百例','加复核失误 / 百例'],report.runs.map(r=>[r.seed,r.test.partial.ap.toFixed(3),r.test.full.ap.toFixed(3),r.test.full.solo.cost100.toFixed(2),r.test.full.defer.cost100.toFixed(2)])),el('p','AP 为按分数排序的平均精度。主结果固定使用种子 28。每组均独立在验证集选择阈值和复核区间。'));
- bind();showCase(0);change('all');
+ bind();
+ const token=new URLSearchParams(location.search).get('sample');
+ const ix=/^[1-9]\d{0,4}$/.test(token||'')?Number(token)-1:-1;
+ if(ix>=0&&ix<cases.length){
+   const pick=cases[ix],lead=document.querySelector('#try .intro p:last-child');
+   const back=el('a','返回精度对照 ↗');
+   back.href='../relay/#inspect-'+(ix+1);
+   lead.replaceChildren('看一眼工作台和下一艘船，猜一猜这次合成会不会增加步数。　',back);
+   showCase(0,{pick,label:'精度对照　／　样本 '+String(ix+1).padStart(5,'0'),tip:'先自己判断，再对照两条最短路线。'});
+ }else showCase(0);
+ change('all');
  $('loading').hidden=true;$('ready').hidden=false;$('results').hidden=false;
  if(['#lab','#method'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
 }

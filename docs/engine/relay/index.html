@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081c23"><meta name="referrer" content="no-referrer">
+<title>一格之差 · 造灯铺推理实验</title>
+<meta name="description" content="在浏览器里跑 C++ 推理，比较 19,618 个游戏局面的性能和误差，追查量化对复核决策的影响。">
+<link rel="icon" href="../../assets/wake.svg"><link rel="stylesheet" href="relay.css">
+</head><body>
+<a class="skip" href="#measure">直接进入试验台</a>
+<header><a class="brand" href="../"><img src="../../assets/wake.svg" width="34" height="34" alt="">双港之夜</a>
+<nav aria-label="本页导航"><a href="#measure">测速度</a><a href="#inspect">找反例</a><a href="#notes">复现</a></nav></header>
+<main>
+<section class="hero">
+<div><div class="kicker"><i></i> 造灯铺　 /　模型实验 04</div>
+<h1>快了，<br>判断还<span>一样吗？</span></h1>
+<p>固定模型和 19,618 个模拟局面，换五种 C++ 实现。先验算每个分数，再看耗时，最后回到那一格改变结果的灯。</p>
+<div class="links"><a href="#measure" class="main">在本机试跑 ↓</a><a href="#inspect">查看 71 次改判 →</a></div></div>
+<figure aria-label="第 74 个测试样本的七格工作台与同一合成的两条判定路径">
+<div class="stamp"><b>航线 05</b><span>样本 00074</span></div>
+<div id="showcase" class="board"></div>
+<svg viewBox="0 0 478 67" aria-hidden="true"><path d="M239 0 V16 Q239 30 223 30 H132 Q116 30 116 46 V65 M239 16 Q239 30 255 30 H346 Q362 30 362 46 V65" fill="none" stroke="#f9d493" stroke-width="1.5"/><g fill="#f9d493"><circle cx="239" cy="14" r="4"/><circle cx="116" cy="63" r="3"/><circle cx="362" cy="63" r="3"/></g></svg>
+<div class="fork"><div>原始权重 <b>0.0554</b>搜索复核 · 放行</div><div>8 位权重 <b>0.0628</b>离开复核区 · 误报</div></div>
+<figcaption>两次分数都超过预警阈值。为什么只有一次给出提示？</figcaption></figure>
+</section>
+<section id="measure">
+<div class="sect"><div><p class="kicker">01　/　推理耗时</p><h2>每一轮，<wbr>把所有局面跑一遍。</h2></div>
+<div class="seal" id="verified" role="status">载入记录中</div></div>
+<p class="lead">每个局面有 44 个输入，其中约 76% 的数值是零。先让同一个输入连续更新 32 个输出，再跳过零值。这样能省下多少时间？</p>
+<div class="bench">
+<div class="settings">
+<label for="speed">运行环境</label><select id="speed"><option value="lanes">WebAssembly · SIMD</option><option value="core">WebAssembly · 通用</option><option value="host">原生 C++ · 仅存档</option></select>
+<label for="batch">每次调用送入</label><select id="batch"><option value="19618">19,618 局 · 一次完成</option><option value="1">1 局 · 逐个调用</option></select>
+<button id="start" class="main" disabled>开始本机实测</button>
+<progress id="progress" max="92" value="0" hidden aria-label="计时进度"></progress>
+<p id="live" role="status">浏览器会用后台线程验算和计时。数据只留在本机。</p>
+<button id="return" class="plain" hidden>回到存档数据</button></div>
+<div class="plot">
+<div class="stamp"><b id="origin">实测存档</b><span id="context">Windows x64</span></div>
+<div class="result"><strong id="factor">—</strong><span id="detail">比对相同精度下的工作量</span></div>
+<div class="stats"><h3>整轮耗时 · 毫秒</h3><span>中位数</span><span>P95</span></div>
+<div id="rows"></div>
+<div class="chart-foot"><span id="n"></span><button class="plain" id="raw" disabled>导出计时 JSON ↓</button></div>
+</div></div>
+<p class="note">只计内存中的网络前向计算和调用开销，不含读文件、特征提取、权重转换、分数映射、搜索和画面绘制。这里的倍率限于同一环境下的两个 FP64 内核，不能换算成游戏帧率。</p>
+</section>
+<section id="inspect">
+<div class="sect"><div><p class="kicker">02　/　精度取舍</p><h2>一个分数，跨过了哪道线？</h2></div><a href="../learner/#lab">调整模型阈值 ↗</a></div>
+<p class="lead">固定阈值 0.0300。分数落在 0.0002 到 0.0598 之间时，交给精确搜索复核。试着把每行权重先压成 8 位，再还原为单精度做推理。</p>
+<div class="ledger" id="quality" aria-label="数值变化与实际后果"></div>
+<p class="conclusion">量化改变了 <b>71</b> 次最终判断。其中 <strong>48</strong> 次从正确变为错误，<em>23</em> 次纠正了误判。只看误报净增的 25 次，会忽略这两组人机决策的差异。</p>
+<div class="scrub">
+<div class="inspect-top"><div role="group" aria-label="筛选反例" class="tabs" id="filters">
+<button data-group="harm" aria-pressed="true">变差 48</button><button data-group="help" aria-pressed="false">改善 23</button><button data-group="safe" aria-pressed="false">复核兜底</button></div>
+<div class="arrow"><button id="back" aria-label="上一个局面">←</button><span id="idx">载入中</span><button id="next" aria-label="下一个局面">→</button></div></div>
+<div id="walk" hidden>
+<div class="case-left"><div class="stamp"><b id="route"></b><span id="item"></span></div><div class="board" id="board"></div><h3 id="pair"></h3><p id="explain" aria-live="polite"></p>
+<a id="open" href="../learner/">重放这个局面的两条路线 →</a></div>
+<div class="scale"><div class="band-info"><span>复核区</span><span>纯模型判断</span></div>
+<div id="points"></div><p class="note" id="boundary"></p></div></div>
+<p id="pending" role="status">正在本地重新计算 5 种实现的输出。</p></div>
+</section>
+<section id="notes"><p class="kicker">03　/　工程记录</p><h2>保留搜索，<wbr>模型留在试验台。</h2>
+<div class="notes"><article><h3>为什么多测一次？</h3><p>旋转权重存放方向后，不改变每个输出的累加顺序。FP64 两个优化版的原始输出都与基准逐项相等。FP32 的万分制分数有三处各差一格，没改变这批判断。</p></article>
+<article><h3>怎么避免挑最好的一轮？</h3><p>交替轮换四种实现的起始顺序，各预热两轮后实测 21 轮。存档将三个独立进程的 63 次结果合并，显示中位数与 P95。设备负载、编译目标、浏览器会影响结果。</p></article>
+<article><h3>这能证明什么？</h3><p>七格工作台足够小，正式游戏继续执行精确搜索。样本来自两条留出航线，权重量化没有重新选阈值。这里没有用真人行为，也没有测量整数算子的性能。AI 协助实现与测试。</p></article></div>
+<div class="files"><a href="timings.json" download>下载逐轮记录 ↓</a><a href="../twin-harbours.zip" download>源码与测试 ↓</a><a href="https://github.com/QiQiyzhu/lantern-wake/tree/main/engine/evaluation/relay">C++ 源文件 ↗</a><a href="../learner/merge-cases.csv" download>测试样本 ↓</a></div>
+</section>
+</main>
+<footer><a href="../learner/">← 合成前，再想一步</a><a href="../">Godot 游戏实录 →</a></footer>
+<script type="module" src="relay.js"></script></body></html>

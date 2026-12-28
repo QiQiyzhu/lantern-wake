@@ -88,7 +88,7 @@
 <div class="notes">
 <article><h3>同一工作台，两种答案</h3><p>留出的 1,456 种工作台观察里，有 365 种同时出现过“会”和“不会”。即使事后挑最常见答案，只看工作台、订单阶段和合成对象也至少错 2,346 次。船期能提供额外信息。</p></article>
 <article><h3>平均值掩盖了误报</h3><p>原实验在航线 7 检出的 2,186 次风险里，只有 417 次真的多花了步数。即使召回率很高，在这一组里加权失误仍高于从不提示。</p></article>
-<article><h3>保留选择权</h3><p>本作规模小，搜索可以直接算清代价。游戏继续提示会影响哪笔订单，玩家自行决定合不合成。模型留在实验页，不替玩家操作。这里没有测量真实用户体验，也没有验证计算提速。</p></article>
+<article><h3>保留选择权</h3><p>本作规模小，搜索可以直接算清代价。游戏继续提示会影响哪笔订单，玩家自行决定合不合成。模型留在实验页，不替玩家操作。本页没有测量玩家体验或整局耗时。<a href="../relay/">单独看 C++ 推理计时 ↗</a></p></article>
 </div>
 <details><summary>取样、去重、训练和验证</summary>
 <p>同一座码头只调换到货顺序，七个航线家族各取 64 种船期。枚举第一单交付后可以继续通关的合成，每种物品只计一个合法动作。合成前后任一状态无法完成时排除，共排除 7,487 种动作。共 5 个船期起点无法完成。</p>
@@ -96,7 +96,7 @@
 <p>用精确搜索得出是否多花步数。PyTorch 两层各 32 单元的 ReLU 网络训练 24 轮，主模型 2,529 个参数。保留完整船期的输入有 44 维，只看工作台的对照有 12 维。模型不接收最优步数、航线编号和答案。按验证集加权失误选择分数阈值。原实验将最接近阈值的约 20% 验证样本交回搜索，测试时固定这个分数带。分数未校准，不表示准确概率。</p>
 <div id="seeds"></div>
 <p>这次训练只用合成局面。每个输入等权，不代表玩家真实操作频率。航线内样本相互关联，只有两个测试家族，不宜推断到其他玩法。AI 协助编程和测试。</p></details>
-<div class="downloads">
+<div class="downloads"><a href="../relay/">本机跑 C++ 推理 →</a>
 <a href="merge-cases.csv" download>测试样本 CSV ↓</a><a href="merge-report.json" download>三组结果 JSON ↓</a><a href="merge-model.json" download>模型权重 ↓</a><a href="../twin-harbours.zip" download>源码与复现说明 ↓</a>
 <a href="https://github.com/QiQiyzhu/lantern-wake/blob/main/engine/evaluation/MERGE-STUDY.md">Protocol in English ↗</a></div>
 </section>
