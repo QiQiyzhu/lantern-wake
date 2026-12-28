@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#071b23">
+<title>帆影逐帧 · 灯潮航线</title>
+<meta name="description" content="拖动分界线，看帆索在前后帧之间怎样变化。在浏览器运行 965 个参数的像素网络，检查切镜、遮挡和失败样本，下载复现代码。">
+<link rel="icon" href="../../assets/wake.svg">
+<link rel="preload" href="poster.webp" as="image">
+<link rel="stylesheet" href="frame.css">
+<script type="module" src="frame.js"></script>
+</head>
+<body>
+<header id="top">
+ <a class="brand" href="../../"><img src="../../assets/wake.svg" width="33" height="33" alt=""><span data-en="Lantern Wake">灯潮航线</span></a>
+ <nav><a href="#log" data-en="Benchmarks">实验记录</a><a href="#source" data-en="Files">数据与源码</a><button id="lang" lang="en">EN</button></nav>
+</header>
+<main>
+ <div class="intro"><div><p class="over">FRAME STUDY　/　01</p>
+ <h1 data-en="A sail in motion">帆影逐帧</h1></div>
+ <p data-en="When a sail slips behind a tower, which pixels can we keep from the last frame? Drag the divider and check the rigging.">红帆从灯塔背后穿过，哪些像素还能沿用上一帧？<br>拖动分界线，看看细细的帆索。</p></div>
+ <section id="studio" aria-label="画面对比" aria-busy="true">
+  <div id="tabs" class="tabs">
+   <button data-id="301" aria-pressed="true"><span>01</span><b data-en="Sail past">掠过</b></button>
+   <button data-id="316" aria-pressed="false"><span>02</span><b data-en="Occlusion">遮挡</b></button>
+   <button data-id="415" aria-pressed="false"><span>03</span><b data-en="Cut">切镜</b></button>
+   <button data-id="448" aria-pressed="false"><span>04</span><b data-en="Visitor">来客</b></button>
+   <span id="busy" class="status" role="status">正在载入…</span>
+  </div>
+  <div class="work">
+   <div id="bench">
+    <div id="view" class="view">
+     <canvas id="sea" width="256" height="144" tabindex="0" aria-label="点选像素，方向键移动，空格播放或暂停">256 × 144</canvas>
+     <div id="overlay" aria-hidden="true"><div id="labelL"></div><div id="labelR"></div></div>
+     <div id="line" aria-hidden="true"><span>‹ ›</span></div><div id="aim" aria-hidden="true"></div>
+     <input type="range" id="divider" min="0" max="100" value="50" aria-label="左右画面对比分界">
+    </div>
+    <div class="player">
+     <button id="play" class="accent" aria-label="播放" title="播放" disabled><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M6 3 21 12 6 21Z"/></svg></button>
+     <button id="prev" aria-label="上一帧" title="上一帧">‹</button>
+     <input type="range" id="scrub" min="0" max="31" value="6" step="1" aria-label="帧索引">
+     <button id="next" aria-label="下一帧" title="下一帧">›</button>
+     <output for="scrub" id="frame">06 / 31</output>
+     <button id="pace" title="播放速度" aria-label="播放速度">1×</button>
+    </div>
+    <div id="mode" class="modes">
+     <button data-base="raw" aria-pressed="true" data-en="One sample">单次采样</button>
+     <button data-base="constant" aria-pressed="false" data-en="Fixed mix">固定权重</button>
+     <button data-base="ref" aria-pressed="false" data-en="16× reference">16 次参考</button>
+     <button data-base="error" aria-pressed="false" data-en="Error × 6">误差 × 6</button>
+     <button data-base="mask" aria-pressed="false" data-en="Reuse mask">历史遮罩</button>
+    </div>
+    <p class="small" id="tip"></p>
+    <div id="readout" class="readout"></div>
+   </div>
+   <aside id="inspector">
+    <div class="row"><h2 data-en="Pixel probe">像素放大镜</h2><span id="xy"></span></div>
+    <div class="zoom"><canvas id="leftZoom" width="23" height="17"></canvas><canvas id="rightZoom" width="23" height="17"></canvas></div>
+    <p id="guidance" class="small" data-en="Click the image to inspect a pixel, or focus it and use the arrow keys.">点画面选像素，或聚焦后用方向键微调。</p>
+    <div class="row compact"><strong id="decision"></strong><output id="motion"></output></div>
+    <p id="explainer" class="small"></p>
+    <div id="bars"></div>
+    <div class="action"><button id="compute" disabled data-en="Recompute this frame">本机重算这一帧</button>
+    <button id="export" class="flat" aria-label="下载像素记录" title="下载像素记录" disabled>↓</button></div>
+    <output id="port" role="status" class="small"></output>
+   </aside>
+  </div>
+  <p id="error" role="alert" hidden></p>
+ </section>
+ <div class="stories">
+   <a href="?example=loss#studio" data-story="loss"><span class="over" data-en="01　/　A setback">01　/　退步样本</span><strong data-en="Why does the first step lose?">刚起播，为什么反而差了？</strong><small>301 · F01　−0.291 dB　↗</small></a>
+   <a href="?example=best#studio" data-story="best"><span class="over" data-en="02　/　Under the roof">02　/　塔檐下</span><strong data-en="Which details survive the crossing?">帆索被挡住了，还能沿用吗？</strong><small>316 · F09　+1.339 dB　↗</small></a>
+   <a href="?example=cut#studio" data-story="cut"><span class="over" data-en="03　/　A sudden cut">03　/　突然切镜</span><strong data-en="See both filters drop the past.">切镜那一刻，清掉全部历史。</strong><small>415 · F16　0.000 dB　↗</small></a>
+ </div>
+ <section class="paper" id="log">
+  <div class="heading"><div><p class="over">02　/　BENCHMARK</p><h2 data-en="What changed?">画面好在哪里？</h2></div>
+  <a class="link" href="test-frames.csv" download data-en="All frames ↓">逐帧 CSV ↓</a></div>
+  <p class="desc" data-en="Ten held-out synthetic clips, 32 frames each. After a one-frame warm-up, every method is judged against an independent 4 × 4 grid. Choose a metric for definitions and all nine results.">10 段独立合成镜头，每段 32 帧。第 0 帧用来初始化，后续画面与独立的 4 × 4 子像素参考图比较。选择指标，可以查看九种方法的完整结果。</p>
+  <div class="tabs metrics" id="metrics">
+   <button data-m="psnr" aria-pressed="true" data-en="PSNR ↑">PSNR ↑</button>
+   <button data-m="temporal" aria-pressed="false" data-en="Temporal ↓">时序误差 ↓</button>
+   <button data-m="visible" aria-pressed="false" data-en="Exposed ↓">新露出区域 ↓</button>
+   <button data-m="mae" aria-pressed="false" data-en="MAE ↓">绝对误差 ↓</button>
+  </div>
+  <div class="analysis"><div id="chart"></div>
+   <div><div class="big" id="stat"></div><p id="headline"></p><p id="definition" class="small"></p>
+   <p id="caveat" class="small"></p></div>
+  </div>
+  <details><summary data-en="All ten paired comparisons">逐镜头查看配对结果</summary><div id="pairs"></div></details>
+  <details><summary data-en="How the controls and test split work">如何划分数据、选择对照</summary><div id="method"></div></details>
+ </section>
+ <section class="paper" id="second">
+  <div class="heading"><div><p class="over">03　/　FOLLOW-UP</p><h2 data-en="Seven losses, one clue">七次退步，同一个线索</h2></div>
+  <a class="link" href="start-repeat.csv" download data-en="Follow-up CSV ↓">复测 CSV ↓</a></div>
+  <div class="split"><div id="cold"></div><div id="coldChart"></div></div>
+ </section>
+ <section class="paper" id="source">
+  <div class="heading"><div><p class="over">04　/　REPRODUCE</p><h2 data-en="Inspect the experiment">复现实验</h2></div>
+   <a class="link" href="https://github.com/QiQiyzhu/lantern-wake/tree/main/studies/wakeframes" data-en="Source ↗">源码 ↗</a></div>
+  <div id="how"></div><div id="downloads"></div>
+ </section>
+</main>
+<footer><a href="../../helm/" data-en="Pilot the 3D ship ↗">驾驶这艘船 ↗</a><a href="../../tales/dub/" data-en="Dubbing desk ↗">双语译制室 ↗</a><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></footer>
+<noscript>交互对比需要 JavaScript。<a href="test-clips.csv">下载原始记录 / Download results</a></noscript>
+</body></html>

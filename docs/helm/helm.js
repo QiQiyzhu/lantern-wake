@@ -284,7 +284,7 @@ function report(){
     <p>${t('这是对固定脚本的探索性复盘，不建议据此更改船只初始能量。当前页面自行选择的落点不计入统计。','Exploratory analysis of fixed scripts. This does not justify changing opening charge. Your custom choices do not enter these totals.')}</p>
     <button class="mainbutton" data-k="sample" data-n="1">${t('试试反例 · 第 11 关','Inspect a lost win · chart 11')}</button>
     <button class="take" data-k="sample" data-n="0">${t('回到宝箱案例','See the chest example')}</button>
-    <a class="reference" href="../tales/${en?'#en':''}">${I('Play',16)} ${t('观看 34 秒对照片','Watch the 34-second replay')}</a><a class="reference" href="../study/#diverge">${t('阅读试验设计与复现步骤','Read the study')} ${I('ChevronRight',16)}</a>`);
+    <a class="reference" href="../tales/${en?'#en':''}">${I('Play',16)} ${t('观看 34 秒对照片','Watch the 34-second replay')}</a><a class="reference" href="../engine/frames/${en?'?lang=en':''}">${t('看帆索的逐帧对照','Compare the rigging frame by frame')} ${I('ChevronRight',16)}</a><a class="reference" href="../study/#diverge">${t('阅读试验设计与复现步骤','Read the study')} ${I('ChevronRight',16)}</a>`);
 }
 function packageFile(){
   if(!verifyRoute(L,route()))throw new Error('Invalid trace');

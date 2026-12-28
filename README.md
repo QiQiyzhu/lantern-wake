@@ -10,6 +10,8 @@
 
 [模型在哪些局面会猜错？](https://qiqiyzhu.github.io/lantern-wake/engine/learner/)　[在浏览器跑 C++ 推理，重放 71 次改判](https://qiqiyzhu.github.io/lantern-wake/engine/relay/)　[复现实验 / English](engine/evaluation/relay/)
 
+[帆影逐帧 · 比较时序抗锯齿](https://qiqiyzhu.github.io/lantern-wake/engine/frames/)　[测试集退步样本](https://qiqiyzhu.github.io/lantern-wake/engine/frames/?example=loss)　[English](https://qiqiyzhu.github.io/lantern-wake/engine/frames/?lang=en)　[重跑渲染、训练与逐帧验证](studies/wakeframes/)
+
 [译制室 · 试听英文配音](https://qiqiyzhu.github.io/lantern-wake/tales/dub/)　[看一次短暂的跳帧](https://qiqiyzhu.github.io/lantern-wake/tales/dub/?example=blink)　[English](https://qiqiyzhu.github.io/lantern-wake/tales/dub/?lang=en)　[复现混音、识别和对帧实验](studies/dub/)
 
 [订单交齐了，谁按的确认？](https://qiqiyzhu.github.io/lantern-wake/engine/trace/)　[Agent replay in English](https://qiqiyzhu.github.io/lantern-wake/engine/trace/?lang=en)　[DSH 原生工具与复现步骤](engine/evaluation/trace/)
