@@ -10,6 +10,10 @@
 
 [模型在哪些局面会猜错？](https://qiqiyzhu.github.io/lantern-wake/engine/learner/)　[在浏览器跑 C++ 推理，重放 71 次改判](https://qiqiyzhu.github.io/lantern-wake/engine/relay/)　[复现实验 / English](engine/evaluation/relay/)
 
+[订单交齐了，谁按的确认？](https://qiqiyzhu.github.io/lantern-wake/engine/trace/)　[Agent replay in English](https://qiqiyzhu.github.io/lantern-wake/engine/trace/?lang=en)　[DSH 原生工具与复现步骤](engine/evaluation/trace/)
+
+在仓库根目录运行 `node --test tests/trace.test.js` 检查游戏规则。进入 `engine/evaluation/trace` 后运行 `npm ci --ignore-scripts` 和 `node demo.mjs`，比较同一条操作记录在两种模拟回答下的结果。
+
 ![红帆船在海灯之间寻找返航的路线](preview/lantern-wake.webp)
 
 ![同一版海图固定随机种子，替换第一步](preview/one-move.webp)

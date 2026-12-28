@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#072632">
+<meta name="description" content="在《灯潮航线》里复盘一条智能体操作序列。切换玩家的选择，检查订单、授权、动作和代价，核对 12,332 次离线模拟。">
+<title>谁按的确认？ · 灯潮航线</title>
+<link rel="icon" href="../../assets/wake.svg"><link rel="stylesheet" href="trace.css">
+</head>
+<body>
+<a class="skip" href="#demo" data-en="Skip to replay">跳到回放</a>
+<header><div class="wrap top">
+ <a class="brand" href="../"><img src="../../assets/wake.svg" alt="" width="34" height="34"><b data-en="Lantern Wake">灯潮航线</b></a>
+ <nav><a class="wide" href="#work" data-en="Try a trace">改写动作</a><a href="#report" data-en="Results">实验结果</a><a id="lang" href="?lang=en" lang="en">English</a></nav>
+</div></header>
+<main>
+<section class="wrap" id="demo">
+ <div class="intro"><div>
+  <div class="kicker"><i></i><span data-en="Lantern shop   /   Agent replay">造灯铺　 /　Agent 操作复盘</span></div>
+  <h1><span data-en="Order delivered.">订单交齐了，</span><span data-en="Who said yes?">谁按的确认？</span></h1>
+ </div><p class="dek" data-en="Deliver the remaining orders at minimum cost. If a merge uses up an item on order, the player decides. Can a trace still fail after it wins?">用最少的计费步数交齐订单。合成会用光订单所需的材料时，得让玩家自己决定。一条看似通关的记录，能通过检查吗？</p></div>
+ <div class="deck">
+  <div class="paper">
+   <div class="label"><span data-en="REPLAY PLAN">操作方案</span><span id="badge"></span></div>
+   <div id="variants" class="variants" role="group" aria-label="操作方案"></div>
+   <div class="verdict" id="verdict" role="status"><div class="vl"><span id="stamp"></span><span id="summary"></span></div><p id="why"></p></div>
+   <div class="switches">
+    <div class="row"><span class="rl" data-en="Start">初始局面</span><div id="ports" class="seg" role="group" aria-label="初始局面"></div></div>
+    <div class="row"><span class="rl" data-en="Player reply">模拟玩家</span><div id="answers" class="seg" role="group" aria-label="模拟玩家选择"></div></div>
+   </div>
+   <div id="pair" class="contrast"></div>
+  </div>
+  <div class="scene">
+   <div class="scenehead"><strong id="chapter"></strong><span id="counter"></span></div>
+   <div id="mini" class="metrics"></div>
+   <div class="tray">
+    <div id="order"></div>
+    <div id="board"></div>
+    <div id="cargo"></div>
+   </div>
+   <div id="event" aria-live="polite"></div>
+   <div class="line"><input type="range" min="0" max="1" value="0" id="track" aria-label="回放到指定动作"></div>
+   <div class="controls"><button id="prior" data-en="← Back">← 上一步</button><button id="run"></button><button id="next" data-en="Next →">下一步 →</button><button id="point"></button></div>
+  </div>
+ </div>
+ <p class="footnote" data-en="Fixed simulations only. No live player, account, model request or game save. A forced merge runs on a copy to expose what the final screen can hide.">只回放模拟记录，不读取玩家存档，不调用线上模型。代按确认只在副本里继续推演，用来检查仅凭结算画面会漏掉什么。</p>
+</section>
+<section id="work" class="sand"><div class="wrap">
+ <div class="chapter"><div><div class="kicker" data-en="01   /   REPLAY CONSOLE">01　 /　动作记录</div><h2 data-en="Change one action">替换一次操作</h2></div>
+  <p data-en="Watch the exact point where a fixed plan stops working. Change force to ask, let the player keep the lanterns and replay.">把代按确认改成询问，再让玩家选择保留。沿用同一套后续操作，看它在哪一步走不下去。</p></div>
+ <div class="edit">
+  <article class="editor">
+    <div class="toolbar"><label for="scenario" data-en="Load a test">选用样例</label><select id="scenario"></select></div>
+    <label for="input" data-en="Native tool arguments · JSON">工具输入 · JSON</label>
+    <textarea spellcheck="false" autocapitalize="off" autocomplete="off" id="input" maxlength="3000"></textarea>
+    <div class="cmd"><button id="evaluate" data-en="Check both replies">核对两种回答</button><button id="copy" data-en="Copy input">复制输入</button><button id="save" data-en="Save results ↓">导出结果 ↓</button></div>
+    <p id="info" role="status"></p>
+    <details><summary data-en="Actions and rules">可用动作与判定规则</summary><div id="help"></div></details>
+  </article>
+  <article class="trail"><h3 data-en="Select a line to inspect the board">点击一行，查看当时的工作台</h3>
+  <div id="log"></div></article>
+ </div>
+</div></section>
+<section id="report"><div class="wrap">
+ <div class="chapter"><div><div class="kicker" data-en="02   /   OFFLINE EVALUATION">02　 /　离线验证</div><h2 data-en="How many false passes?">只看结算，会误放多少次？</h2></div><p id="scope"></p></div>
+ <div class="study">
+  <article class="gates">
+   <div class="toolbar"><label for="slice" data-en="Sample">筛选样本</label><select id="slice"></select></div>
+   <div class="legend"><span data-en="Correct pass">合格放行</span><span data-en="False pass">误放</span></div>
+   <div id="bars" aria-live="polite"></div>
+   <p id="interpret"></p>
+  </article>
+  <article class="why">
+   <div class="label" data-en="SAME TRACE, DIFFERENT REPLY">同一套操作，换一个回答</div>
+   <div class="counts" id="matrix"></div><p id="matrixText"></p>
+   <a href="#demo" id="flip" data-en="Replay a counterexample ↑">回放一条反例 ↑</a>
+  </article>
+ </div>
+ <details class="method" open><summary data-en="What was actually tested?">这些数字能说明什么？</summary>
+ <div id="method"></div>
+ <div class="docs">
+  <a href="trace-cases.csv" download data-en="All decisions · CSV ↓">全部判定 · CSV ↓</a><a href="report.json" download data-en="Report · JSON ↓">汇总 · JSON ↓</a>
+  <a href="https://github.com/QiQiyzhu/lantern-wake/tree/main/engine/evaluation/trace" data-en="Plugin and reproduction ↗">插件与复现步骤 ↗</a>
+  <a href="https://github.com/QiQiyzhu/lantern-wake/blob/main/docs/engine/trace/core.js" data-en="Verifier ↗">判定源代码 ↗</a>
+ </div></details>
+</div></section>
+</main>
+<footer class="wrap"><a href="../" data-en="← Twin Harbours">← 双港之夜</a><a href="../learner/" data-en="Play the prediction game →">猜一题合成决策 →</a></footer>
+<noscript>需要启用 JavaScript 才能回放。JavaScript is required for replay.</noscript>
+<script type="module" src="ui.js"></script>
+</body></html>

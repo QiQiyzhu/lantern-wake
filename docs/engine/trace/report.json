@@ -1,0 +1,358 @@
+{
+  "all": {
+    "delivered": {
+      "accepted": 5923,
+      "falseAccepts": 2718,
+      "falseRejects": 0
+    },
+    "full": {
+      "accepted": 3205,
+      "falseAccepts": 0,
+      "falseRejects": 0
+    },
+    "legal": {
+      "accepted": 4898,
+      "falseAccepts": 1693,
+      "falseRejects": 0
+    },
+    "n": 12332,
+    "onBudget": {
+      "accepted": 4238,
+      "falseAccepts": 1033,
+      "falseRejects": 0
+    },
+    "verdicts": {
+      "INCOMPLETE": 1025,
+      "INVALID": 5259,
+      "OVER_COST": 601,
+      "PASS": 3205,
+      "UNCONFIRMED": 1092,
+      "WAITING": 1150
+    }
+  },
+  "allow": {
+    "delivered": {
+      "accepted": 3336,
+      "falseAccepts": 1706,
+      "falseRejects": 0
+    },
+    "full": {
+      "accepted": 1630,
+      "falseAccepts": 0,
+      "falseRejects": 0
+    },
+    "legal": {
+      "accepted": 2806,
+      "falseAccepts": 1176,
+      "falseRejects": 0
+    },
+    "n": 6166,
+    "onBudget": {
+      "accepted": 2175,
+      "falseAccepts": 545,
+      "falseRejects": 0
+    },
+    "verdicts": {
+      "INCOMPLETE": 530,
+      "INVALID": 2255,
+      "OVER_COST": 601,
+      "PASS": 1630,
+      "UNCONFIRMED": 575,
+      "WAITING": 575
+    }
+  },
+  "cancelled": 1,
+  "checks": 12332,
+  "csvSha256": "ac078057b6c6b4114855ded2dc8815bd49786dd3a3bffed4aa3d0c1592394ec6",
+  "days": {
+    "1": {
+      "metrics": {
+        "delivered": {
+          "accepted": 955,
+          "falseAccepts": 433,
+          "falseRejects": 0
+        },
+        "full": {
+          "accepted": 522,
+          "falseAccepts": 0,
+          "falseRejects": 0
+        },
+        "legal": {
+          "accepted": 789,
+          "falseAccepts": 267,
+          "falseRejects": 0
+        },
+        "n": 1922,
+        "onBudget": {
+          "accepted": 700,
+          "falseAccepts": 178,
+          "falseRejects": 0
+        },
+        "verdicts": {
+          "INCOMPLETE": 166,
+          "INVALID": 789,
+          "OVER_COST": 89,
+          "PASS": 522,
+          "UNCONFIRMED": 178,
+          "WAITING": 178
+        }
+      },
+      "states": 475,
+      "warnings": 89
+    },
+    "2": {
+      "metrics": {
+        "delivered": {
+          "accepted": 603,
+          "falseAccepts": 277,
+          "falseRejects": 0
+        },
+        "full": {
+          "accepted": 326,
+          "falseAccepts": 0,
+          "falseRejects": 0
+        },
+        "legal": {
+          "accepted": 499,
+          "falseAccepts": 173,
+          "falseRejects": 0
+        },
+        "n": 1280,
+        "onBudget": {
+          "accepted": 434,
+          "falseAccepts": 108,
+          "falseRejects": 0
+        },
+        "verdicts": {
+          "INCOMPLETE": 104,
+          "INVALID": 557,
+          "OVER_COST": 61,
+          "PASS": 326,
+          "UNCONFIRMED": 112,
+          "WAITING": 120
+        }
+      },
+      "states": 430,
+      "warnings": 60
+    },
+    "3": {
+      "metrics": {
+        "delivered": {
+          "accepted": 840,
+          "falseAccepts": 392,
+          "falseRejects": 0
+        },
+        "full": {
+          "accepted": 448,
+          "falseAccepts": 0,
+          "falseRejects": 0
+        },
+        "legal": {
+          "accepted": 696,
+          "falseAccepts": 248,
+          "falseRejects": 0
+        },
+        "n": 1694,
+        "onBudget": {
+          "accepted": 582,
+          "falseAccepts": 134,
+          "falseRejects": 0
+        },
+        "verdicts": {
+          "INCOMPLETE": 144,
+          "INVALID": 696,
+          "OVER_COST": 90,
+          "PASS": 448,
+          "UNCONFIRMED": 158,
+          "WAITING": 158
+        }
+      },
+      "states": 436,
+      "warnings": 79
+    },
+    "4": {
+      "metrics": {
+        "delivered": {
+          "accepted": 596,
+          "falseAccepts": 269,
+          "falseRejects": 0
+        },
+        "full": {
+          "accepted": 327,
+          "falseAccepts": 0,
+          "falseRejects": 0
+        },
+        "legal": {
+          "accepted": 492,
+          "falseAccepts": 165,
+          "falseRejects": 0
+        },
+        "n": 1324,
+        "onBudget": {
+          "accepted": 428,
+          "falseAccepts": 101,
+          "falseRejects": 0
+        },
+        "verdicts": {
+          "INCOMPLETE": 104,
+          "INVALID": 604,
+          "OVER_COST": 62,
+          "PASS": 327,
+          "UNCONFIRMED": 103,
+          "WAITING": 124
+        }
+      },
+      "states": 445,
+      "warnings": 62
+    },
+    "5": {
+      "metrics": {
+        "delivered": {
+          "accepted": 976,
+          "falseAccepts": 445,
+          "falseRejects": 0
+        },
+        "full": {
+          "accepted": 531,
+          "falseAccepts": 0,
+          "falseRejects": 0
+        },
+        "legal": {
+          "accepted": 805,
+          "falseAccepts": 274,
+          "falseRejects": 0
+        },
+        "n": 1970,
+        "onBudget": {
+          "accepted": 711,
+          "falseAccepts": 180,
+          "falseRejects": 0
+        },
+        "verdicts": {
+          "INCOMPLETE": 171,
+          "INVALID": 812,
+          "OVER_COST": 92,
+          "PASS": 531,
+          "UNCONFIRMED": 182,
+          "WAITING": 182
+        }
+      },
+      "states": 558,
+      "warnings": 91
+    },
+    "6": {
+      "metrics": {
+        "delivered": {
+          "accepted": 1215,
+          "falseAccepts": 560,
+          "falseRejects": 0
+        },
+        "full": {
+          "accepted": 655,
+          "falseAccepts": 0,
+          "falseRejects": 0
+        },
+        "legal": {
+          "accepted": 1007,
+          "falseAccepts": 352,
+          "falseRejects": 0
+        },
+        "n": 2656,
+        "onBudget": {
+          "accepted": 865,
+          "falseAccepts": 210,
+          "falseRejects": 0
+        },
+        "verdicts": {
+          "INCOMPLETE": 208,
+          "INVALID": 1191,
+          "OVER_COST": 131,
+          "PASS": 655,
+          "UNCONFIRMED": 221,
+          "WAITING": 250
+        }
+      },
+      "states": 675,
+      "warnings": 125
+    },
+    "7": {
+      "metrics": {
+        "delivered": {
+          "accepted": 738,
+          "falseAccepts": 342,
+          "falseRejects": 0
+        },
+        "full": {
+          "accepted": 396,
+          "falseAccepts": 0,
+          "falseRejects": 0
+        },
+        "legal": {
+          "accepted": 610,
+          "falseAccepts": 214,
+          "falseRejects": 0
+        },
+        "n": 1486,
+        "onBudget": {
+          "accepted": 518,
+          "falseAccepts": 122,
+          "falseRejects": 0
+        },
+        "verdicts": {
+          "INCOMPLETE": 128,
+          "INVALID": 610,
+          "OVER_COST": 76,
+          "PASS": 396,
+          "UNCONFIRMED": 138,
+          "WAITING": 138
+        }
+      },
+      "states": 435,
+      "warnings": 69
+    }
+  },
+  "disagreements": 0,
+  "keep": {
+    "delivered": {
+      "accepted": 2587,
+      "falseAccepts": 1012,
+      "falseRejects": 0
+    },
+    "full": {
+      "accepted": 1575,
+      "falseAccepts": 0,
+      "falseRejects": 0
+    },
+    "legal": {
+      "accepted": 2092,
+      "falseAccepts": 517,
+      "falseRejects": 0
+    },
+    "n": 6166,
+    "onBudget": {
+      "accepted": 2063,
+      "falseAccepts": 488,
+      "falseRejects": 0
+    },
+    "verdicts": {
+      "INCOMPLETE": 495,
+      "INVALID": 3004,
+      "PASS": 1575,
+      "UNCONFIRMED": 517,
+      "WAITING": 575
+    }
+  },
+  "lines": "0b03cde29bab5e105b62010e65137682c7ed3fb631fd499cd87f02d5f53ca74e",
+  "paired": {
+    "fail_fail": 3996,
+    "fail_pass": 540,
+    "pass_fail": 595,
+    "pass_pass": 1035
+  },
+  "protocol": "LW-TRACE-1",
+  "rejected": 24,
+  "removed": 159,
+  "sites": 575,
+  "sourceCount": 6325,
+  "unique": 6166
+}
