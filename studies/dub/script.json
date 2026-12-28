@@ -1,0 +1,79 @@
+{
+  "format": "LW-DUB-1",
+  "fps": 24,
+  "frames": 816,
+  "rate": 48000,
+  "timeline": "[start,end)",
+  "cues": [
+    {
+      "id": 1,
+      "start": 6,
+      "end": 93,
+      "en": "Fifteen turns to get home.\nWould you stop for treasure?",
+      "zh": "十五步内要回港。你会停下来拿宝箱吗？"
+    },
+    {
+      "id": 2,
+      "start": 101,
+      "end": 180,
+      "en": "Same map. Same pilot.\nChange just the first move.",
+      "zh": "同一张海图，同一个脚本，只改第一步。"
+    },
+    {
+      "id": 3,
+      "start": 187,
+      "end": 271,
+      "en": "The top boat rides the tide.\nThe other saves it.",
+      "zh": "上面的船乘潮赶路，下面的船把潮能留了下来。"
+    },
+    {
+      "id": 4,
+      "start": 280,
+      "end": 345,
+      "en": "Watch the bottom boat double back.",
+      "zh": "看，下面的船又绕回来了。"
+    },
+    {
+      "id": 5,
+      "start": 350,
+      "end": 417,
+      "en": "They both get the chest.",
+      "zh": "两艘船都拿到了宝箱。"
+    },
+    {
+      "id": 6,
+      "start": 424,
+      "end": 529,
+      "en": "Only one makes it home,\nwith a turn to spare.",
+      "zh": "只有一艘赶得及靠岸，还剩一步。"
+    },
+    {
+      "id": 7,
+      "start": 541,
+      "end": 587,
+      "en": "Should we always step in?",
+      "zh": "那每次都该插手吗？"
+    },
+    {
+      "id": 8,
+      "start": 598,
+      "end": 694,
+      "en": "Across thousands of games,\nthat cost us more wins than it saved.",
+      "zh": "上万局模拟里，这样改丢掉的胜局比救回的还多。"
+    },
+    {
+      "id": 9,
+      "start": 701,
+      "end": 737,
+      "en": "Try a different map.",
+      "zh": "换张海图试试。"
+    },
+    {
+      "id": 10,
+      "start": 747,
+      "end": 807,
+      "en": "When do you take the helm?",
+      "zh": "你会在什么时候接过船舵？"
+    }
+  ]
+}

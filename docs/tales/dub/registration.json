@@ -1,0 +1,208 @@
+{
+  "calibrate": [
+    96,
+    108
+  ],
+  "centers": [
+    120,
+    407
+  ],
+  "conditions": [
+    "release",
+    "crop",
+    "reverse",
+    "border",
+    "drift"
+  ],
+  "csvSha256": "4e6e64110ed6529e180eb09a655d18562808a7a3af48d932e00e7d36ed9949a1",
+  "dub": "858b6dbc008b13c7cd3587d6d428c6b2947fbb8bea45c707276fc000957014ba",
+  "format": "LW-DUB-REG-1",
+  "offsets": [
+    -10,
+    -6,
+    -3,
+    -1,
+    0,
+    1,
+    3,
+    6,
+    10
+  ],
+  "report": {
+    "border": {
+      "accepted": true,
+      "corrected": {
+        "clean": 288,
+        "exact": 2592,
+        "falseAlerts": 0,
+        "misses": 0,
+        "shifted": 1728,
+        "total": 2592,
+        "withinOne": 2592
+      },
+      "correlation": 0.9990653,
+      "matrix": [
+        [
+          0.9860752820968628,
+          7.989896403159946e-06,
+          4.9961934089660645
+        ],
+        [
+          1.4903614101058338e-05,
+          0.9875254034996033,
+          7.969377040863037
+        ]
+      ],
+      "raw": {
+        "clean": 288,
+        "exact": 1565,
+        "falseAlerts": 55,
+        "misses": 56,
+        "shifted": 1728,
+        "total": 2592,
+        "withinOne": 2108
+      }
+    },
+    "crop": {
+      "accepted": true,
+      "corrected": {
+        "clean": 288,
+        "exact": 2592,
+        "falseAlerts": 0,
+        "misses": 0,
+        "shifted": 1728,
+        "total": 2592,
+        "withinOne": 2592
+      },
+      "correlation": 0.9991094,
+      "matrix": [
+        [
+          1.0081684589385986,
+          2.6141863145312527e-06,
+          -5.947796821594238
+        ],
+        [
+          -2.889125607907772e-05,
+          1.0031256675720215,
+          -3.985502004623413
+        ]
+      ],
+      "raw": {
+        "clean": 288,
+        "exact": 1191,
+        "falseAlerts": 117,
+        "misses": 115,
+        "shifted": 1728,
+        "total": 2592,
+        "withinOne": 1549
+      }
+    },
+    "drift": {
+      "accepted": true,
+      "corrected": {
+        "clean": 288,
+        "exact": 1830,
+        "falseAlerts": 65,
+        "misses": 68,
+        "shifted": 1728,
+        "total": 2592,
+        "withinOne": 2014
+      },
+      "correlation": 0.999898,
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "raw": {
+        "clean": 288,
+        "exact": 1830,
+        "falseAlerts": 65,
+        "misses": 68,
+        "shifted": 1728,
+        "total": 2592,
+        "withinOne": 2014
+      }
+    },
+    "release": {
+      "accepted": true,
+      "corrected": {
+        "clean": 288,
+        "exact": 2592,
+        "falseAlerts": 0,
+        "misses": 0,
+        "shifted": 1728,
+        "total": 2592,
+        "withinOne": 2592
+      },
+      "correlation": 0.999898,
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "raw": {
+        "clean": 288,
+        "exact": 2592,
+        "falseAlerts": 0,
+        "misses": 0,
+        "shifted": 1728,
+        "total": 2592,
+        "withinOne": 2592
+      }
+    },
+    "reverse": {
+      "accepted": true,
+      "corrected": {
+        "clean": 288,
+        "exact": 2592,
+        "falseAlerts": 0,
+        "misses": 0,
+        "shifted": 1728,
+        "total": 2592,
+        "withinOne": 2592
+      },
+      "correlation": 0.9992405,
+      "matrix": [
+        [
+          1.005422592163086,
+          -7.0047071858425625e-06,
+          0.0784851536154747
+        ],
+        [
+          2.1681027646991424e-05,
+          1.004714012145996,
+          -0.009615483693778515
+        ]
+      ],
+      "raw": {
+        "clean": 288,
+        "exact": 1008,
+        "falseAlerts": 149,
+        "misses": 123,
+        "shifted": 1728,
+        "total": 2592,
+        "withinOne": 1274
+      }
+    }
+  },
+  "source": "15e12f2fe809bc63edabff04832f5a2fd25bbac9b932c817a9fe22b201b7fba8",
+  "validate": [
+    108,
+    420
+  ]
+}

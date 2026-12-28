@@ -1,0 +1,45 @@
+1
+00:00:00,250 --> 00:00:03,875
+Fifteen turns to get home.
+Would you stop for treasure?
+
+2
+00:00:04,208 --> 00:00:07,500
+Same map. Same pilot.
+Change just the first move.
+
+3
+00:00:07,792 --> 00:00:11,292
+The top boat rides the tide.
+The other saves it.
+
+4
+00:00:11,667 --> 00:00:14,375
+Watch the bottom boat double back.
+
+5
+00:00:14,583 --> 00:00:17,375
+They both get the chest.
+
+6
+00:00:17,667 --> 00:00:22,042
+Only one makes it home,
+with a turn to spare.
+
+7
+00:00:22,542 --> 00:00:24,458
+Should we always step in?
+
+8
+00:00:24,917 --> 00:00:28,917
+Across thousands of games,
+that cost us more wins than it saved.
+
+9
+00:00:29,208 --> 00:00:30,708
+Try a different map.
+
+10
+00:00:31,125 --> 00:00:33,625
+When do you take the helm?
+

@@ -1,0 +1,2604 @@
+{
+  "conditions": [
+    "release",
+    "mono48",
+    "phone",
+    "room",
+    "slower"
+  ],
+  "device": "cpu",
+  "format": "LW-DUB-ASR-1",
+  "mixes": [
+    "dry",
+    "sum",
+    "fixed",
+    "ride"
+  ],
+  "models": [
+    "tiny.en",
+    "base.en"
+  ],
+  "packages": {
+    "av": "17.0.0",
+    "imageio-ffmpeg": "0.8.2",
+    "numpy": "2.4.6",
+    "openai-whisper": "20250625",
+    "pyloudnorm": "0.2.0",
+    "scipy": "1.17.1",
+    "tiktoken": "0.12.0",
+    "torch": "2.7.1+cu118"
+  },
+  "reference": "Fifteen turns to get home. Would you stop for treasure? Same map. Same pilot. Change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat double back. They both get the chest. Only one makes it home, with a turn to spare. Should we always step in? Across thousands of games, that cost us more wins than it saved. Try a different map. When do you take the helm?",
+  "rows": [
+    {
+      "condition": "release",
+      "edits": [
+        [
+          "ins",
+          60,
+          "",
+          "costs"
+        ],
+        [
+          "ins",
+          60,
+          "",
+          "let"
+        ],
+        [
+          "sub",
+          61,
+          "cost",
+          "s"
+        ]
+      ],
+      "errors": 3,
+      "inputSha256": "0c87e3dce8901ed7f7cbd79352166aa7110ab3f694934568784d3ce76891ebdf",
+      "mix": "dry",
+      "model": "tiny.en",
+      "samples": 544000,
+      "seconds": 1.108,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat, double back. They both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games, that costs Let's us more wins than it saved. Try a different map. When do you take the helm?",
+      "wer": 3.896,
+      "words": 77
+    },
+    {
+      "condition": "release",
+      "edits": [
+        [
+          "sub",
+          2,
+          "turns",
+          "birds"
+        ],
+        [
+          "sub",
+          6,
+          "would",
+          "which"
+        ],
+        [
+          "sub",
+          11,
+          "same",
+          "save"
+        ],
+        [
+          "sub",
+          13,
+          "same",
+          "save"
+        ],
+        [
+          "sub",
+          21,
+          "top",
+          "troth"
+        ],
+        [
+          "ins",
+          22,
+          "",
+          "ride"
+        ],
+        [
+          "sub",
+          23,
+          "rides",
+          "in"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "they"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "get"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "to"
+        ],
+        [
+          "sub",
+          40,
+          "chest",
+          "chance"
+        ],
+        [
+          "sub",
+          47,
+          "a",
+          "the"
+        ],
+        [
+          "ins",
+          66,
+          "",
+          "s"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "same"
+        ],
+        [
+          "sub",
+          71,
+          "map",
+          "path"
+        ]
+      ],
+      "errors": 16,
+      "inputSha256": "7dd3e15c3a7d3636f637a9f416f414dd7abe236b8f6de9ff5401711acc7ac350",
+      "mix": "sum",
+      "model": "tiny.en",
+      "samples": 544000,
+      "seconds": 1.838,
+      "transcript": "15 birds to get home, which you stop for treasure, save map, save pilot, change just the first move. The troth boat ride in the tide. The other saves it. Watch the bottom boat double back. They both get to, they both get the chance only one makes it home. With the turn to spare, should we always step in across thousands of games that cost us more wins than it's same. Try a different path. When do you take the helm?",
+      "wer": 20.779,
+      "words": 77
+    },
+    {
+      "condition": "release",
+      "edits": [
+        [
+          "sub",
+          22,
+          "boat",
+          "vote"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "they"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "get"
+        ],
+        [
+          "sub",
+          61,
+          "cost",
+          "costs"
+        ]
+      ],
+      "errors": 5,
+      "inputSha256": "1c7c0d4fc63adf516339e40b8188f6ef7b5247345707cadcd3980bad13a04ab3",
+      "mix": "fixed",
+      "model": "tiny.en",
+      "samples": 544000,
+      "seconds": 1.858,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top vote rides the tide. The other saves it. Watch the bottom boat double back. They both get, they both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games. That costs us more wins than it saved. Try a different map. When do you take the helm?",
+      "wer": 6.494,
+      "words": 77
+    },
+    {
+      "condition": "release",
+      "edits": [
+        [
+          "sub",
+          22,
+          "boat",
+          "vote"
+        ],
+        [
+          "sub",
+          33,
+          "boat",
+          "vote"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "they"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "get"
+        ],
+        [
+          "ins",
+          58,
+          "",
+          "games"
+        ],
+        [
+          "sub",
+          77,
+          "helm",
+          "hell"
+        ]
+      ],
+      "errors": 7,
+      "inputSha256": "c6a3a16c34cbfe3b6accbe76edca1b644c044e5c5ac80a676ca7d65b3884c730",
+      "mix": "ride",
+      "model": "tiny.en",
+      "samples": 544000,
+      "seconds": 1.976,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top vote rides the tide. The other saves it. Watch the bottom vote double back. They both get, they both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games. games that cost us more wins than it saved. Try a different map. When do you take the hell?",
+      "wer": 9.091,
+      "words": 77
+    },
+    {
+      "condition": "mono48",
+      "edits": [],
+      "errors": 0,
+      "inputSha256": "8ced0059fcda604704792ac01df785c8994d9850e3b0b27df37e7daa918729b8",
+      "mix": "dry",
+      "model": "tiny.en",
+      "samples": 544000,
+      "seconds": 2.044,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat, double back. They both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games, that cost us more wins than it saved. Try a different map. When do you take the helm?",
+      "wer": 0.0,
+      "words": 77
+    },
+    {
+      "condition": "mono48",
+      "edits": [
+        [
+          "sub",
+          2,
+          "turns",
+          "birds"
+        ],
+        [
+          "sub",
+          6,
+          "would",
+          "which"
+        ],
+        [
+          "sub",
+          11,
+          "same",
+          "save"
+        ],
+        [
+          "sub",
+          12,
+          "map",
+          "them"
+        ],
+        [
+          "sub",
+          13,
+          "same",
+          "save"
+        ],
+        [
+          "ins",
+          20,
+          "",
+          "troth"
+        ],
+        [
+          "ins",
+          20,
+          "",
+          "of"
+        ],
+        [
+          "sub",
+          21,
+          "top",
+          "the"
+        ],
+        [
+          "sub",
+          22,
+          "boat",
+          "ride"
+        ],
+        [
+          "sub",
+          23,
+          "rides",
+          "and"
+        ],
+        [
+          "sub",
+          25,
+          "tide",
+          "tie"
+        ],
+        [
+          "ins",
+          32,
+          "",
+          "of"
+        ],
+        [
+          "sub",
+          33,
+          "boat",
+          "them"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "they"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "get"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "to"
+        ],
+        [
+          "sub",
+          40,
+          "chest",
+          "chance"
+        ],
+        [
+          "sub",
+          47,
+          "a",
+          "the"
+        ],
+        [
+          "del",
+          64,
+          "wins",
+          ""
+        ],
+        [
+          "del",
+          65,
+          "than",
+          ""
+        ],
+        [
+          "sub",
+          66,
+          "it",
+          "wisdom"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "and"
+        ],
+        [
+          "sub",
+          68,
+          "try",
+          "save"
+        ],
+        [
+          "sub",
+          69,
+          "a",
+          "science"
+        ],
+        [
+          "sub",
+          71,
+          "map",
+          "path"
+        ],
+        [
+          "del",
+          73,
+          "do",
+          ""
+        ],
+        [
+          "sub",
+          74,
+          "you",
+          "we"
+        ],
+        [
+          "sub",
+          77,
+          "helm",
+          "help"
+        ]
+      ],
+      "errors": 29,
+      "inputSha256": "e96e3d75f87996b928f9403f4d680bb439e609e05c2b6cd948aabb708fc304b8",
+      "mix": "sum",
+      "model": "tiny.en",
+      "samples": 544000,
+      "seconds": 1.987,
+      "transcript": "15 birds to get home, which you stop for treasure, save them, save pilot, change just the first move. The troth of the ride and the tie, the other saves it, watch the bottom of them double back. They both get to, they both get the chance only one makes it home, with the turn to spare. Should we always step in across thousands of games that cost us more wisdom and save science different path. When we take the help.",
+      "wer": 37.662,
+      "words": 77
+    },
+    {
+      "condition": "mono48",
+      "edits": [
+        [
+          "sub",
+          22,
+          "boat",
+          "vote"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "they"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "get"
+        ],
+        [
+          "sub",
+          61,
+          "cost",
+          "costs"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "saves"
+        ]
+      ],
+      "errors": 6,
+      "inputSha256": "558b941bd2a5c8edc0e9b5651d9cc62bd064e70799c9d95264f6ed080f668ed1",
+      "mix": "fixed",
+      "model": "tiny.en",
+      "samples": 544000,
+      "seconds": 1.884,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top vote rides the tide. The other saves it. Watch the bottom boat double back. They both get, they both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games, that costs us more wins than it saves. Try a different map. When do you take the helm?",
+      "wer": 7.792,
+      "words": 77
+    },
+    {
+      "condition": "mono48",
+      "edits": [
+        [
+          "ins",
+          35,
+          "",
+          "they"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "get"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "saves"
+        ]
+      ],
+      "errors": 4,
+      "inputSha256": "3d9e5f79c3260d08735314e9bdf4eccd968d5447afd87af2fea86fe6ffb6bace",
+      "mix": "ride",
+      "model": "tiny.en",
+      "samples": 544000,
+      "seconds": 1.831,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat double back. They both get, they both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games that cost us more wins than it saves. Try a different map. When do you take the helm?",
+      "wer": 5.195,
+      "words": 77
+    },
+    {
+      "condition": "phone",
+      "edits": [
+        [
+          "ins",
+          35,
+          "",
+          "they"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "get"
+        ],
+        [
+          "sub",
+          61,
+          "cost",
+          "costs"
+        ]
+      ],
+      "errors": 4,
+      "inputSha256": "82e674113847fca1c9caa6de5793d2bdc5e667e09ab2f2cfd6f16ef8f5c2a102",
+      "mix": "dry",
+      "model": "tiny.en",
+      "samples": 544000,
+      "seconds": 2.121,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat, double back. They both get, they both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games, that costs us more wins than it saved. Try a different map. When do you take the helm?",
+      "wer": 5.195,
+      "words": 77
+    },
+    {
+      "condition": "phone",
+      "edits": [
+        [
+          "sub",
+          1,
+          "fifteen",
+          "15th"
+        ],
+        [
+          "sub",
+          2,
+          "turns",
+          "heard"
+        ],
+        [
+          "sub",
+          6,
+          "would",
+          "which"
+        ],
+        [
+          "sub",
+          7,
+          "you",
+          "is"
+        ],
+        [
+          "sub",
+          8,
+          "stop",
+          "not"
+        ],
+        [
+          "ins",
+          10,
+          "",
+          "he"
+        ],
+        [
+          "sub",
+          11,
+          "same",
+          "saved"
+        ],
+        [
+          "sub",
+          12,
+          "map",
+          "math"
+        ],
+        [
+          "sub",
+          13,
+          "same",
+          "saved"
+        ],
+        [
+          "sub",
+          15,
+          "change",
+          "changed"
+        ],
+        [
+          "del",
+          21,
+          "top",
+          ""
+        ],
+        [
+          "sub",
+          22,
+          "boat",
+          "crossbow"
+        ],
+        [
+          "del",
+          24,
+          "the",
+          ""
+        ],
+        [
+          "sub",
+          25,
+          "tide",
+          "high"
+        ],
+        [
+          "ins",
+          29,
+          "",
+          "to"
+        ],
+        [
+          "sub",
+          33,
+          "boat",
+          "most"
+        ],
+        [
+          "ins",
+          34,
+          "",
+          "backs"
+        ],
+        [
+          "ins",
+          34,
+          "",
+          "they"
+        ],
+        [
+          "ins",
+          34,
+          "",
+          "both"
+        ],
+        [
+          "ins",
+          34,
+          "",
+          "get"
+        ],
+        [
+          "sub",
+          35,
+          "back",
+          "to"
+        ],
+        [
+          "sub",
+          39,
+          "the",
+          "to"
+        ],
+        [
+          "sub",
+          40,
+          "chest",
+          "chat"
+        ],
+        [
+          "ins",
+          45,
+          "",
+          "he"
+        ],
+        [
+          "del",
+          57,
+          "thousands",
+          ""
+        ],
+        [
+          "sub",
+          58,
+          "of",
+          "the"
+        ],
+        [
+          "sub",
+          59,
+          "games",
+          "game"
+        ],
+        [
+          "del",
+          61,
+          "cost",
+          ""
+        ],
+        [
+          "sub",
+          62,
+          "us",
+          "causes"
+        ],
+        [
+          "sub",
+          64,
+          "wins",
+          "wind"
+        ],
+        [
+          "sub",
+          66,
+          "it",
+          "in"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "safety"
+        ],
+        [
+          "sub",
+          68,
+          "try",
+          "tires"
+        ],
+        [
+          "sub",
+          69,
+          "a",
+          "different"
+        ],
+        [
+          "sub",
+          70,
+          "different",
+          "paths"
+        ],
+        [
+          "sub",
+          71,
+          "map",
+          "wind"
+        ],
+        [
+          "sub",
+          72,
+          "when",
+          "being"
+        ],
+        [
+          "sub",
+          73,
+          "do",
+          "able"
+        ],
+        [
+          "sub",
+          74,
+          "you",
+          "to"
+        ],
+        [
+          "sub",
+          77,
+          "helm",
+          "health"
+        ]
+      ],
+      "errors": 40,
+      "inputSha256": "dd6b63cebfba9a428e47a2edb37d9e93a9d239f788a0f3344c424bed5292b98d",
+      "mix": "sum",
+      "model": "tiny.en",
+      "samples": 544000,
+      "seconds": 2.026,
+      "transcript": "15th heard to get home, which is not for treasure. He saved math, saved pilot, changed just the first move. The crossbow rides high, the other saves it, to watch the bottom most double backs. They both get to, they both get to chat, only one makes it home. He with a turn to spare. Should we always step in, across the game, that causes more wind than in safety, tires, different paths, wind being able to take the health.",
+      "wer": 51.948,
+      "words": 77
+    },
+    {
+      "condition": "phone",
+      "edits": [
+        [
+          "sub",
+          22,
+          "boat",
+          "vote"
+        ],
+        [
+          "sub",
+          25,
+          "tide",
+          "ties"
+        ],
+        [
+          "sub",
+          33,
+          "boat",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "they"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "get"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "to"
+        ],
+        [
+          "sub",
+          61,
+          "cost",
+          "costs"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "saves"
+        ]
+      ],
+      "errors": 9,
+      "inputSha256": "12a5445a39b8289619e7c3ed3d33a9a9358640f7c403e30bd135d74494af21c2",
+      "mix": "fixed",
+      "model": "tiny.en",
+      "samples": 544000,
+      "seconds": 1.81,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top vote rides the ties. The other saves it. Watch the bottom both. Double back. They both get to, they both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games, that costs us more wins than it saves. Try a different map. When do you take the helm?",
+      "wer": 11.688,
+      "words": 77
+    },
+    {
+      "condition": "phone",
+      "edits": [
+        [
+          "sub",
+          22,
+          "boat",
+          "vote"
+        ],
+        [
+          "sub",
+          25,
+          "tide",
+          "ties"
+        ],
+        [
+          "sub",
+          33,
+          "boat",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "they"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "get"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "to"
+        ],
+        [
+          "sub",
+          39,
+          "the",
+          "to"
+        ],
+        [
+          "sub",
+          40,
+          "chest",
+          "chat"
+        ],
+        [
+          "sub",
+          61,
+          "cost",
+          "costs"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "saves"
+        ],
+        [
+          "sub",
+          77,
+          "helm",
+          "help"
+        ]
+      ],
+      "errors": 12,
+      "inputSha256": "fab9a9129579c54afb545b3c63fdf1cea72ceb27c0c83134124b942371a8ab31",
+      "mix": "ride",
+      "model": "tiny.en",
+      "samples": 544000,
+      "seconds": 1.893,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top vote rides the ties. The other saves it. Watch the bottom both. Double back. They both get to, they both get to chat. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games, that costs us more wins than it saves. Try a different map. When do you take the help?",
+      "wer": 15.584,
+      "words": 77
+    },
+    {
+      "condition": "room",
+      "edits": [
+        [
+          "sub",
+          61,
+          "cost",
+          "costs"
+        ]
+      ],
+      "errors": 1,
+      "inputSha256": "dea8b5a7010d39e573b4c3bddba8502f545480dc124ed58a23c5347a41b98325",
+      "mix": "dry",
+      "model": "tiny.en",
+      "samples": 544000,
+      "seconds": 2.096,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot, change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat, double back. They both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games, that costs us more wins than it saved. Try a different map. When do you take the helm?",
+      "wer": 1.299,
+      "words": 77
+    },
+    {
+      "condition": "room",
+      "edits": [
+        [
+          "sub",
+          2,
+          "turns",
+          "birds"
+        ],
+        [
+          "sub",
+          6,
+          "would",
+          "which"
+        ],
+        [
+          "sub",
+          18,
+          "first",
+          "person"
+        ],
+        [
+          "sub",
+          19,
+          "move",
+          "moves"
+        ],
+        [
+          "del",
+          21,
+          "top",
+          ""
+        ],
+        [
+          "sub",
+          22,
+          "boat",
+          "tropical"
+        ],
+        [
+          "sub",
+          23,
+          "rides",
+          "ride"
+        ],
+        [
+          "sub",
+          24,
+          "the",
+          "and"
+        ],
+        [
+          "sub",
+          25,
+          "tide",
+          "time"
+        ],
+        [
+          "sub",
+          28,
+          "saves",
+          "same"
+        ],
+        [
+          "sub",
+          29,
+          "it",
+          "set"
+        ],
+        [
+          "ins",
+          32,
+          "",
+          "of"
+        ],
+        [
+          "ins",
+          32,
+          "",
+          "the"
+        ],
+        [
+          "ins",
+          37,
+          "",
+          "get"
+        ],
+        [
+          "ins",
+          37,
+          "",
+          "to"
+        ],
+        [
+          "ins",
+          37,
+          "",
+          "get"
+        ],
+        [
+          "ins",
+          37,
+          "",
+          "to"
+        ],
+        [
+          "ins",
+          37,
+          "",
+          "the"
+        ],
+        [
+          "ins",
+          37,
+          "",
+          "boat"
+        ],
+        [
+          "ins",
+          38,
+          "",
+          "in"
+        ],
+        [
+          "sub",
+          41,
+          "only",
+          "holding"
+        ],
+        [
+          "sub",
+          47,
+          "a",
+          "an"
+        ],
+        [
+          "sub",
+          48,
+          "turn",
+          "return"
+        ],
+        [
+          "sub",
+          64,
+          "wins",
+          "winds"
+        ],
+        [
+          "ins",
+          66,
+          "",
+          "is"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "saying"
+        ],
+        [
+          "sub",
+          71,
+          "map",
+          "path"
+        ],
+        [
+          "sub",
+          73,
+          "do",
+          "the"
+        ],
+        [
+          "sub",
+          74,
+          "you",
+          "u"
+        ],
+        [
+          "sub",
+          75,
+          "take",
+          "t"
+        ]
+      ],
+      "errors": 30,
+      "inputSha256": "2268a4f41bea954792186470c2219f22099fce5e1f3bcea6c903f1ec42476195",
+      "mix": "sum",
+      "model": "tiny.en",
+      "samples": 544000,
+      "seconds": 2.091,
+      "transcript": "15 birds to get home, which you stop for treasure, same map, same pilot, change just the person moves. The tropical ride and time, the other same set, watch the bottom of the boat, double back. They both get to get to the boat, get in the chest, holding one makes it home. With an return to spare, should we always step in across thousands of games that cost us more winds than it is saying. Try a different path. When the U-T, the helm.",
+      "wer": 38.961,
+      "words": 77
+    },
+    {
+      "condition": "room",
+      "edits": [
+        [
+          "sub",
+          22,
+          "boat",
+          "coat"
+        ],
+        [
+          "sub",
+          33,
+          "boat",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "they"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "get"
+        ],
+        [
+          "sub",
+          39,
+          "the",
+          "your"
+        ],
+        [
+          "sub",
+          47,
+          "a",
+          "an"
+        ],
+        [
+          "sub",
+          61,
+          "cost",
+          "costs"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "seems"
+        ],
+        [
+          "sub",
+          77,
+          "helm",
+          "help"
+        ]
+      ],
+      "errors": 10,
+      "inputSha256": "ad564617c385b3b8334824e7dd82e2874fdd444332ff0ad1993e82c36c1c83a1",
+      "mix": "fixed",
+      "model": "tiny.en",
+      "samples": 544000,
+      "seconds": 2.101,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot, change just the first move. The top coat rides the tide. The other saves it. Watch the bottom both. Double back. They both get, they both get your chest. Only one makes it home. With an turn to spare. Should we always step in? Across thousands of games. That costs us more wins than it seems. Try a different map. When do you take the help?",
+      "wer": 12.987,
+      "words": 77
+    },
+    {
+      "condition": "room",
+      "edits": [
+        [
+          "sub",
+          22,
+          "boat",
+          "coat"
+        ],
+        [
+          "sub",
+          33,
+          "boat",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "they"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "get"
+        ],
+        [
+          "sub",
+          39,
+          "the",
+          "your"
+        ],
+        [
+          "sub",
+          47,
+          "a",
+          "an"
+        ],
+        [
+          "sub",
+          61,
+          "cost",
+          "costs"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "seems"
+        ],
+        [
+          "sub",
+          77,
+          "helm",
+          "help"
+        ]
+      ],
+      "errors": 10,
+      "inputSha256": "30e69a0015c5121a7add815a79cae15194ba74a6befb8e311ff3a64500aaf146",
+      "mix": "ride",
+      "model": "tiny.en",
+      "samples": 544000,
+      "seconds": 1.942,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot, change just the first move. The top coat rides the tide. The other saves it. Watch the bottom both. Double back. They both get, they both get your chest. Only one makes it home. With an turn to spare. Should we always step in? Across thousands of games. That costs us more wins than it seems. Try a different map. When do you take the help?",
+      "wer": 12.987,
+      "words": 77
+    },
+    {
+      "condition": "slower",
+      "edits": [
+        [
+          "ins",
+          60,
+          "",
+          "it"
+        ],
+        [
+          "sub",
+          61,
+          "cost",
+          "costs"
+        ]
+      ],
+      "errors": 2,
+      "inputSha256": "14c62052f55daaaefc216bfbab2de57be9e8a3fe5f18ccba9a9af6de50e6b4d4",
+      "mix": "dry",
+      "model": "tiny.en",
+      "samples": 572632,
+      "seconds": 1.833,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat, double back. They both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games, that It costs us more wins than it saved. Try a different map. When do you take the helm?",
+      "wer": 2.597,
+      "words": 77
+    },
+    {
+      "condition": "slower",
+      "edits": [
+        [
+          "sub",
+          2,
+          "turns",
+          "birds"
+        ],
+        [
+          "sub",
+          6,
+          "would",
+          "which"
+        ],
+        [
+          "sub",
+          11,
+          "same",
+          "save"
+        ],
+        [
+          "sub",
+          13,
+          "same",
+          "save"
+        ],
+        [
+          "sub",
+          24,
+          "the",
+          "with"
+        ],
+        [
+          "sub",
+          25,
+          "tide",
+          "time"
+        ],
+        [
+          "ins",
+          36,
+          "",
+          "both"
+        ],
+        [
+          "ins",
+          36,
+          "",
+          "get"
+        ],
+        [
+          "ins",
+          36,
+          "",
+          "to"
+        ],
+        [
+          "ins",
+          36,
+          "",
+          "play"
+        ],
+        [
+          "sub",
+          47,
+          "a",
+          "the"
+        ],
+        [
+          "sub",
+          61,
+          "cost",
+          "costs"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "s"
+        ],
+        [
+          "sub",
+          68,
+          "try",
+          "a"
+        ],
+        [
+          "sub",
+          69,
+          "a",
+          "giant"
+        ],
+        [
+          "sub",
+          71,
+          "map",
+          "path"
+        ]
+      ],
+      "errors": 16,
+      "inputSha256": "5a1dae686f968bb57e46fa90fe89011da4ea80d52bb174e05ded7e27e159e10f",
+      "mix": "sum",
+      "model": "tiny.en",
+      "samples": 572632,
+      "seconds": 2.193,
+      "transcript": "15 birds to get home, which you stop for treasure, save map, save pilot, change just the first move. The top boat rides with time. The other saves it. Watch the bottom boat double back. They both get to play both, get the chest, only one makes it home. With the turn to spare, should we always step in? Across thousands of games, That costs us more wins than it's a giant different path. When do you take the helm?",
+      "wer": 20.779,
+      "words": 77
+    },
+    {
+      "condition": "slower",
+      "edits": [
+        [
+          "ins",
+          35,
+          "",
+          "they"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "get"
+        ]
+      ],
+      "errors": 3,
+      "inputSha256": "f3b8336670c83eedcba7f1fe0879dbabbf0ebbb8ee46b174a67ae7c2eb5106f0",
+      "mix": "fixed",
+      "model": "tiny.en",
+      "samples": 572632,
+      "seconds": 2.055,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat double back. They both get, they both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games that cost us more wins than it saved. Try a different map. When do you take the helm?",
+      "wer": 3.896,
+      "words": 77
+    },
+    {
+      "condition": "slower",
+      "edits": [
+        [
+          "sub",
+          22,
+          "boat",
+          "vote"
+        ],
+        [
+          "sub",
+          33,
+          "boat",
+          "vote"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "they"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "get"
+        ]
+      ],
+      "errors": 5,
+      "inputSha256": "3838ddfe26e5cc4ed05d699e58d2ec6f9edc292bfc2f08268ce929ef2ccab681",
+      "mix": "ride",
+      "model": "tiny.en",
+      "samples": 572632,
+      "seconds": 1.979,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top vote rides the tide. The other saves it. Watch the bottom vote double back. They both get, they both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games that cost us more wins than it saved. Try a different map. When do you take the helm?",
+      "wer": 6.494,
+      "words": 77
+    },
+    {
+      "condition": "release",
+      "edits": [
+        [
+          "sub",
+          64,
+          "wins",
+          "winds"
+        ]
+      ],
+      "errors": 1,
+      "inputSha256": "0c87e3dce8901ed7f7cbd79352166aa7110ab3f694934568784d3ce76891ebdf",
+      "mix": "dry",
+      "model": "base.en",
+      "samples": 544000,
+      "seconds": 4.149,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot, change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat. Double back. They both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games that cost us more winds than it saved, Try a different map. When do you take the helm?",
+      "wer": 1.299,
+      "words": 77
+    },
+    {
+      "condition": "release",
+      "edits": [
+        [
+          "ins",
+          23,
+          "",
+          "in"
+        ],
+        [
+          "sub",
+          25,
+          "tide",
+          "tie"
+        ],
+        [
+          "sub",
+          40,
+          "chest",
+          "chance"
+        ],
+        [
+          "sub",
+          61,
+          "cost",
+          "costs"
+        ],
+        [
+          "sub",
+          64,
+          "wins",
+          "wind"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "saves"
+        ],
+        [
+          "sub",
+          71,
+          "map",
+          "path"
+        ],
+        [
+          "sub",
+          77,
+          "helm",
+          "hell"
+        ]
+      ],
+      "errors": 8,
+      "inputSha256": "7dd3e15c3a7d3636f637a9f416f414dd7abe236b8f6de9ff5401711acc7ac350",
+      "mix": "sum",
+      "model": "base.en",
+      "samples": 544000,
+      "seconds": 3.441,
+      "transcript": "15 turns to get home, would you stop for treasure? Same map, same pilot, change just the first move. The top boat rides in the tie. The other saves it. Watch the bottom boat, double back. They both get the chance. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games, that costs us more wind than it saves. Try a different path. When do you take the hell?",
+      "wer": 10.39,
+      "words": 77
+    },
+    {
+      "condition": "release",
+      "edits": [
+        [
+          "sub",
+          64,
+          "wins",
+          "winds"
+        ]
+      ],
+      "errors": 1,
+      "inputSha256": "1c7c0d4fc63adf516339e40b8188f6ef7b5247345707cadcd3980bad13a04ab3",
+      "mix": "fixed",
+      "model": "base.en",
+      "samples": 544000,
+      "seconds": 3.308,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat. Double back. They both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games that cost us more winds than it saved. Try a different map. When do you take the helm?",
+      "wer": 1.299,
+      "words": 77
+    },
+    {
+      "condition": "release",
+      "edits": [],
+      "errors": 0,
+      "inputSha256": "c6a3a16c34cbfe3b6accbe76edca1b644c044e5c5ac80a676ca7d65b3884c730",
+      "mix": "ride",
+      "model": "base.en",
+      "samples": 544000,
+      "seconds": 3.557,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat. Double back. They both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games, that cost us more wins than it saved. Try a different map. When do you take the helm?",
+      "wer": 0.0,
+      "words": 77
+    },
+    {
+      "condition": "mono48",
+      "edits": [],
+      "errors": 0,
+      "inputSha256": "8ced0059fcda604704792ac01df785c8994d9850e3b0b27df37e7daa918729b8",
+      "mix": "dry",
+      "model": "base.en",
+      "samples": 544000,
+      "seconds": 3.277,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot, change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat. Double back. They both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games that cost us more wins than it saved. Try a different map. When do you take the helm?",
+      "wer": 0.0,
+      "words": 77
+    },
+    {
+      "condition": "mono48",
+      "edits": [
+        [
+          "ins",
+          10,
+          "",
+          "the"
+        ],
+        [
+          "ins",
+          12,
+          "",
+          "the"
+        ],
+        [
+          "sub",
+          15,
+          "change",
+          "changed"
+        ],
+        [
+          "sub",
+          22,
+          "boat",
+          "both"
+        ],
+        [
+          "sub",
+          23,
+          "rides",
+          "rise"
+        ],
+        [
+          "sub",
+          24,
+          "the",
+          "and"
+        ],
+        [
+          "sub",
+          25,
+          "tide",
+          "tie"
+        ],
+        [
+          "sub",
+          28,
+          "saves",
+          "states"
+        ],
+        [
+          "sub",
+          33,
+          "boat",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "they"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "get"
+        ],
+        [
+          "sub",
+          39,
+          "the",
+          "in"
+        ],
+        [
+          "sub",
+          40,
+          "chest",
+          "chess"
+        ],
+        [
+          "sub",
+          61,
+          "cost",
+          "cause"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "saves"
+        ],
+        [
+          "sub",
+          71,
+          "map",
+          "path"
+        ],
+        [
+          "del",
+          73,
+          "do",
+          ""
+        ],
+        [
+          "sub",
+          74,
+          "you",
+          "the"
+        ],
+        [
+          "sub",
+          75,
+          "take",
+          "uk"
+        ],
+        [
+          "sub",
+          77,
+          "helm",
+          "hell"
+        ]
+      ],
+      "errors": 21,
+      "inputSha256": "e96e3d75f87996b928f9403f4d680bb439e609e05c2b6cd948aabb708fc304b8",
+      "mix": "sum",
+      "model": "base.en",
+      "samples": 544000,
+      "seconds": 3.375,
+      "transcript": "15 turns to get home, would you stop for treasure? The same map, the same pilot, changed just the first move. The top both rise and tie. The other states it, watch the bottom both, double back. They both get, they both get in chess, only one makes it home. With a turn to spare, should we always step in, across thousands of games, that cause us more wins than it saves. Try a different path. When the UK, the hell.",
+      "wer": 27.273,
+      "words": 77
+    },
+    {
+      "condition": "mono48",
+      "edits": [
+        [
+          "sub",
+          61,
+          "cost",
+          "costs"
+        ],
+        [
+          "sub",
+          64,
+          "wins",
+          "winds"
+        ],
+        [
+          "sub",
+          77,
+          "helm",
+          "hell"
+        ]
+      ],
+      "errors": 3,
+      "inputSha256": "558b941bd2a5c8edc0e9b5651d9cc62bd064e70799c9d95264f6ed080f668ed1",
+      "mix": "fixed",
+      "model": "base.en",
+      "samples": 544000,
+      "seconds": 3.273,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat. Double back. They both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games, that costs us more winds than it saved. Try a different map. When do you take the hell?",
+      "wer": 3.896,
+      "words": 77
+    },
+    {
+      "condition": "mono48",
+      "edits": [
+        [
+          "sub",
+          64,
+          "wins",
+          "winds"
+        ],
+        [
+          "sub",
+          77,
+          "helm",
+          "hell"
+        ]
+      ],
+      "errors": 2,
+      "inputSha256": "3d9e5f79c3260d08735314e9bdf4eccd968d5447afd87af2fea86fe6ffb6bace",
+      "mix": "ride",
+      "model": "base.en",
+      "samples": 544000,
+      "seconds": 3.367,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat. Double back. They both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games that cost us more winds than it saved. Try a different map. When do you take the hell?",
+      "wer": 2.597,
+      "words": 77
+    },
+    {
+      "condition": "phone",
+      "edits": [
+        [
+          "sub",
+          64,
+          "wins",
+          "winds"
+        ],
+        [
+          "sub",
+          71,
+          "map",
+          "math"
+        ]
+      ],
+      "errors": 2,
+      "inputSha256": "82e674113847fca1c9caa6de5793d2bdc5e667e09ab2f2cfd6f16ef8f5c2a102",
+      "mix": "dry",
+      "model": "base.en",
+      "samples": 544000,
+      "seconds": 3.635,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat. Double back. They both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games that cost us more winds than it saved. Try a different math. When do you take the helm?",
+      "wer": 2.597,
+      "words": 77
+    },
+    {
+      "condition": "phone",
+      "edits": [
+        [
+          "sub",
+          6,
+          "would",
+          "when"
+        ],
+        [
+          "ins",
+          7,
+          "",
+          "do"
+        ],
+        [
+          "sub",
+          8,
+          "stop",
+          "not"
+        ],
+        [
+          "sub",
+          11,
+          "same",
+          "stay"
+        ],
+        [
+          "sub",
+          12,
+          "map",
+          "mapped"
+        ],
+        [
+          "sub",
+          13,
+          "same",
+          "stay"
+        ],
+        [
+          "sub",
+          21,
+          "top",
+          "prop"
+        ],
+        [
+          "ins",
+          23,
+          "",
+          "in"
+        ],
+        [
+          "sub",
+          25,
+          "tide",
+          "tie"
+        ],
+        [
+          "sub",
+          28,
+          "saves",
+          "states"
+        ],
+        [
+          "sub",
+          33,
+          "boat",
+          "most"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "they"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "get"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "to"
+        ],
+        [
+          "sub",
+          39,
+          "the",
+          "to"
+        ],
+        [
+          "sub",
+          40,
+          "chest",
+          "chat"
+        ],
+        [
+          "ins",
+          49,
+          "",
+          "the"
+        ],
+        [
+          "sub",
+          50,
+          "spare",
+          "fair"
+        ],
+        [
+          "del",
+          61,
+          "cost",
+          ""
+        ],
+        [
+          "sub",
+          62,
+          "us",
+          "causes"
+        ],
+        [
+          "sub",
+          64,
+          "wins",
+          "wind"
+        ],
+        [
+          "ins",
+          66,
+          "",
+          "s"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "safe"
+        ],
+        [
+          "sub",
+          73,
+          "do",
+          "being"
+        ],
+        [
+          "sub",
+          74,
+          "you",
+          "used"
+        ],
+        [
+          "sub",
+          77,
+          "helm",
+          "hell"
+        ]
+      ],
+      "errors": 27,
+      "inputSha256": "dd6b63cebfba9a428e47a2edb37d9e93a9d239f788a0f3344c424bed5292b98d",
+      "mix": "sum",
+      "model": "base.en",
+      "samples": 544000,
+      "seconds": 3.514,
+      "transcript": "15 turns to get home when you do not for treasure. Stay mapped, stay pilot, change just the first move. The prop boat rides in the tie. The other states it. Watch the bottom most. Double back. They both get to, they both get to chat. Only one makes it home. With a turn to the fair. Should we always step in? Across thousands of games, that causes more wind than it's safe. Try a different map. When being used, take the hell.",
+      "wer": 35.065,
+      "words": 77
+    },
+    {
+      "condition": "phone",
+      "edits": [
+        [
+          "sub",
+          61,
+          "cost",
+          "costs"
+        ],
+        [
+          "sub",
+          64,
+          "wins",
+          "winds"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "saves"
+        ],
+        [
+          "sub",
+          71,
+          "map",
+          "math"
+        ],
+        [
+          "sub",
+          77,
+          "helm",
+          "hell"
+        ]
+      ],
+      "errors": 5,
+      "inputSha256": "12a5445a39b8289619e7c3ed3d33a9a9358640f7c403e30bd135d74494af21c2",
+      "mix": "fixed",
+      "model": "base.en",
+      "samples": 544000,
+      "seconds": 3.34,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat. Double back. They both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games. That costs us more winds than it saves. Try a different math. When do you take the hell?",
+      "wer": 6.494,
+      "words": 77
+    },
+    {
+      "condition": "phone",
+      "edits": [
+        [
+          "sub",
+          61,
+          "cost",
+          "costs"
+        ],
+        [
+          "sub",
+          64,
+          "wins",
+          "winds"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "saves"
+        ],
+        [
+          "sub",
+          71,
+          "map",
+          "math"
+        ],
+        [
+          "sub",
+          77,
+          "helm",
+          "hell"
+        ]
+      ],
+      "errors": 5,
+      "inputSha256": "fab9a9129579c54afb545b3c63fdf1cea72ceb27c0c83134124b942371a8ab31",
+      "mix": "ride",
+      "model": "base.en",
+      "samples": 544000,
+      "seconds": 3.36,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat. Double back. They both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games. That costs us more winds than it saves. Try a different math. When do you take the hell?",
+      "wer": 6.494,
+      "words": 77
+    },
+    {
+      "condition": "room",
+      "edits": [],
+      "errors": 0,
+      "inputSha256": "dea8b5a7010d39e573b4c3bddba8502f545480dc124ed58a23c5347a41b98325",
+      "mix": "dry",
+      "model": "base.en",
+      "samples": 544000,
+      "seconds": 4.171,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot, change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat. Double back. They both get the chest. Only one makes it home. With a turn to spare, should we always step in? Across thousands of games that cost us more wins than it saved. Try a different map. When do you take the helm?",
+      "wer": 0.0,
+      "words": 77
+    },
+    {
+      "condition": "room",
+      "edits": [
+        [
+          "sub",
+          2,
+          "turns",
+          "birds"
+        ],
+        [
+          "sub",
+          11,
+          "same",
+          "save"
+        ],
+        [
+          "sub",
+          13,
+          "same",
+          "save"
+        ],
+        [
+          "sub",
+          24,
+          "the",
+          "in"
+        ],
+        [
+          "sub",
+          25,
+          "tide",
+          "time"
+        ],
+        [
+          "ins",
+          33,
+          "",
+          "down"
+        ],
+        [
+          "sub",
+          34,
+          "double",
+          "the"
+        ],
+        [
+          "sub",
+          39,
+          "the",
+          "in"
+        ],
+        [
+          "sub",
+          47,
+          "a",
+          "an"
+        ],
+        [
+          "sub",
+          61,
+          "cost",
+          "costs"
+        ],
+        [
+          "sub",
+          64,
+          "wins",
+          "wind"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "saves"
+        ],
+        [
+          "sub",
+          71,
+          "map",
+          "path"
+        ],
+        [
+          "sub",
+          73,
+          "do",
+          "the"
+        ],
+        [
+          "sub",
+          74,
+          "you",
+          "heat"
+        ],
+        [
+          "sub",
+          75,
+          "take",
+          "takes"
+        ],
+        [
+          "sub",
+          77,
+          "helm",
+          "hell"
+        ]
+      ],
+      "errors": 17,
+      "inputSha256": "2268a4f41bea954792186470c2219f22099fce5e1f3bcea6c903f1ec42476195",
+      "mix": "sum",
+      "model": "base.en",
+      "samples": 544000,
+      "seconds": 3.45,
+      "transcript": "15 birds to get home would you stop for treasure? Save map, save pilot, change just the first move. The top boat rides in time. The other saves it. Watch the bottom boat. Down the back. They both get in chest. Only one makes it home. With an turn to spare. Should we always step in? Across thousands of games, that costs us more wind than it saves. Try a different path. When the heat takes the hell.",
+      "wer": 22.078,
+      "words": 77
+    },
+    {
+      "condition": "room",
+      "edits": [
+        [
+          "sub",
+          39,
+          "the",
+          "a"
+        ],
+        [
+          "sub",
+          61,
+          "cost",
+          "costs"
+        ],
+        [
+          "sub",
+          64,
+          "wins",
+          "winds"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "saves"
+        ],
+        [
+          "sub",
+          77,
+          "helm",
+          "hell"
+        ]
+      ],
+      "errors": 5,
+      "inputSha256": "ad564617c385b3b8334824e7dd82e2874fdd444332ff0ad1993e82c36c1c83a1",
+      "mix": "fixed",
+      "model": "base.en",
+      "samples": 544000,
+      "seconds": 3.482,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot, change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat. Double back. They both get a chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games, that costs us more winds than it saves. Try a different map. When do you take the hell?",
+      "wer": 6.494,
+      "words": 77
+    },
+    {
+      "condition": "room",
+      "edits": [
+        [
+          "sub",
+          39,
+          "the",
+          "a"
+        ],
+        [
+          "sub",
+          61,
+          "cost",
+          "costs"
+        ],
+        [
+          "sub",
+          64,
+          "wins",
+          "winds"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "saves"
+        ],
+        [
+          "sub",
+          77,
+          "helm",
+          "hell"
+        ]
+      ],
+      "errors": 5,
+      "inputSha256": "30e69a0015c5121a7add815a79cae15194ba74a6befb8e311ff3a64500aaf146",
+      "mix": "ride",
+      "model": "base.en",
+      "samples": 544000,
+      "seconds": 3.46,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot, change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat. Double back. They both get a chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games, that costs us more winds than it saves. Try a different map. When do you take the hell?",
+      "wer": 6.494,
+      "words": 77
+    },
+    {
+      "condition": "slower",
+      "edits": [],
+      "errors": 0,
+      "inputSha256": "14c62052f55daaaefc216bfbab2de57be9e8a3fe5f18ccba9a9af6de50e6b4d4",
+      "mix": "dry",
+      "model": "base.en",
+      "samples": 572632,
+      "seconds": 3.19,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat. Double back. They both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games that cost us more wins than it saved, try a different map. When do you take the helm?",
+      "wer": 0.0,
+      "words": 77
+    },
+    {
+      "condition": "slower",
+      "edits": [
+        [
+          "ins",
+          23,
+          "",
+          "in"
+        ],
+        [
+          "sub",
+          25,
+          "tide",
+          "tie"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "they"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "both"
+        ],
+        [
+          "ins",
+          35,
+          "",
+          "get"
+        ],
+        [
+          "sub",
+          39,
+          "the",
+          "in"
+        ],
+        [
+          "sub",
+          61,
+          "cost",
+          "costs"
+        ],
+        [
+          "sub",
+          67,
+          "saved",
+          "saves"
+        ],
+        [
+          "sub",
+          77,
+          "helm",
+          "hell"
+        ]
+      ],
+      "errors": 9,
+      "inputSha256": "5a1dae686f968bb57e46fa90fe89011da4ea80d52bb174e05ded7e27e159e10f",
+      "mix": "sum",
+      "model": "base.en",
+      "samples": 572632,
+      "seconds": 3.531,
+      "transcript": "15 turns to get home would you stop for treasure? Same map, same pilot, change just the first move. The top boat rides in the tie. The other saves it. Watch the bottom boat double back. They both get, they both get in chest. Only one makes it home. With a turn to spare, should we always step in? Across thousands of games, That costs us more wins than it saves. Try a different map. When do you take the hell?",
+      "wer": 11.688,
+      "words": 77
+    },
+    {
+      "condition": "slower",
+      "edits": [
+        [
+          "sub",
+          77,
+          "helm",
+          "hell"
+        ]
+      ],
+      "errors": 1,
+      "inputSha256": "f3b8336670c83eedcba7f1fe0879dbabbf0ebbb8ee46b174a67ae7c2eb5106f0",
+      "mix": "fixed",
+      "model": "base.en",
+      "samples": 572632,
+      "seconds": 3.404,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat. Double back. They both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games that cost us more wins than it saved. Try a different map. When do you take the hell?",
+      "wer": 1.299,
+      "words": 77
+    },
+    {
+      "condition": "slower",
+      "edits": [
+        [
+          "sub",
+          77,
+          "helm",
+          "hell"
+        ]
+      ],
+      "errors": 1,
+      "inputSha256": "3838ddfe26e5cc4ed05d699e58d2ec6f9edc292bfc2f08268ce929ef2ccab681",
+      "mix": "ride",
+      "model": "base.en",
+      "samples": 572632,
+      "seconds": 3.329,
+      "transcript": "15 turns to get home. Would you stop for treasure? Same map, same pilot. Change just the first move. The top boat rides the tide. The other saves it. Watch the bottom boat. Double back. They both get the chest. Only one makes it home. With a turn to spare. Should we always step in? Across thousands of games that cost us more wins than it saved. Try a different map. When do you take the hell?",
+      "wer": 1.299,
+      "words": 77
+    }
+  ],
+  "script": "84148657cc483a514cb4d55af8ae2ea79f15a0ed82dea54566aac5014152844d",
+  "summary": {
+    "dry": {
+      "total": 13,
+      "wordErrors": [
+        3,
+        0,
+        4,
+        1,
+        2,
+        1,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    "fixed": {
+      "total": 48,
+      "wordErrors": [
+        5,
+        6,
+        9,
+        10,
+        3,
+        1,
+        3,
+        5,
+        5,
+        1
+      ]
+    },
+    "ride": {
+      "total": 51,
+      "wordErrors": [
+        7,
+        4,
+        12,
+        10,
+        5,
+        0,
+        2,
+        5,
+        5,
+        1
+      ]
+    },
+    "sum": {
+      "total": 213,
+      "wordErrors": [
+        16,
+        29,
+        40,
+        30,
+        16,
+        8,
+        21,
+        27,
+        17,
+        9
+      ]
+    }
+  },
+  "threads": 4,
+  "words": 77
+}

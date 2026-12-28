@@ -1,0 +1,11 @@
+id,start,end,en,zh,sum,fixed,ride,speechMs,firstMs,lastMs,duckDb
+1,6,93,Fifteen turns to get home. Would you stop for treasure?,十五步内要回港。你会停下来拿宝箱吗？,-6.863,5.378,8.0,2560,260,3760,-14.863
+2,101,180,Same map. Same pilot. Change just the first move.,同一张海图，同一个脚本，只改第一步。,-3.74,8.502,8.0,2380,4260,7360,-11.74
+3,187,271,The top boat rides the tide. The other saves it.,上面的船乘潮赶路，下面的船把潮能留了下来。,-3.61,8.632,8.0,2460,7840,11160,-11.61
+4,280,345,Watch the bottom boat double back.,看，下面的船又绕回来了。,-0.513,11.729,8.0,1520,11700,14080,-8.513
+5,350,417,They both get the chest.,两艘船都拿到了宝箱。,-4.69,7.551,8.0,1380,14640,17160,-12.69
+6,424,529,"Only one makes it home, with a turn to spare.",只有一艘赶得及靠岸，还剩一步。,-5.425,6.817,8.0,2480,17720,21880,-13.425
+7,541,587,Should we always step in?,那每次都该插手吗？,-7.1,5.141,8.0,1440,22700,24340,-15.1
+8,598,694,"Across thousands of games, that cost us more wins than it saved.",上万局模拟里，这样改丢掉的胜局比救回的还多。,-4.147,8.095,8.0,2980,24940,28680,-12.147
+9,701,737,Try a different map.,换张海图试试。,-2.935,9.306,8.0,900,29280,30480,-10.935
+10,747,807,When do you take the helm?,你会在什么时候接过船舵？,-3.537,8.705,8.0,1600,31180,33480,-11.537

@@ -20,6 +20,8 @@ function paint(){
   $('#lab').innerHTML=icon('ChartSpline',17)+t('潮镜分析台','TideLens');
   $('#language').textContent=t('EN','中文');
   film.controls=false;film.poster=posters[i];film.src=clips[i];
+  $('#dub').textContent=t('译制室 · 试听英文配音','Dubbing room · Compare audio');
+  $('#dub').href=t('./dub/','./dub/?lang=en');
   const save=$('#mp4');save.href=clips[i];save.textContent=t('下载短片 MP4','Download MP4');
   save.download=t('一手之差.mp4','One-move-apart.mp4');
   film.setAttribute('aria-label',t('灯潮航线同步复盘，背景音乐和游戏音效','Lantern Wake synchronized replay with music and game audio'));

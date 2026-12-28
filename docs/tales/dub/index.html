@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>灯潮航线 · 译制室</title>
+<meta name="description" content="给灯潮航线的 34 秒短片配上英文旁白。试听两种混音，对照识别错词，逐帧检查两版画面和字幕。">
+<meta name="theme-color" content="#071e26">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../../assets/wake.svg">
+<link rel="stylesheet" href="dub.css">
+</head>
+<body>
+<header><a class="brand" href="../../"><img src="../../assets/wake.svg" width="33" height="33" alt=""><strong data-en="Lantern Wake">灯潮航线</strong><span data-en="Dubbing room">译制室</span></a>
+ <div class="toplinks"><a id="old" href="../" data-en="Original film">原版短片</a><a href="https://github.com/QiQiyzhu/lantern-wake/tree/main/studies/dub" class="repo">GitHub</a><button id="lang">EN</button></div>
+</header>
+<main>
+<nav id="chapters" aria-label="工作台"></nav>
+<p role="alert" hidden id="error"></p>
+<noscript>此工具需要浏览器启用 JavaScript。<a href="voyage-en.mp4">直接播放英文短片</a></noscript>
+<section class="chapter" id="screen" hidden>
+ <div class="reel">
+   <div class="projector">
+    <video id="film" playsinline preload="metadata" src="voyage-en.mp4" poster="../chest-en.webp"></video>
+    <button id="go"></button>
+   </div>
+   <div class="modes" id="filmMode"></div>
+ </div>
+ <article class="score">
+   <div class="tag"><i></i><span data-en="ENGLISH DUB">英文配音</span><b></b> 34 SEC <b></b> 24 FPS</div>
+   <h1 data-en="Can you hear the boat?">听清那艘船了吗？</h1>
+   <p class="intro" data-en="Two boats race the tide. Turn up the score and even a speech recognizer can mistake a boat for a vote. Hear the English cut, then compare two mixes.">两艘船赶着回港。配乐一响，识别模型把船「boat」听成了选票「vote」。听听英文成片，再试着盲选一次混音。</p>
+   <div class="tape">
+    <div class="split"><span class="mono" id="at">00:00:00</span><span class="key"><em></em><span data-en="Voice">旁白</span><em></em><span data-en="Score + SFX">配乐和音效</span></span></div>
+    <div class="track"><canvas id="wave"></canvas><span id="needle"></span>
+     <input type="range" id="seek" min="0" max="815" step="1" value="0">
+    </div>
+    <div id="ticks"></div>
+   </div>
+   <div class="line"><div class="split"><div id="cueNumber"></div><div id="cc" class="modes"></div></div>
+    <div id="subtitle" dir="auto"></div>
+    <div class="split transcript"><div class="buttons"><button id="prev"></button><button id="current"></button><button id="next"></button></div><button id="editCue" class="under"></button></div>
+   </div>
+   <div class="actions"><button class="cta" data-go="listen"></button><a id="dlFilm" href="voyage-en.mp4" download="Lantern-Wake.mp4"></a></div>
+   <p class="hint" data-en="Scripted game footage. AI-assisted narration, adaptation, code and tests. This film shows game simulations.">实机画面来自固定脚本。AI 辅助配音、改写、编码和测试。片中胜负均为游戏模拟。</p>
+ </article>
+</section>
+<section class="chapter" id="listen" hidden>
+ <div class="head"><div class="tag">01 / LISTEN</div>
+ <h1 data-en="Which mix would you ship?">你会选哪一条音轨？</h1>
+ <p class="intro" data-en="Play the same line twice. Both tracks have the same full-program loudness target. Listen for lost syllables and abrupt shifts in the score.">同一句，两种处理。两条音轨整片响度的目标一致。听听哪些字被盖住了，配乐有没有突然忽大忽小。</p></div>
+ <div class="duo">
+  <article class="card">
+   <div class="fields"><label><span data-en="Line">选句</span><select id="lineSelect"></select></label>
+   <label><span data-en="Pair">对照</span><select id="variant"><option value="fixed" data-en="Fixed × adaptive">固定与逐句</option><option value="sum" data-en="Direct × adaptive">直叠与逐句</option></select></label></div>
+   <blockquote id="sampleText"></blockquote>
+   <div id="choices"></div><audio id="player" preload="none"></audio>
+   <p id="listenState" role="status" class="hint"></p>
+   <fieldset><legend data-en="Which do you prefer?">更愿意采用哪一条？</legend><div class="modes" id="votes"></div></fieldset>
+   <label><span data-en="Main issue in this pair">这组最明显的问题</span><select id="concern"></select></label>
+   <div class="actions"><button class="cta" id="reveal" data-en="Reveal the pair" disabled>查看对应方案</button><button id="again"></button></div>
+  </article>
+  <article class="report">
+   <h2 id="mixTitle"></h2>
+   <div id="mixReadout"></div>
+   <div id="mixData" hidden></div>
+   <div class="actions" id="voteSave" hidden><button id="localTrial"></button><button id="forget" data-en="Discard result">清除本次记录</button></div>
+   <p class="hint" data-en="The order is randomized per trial. Your response stays in this tab. Switching lines or refreshing discards it. No vote totals are collected.">每轮随机决定顺序。选择只保留在当前页面，切换句子或刷新即清除。没有后台统计。</p>
+   <button class="next" data-go="words"></button>
+  </article>
+ </div>
+</section>
+<section class="chapter" id="words" hidden>
+ <div class="head"><div class="tag">02 / WORDS</div>
+ <h1 data-en="Boat or vote?">船，还是选票？</h1>
+ <p class="intro" data-en="Two Whisper models, five playback conditions and the same 77 words. Select a cell to inspect the transcription. These are repeat measurements of one synthetic voice.">两款 Whisper 模型在五种条件下听同一段 77 词的英文。点一个数字查看原文和错词。这是同一条合成旁白的重复测量。</p></div>
+ <div class="duo">
+  <article class="card">
+   <div class="split"><h2 data-en="Word edits">错词数</h2><div class="modes" id="models"></div></div>
+   <div id="matrix"></div>
+   <div id="werSummary"></div>
+   <p class="hint" data-en="WER = insertions, deletions and substitutions divided by reference words. The table pools ten runs per mix. It cannot measure listener preference.">词错率取插入、删除、替换三者之和除以参考词数。下方汇总每种混音的十次识别，不能推断真人偏好。</p>
+   <a class="under" href="asr.csv" download data-en="Download all 40 transcripts">下载全部 40 条识别记录</a>
+  </article>
+  <article class="report"><div class="tag" id="condition"></div><h2 id="asrTitle"></h2>
+   <div class="tags" id="edits"></div><p id="transcript" lang="en"></p>
+   <details><summary data-en="Reference script">查看标准文稿</summary><p lang="en" id="reference"></p></details>
+   <p class="hint" id="conclusion"></p>
+   <button class="next" data-go="frames"></button>
+  </article>
+ </div>
+</section>
+<section class="chapter" id="frames" hidden>
+ <div class="head"><div class="tag">03 / PICTURE</div>
+ <h1 data-en="Same shot, different frame?">同一艘船，差了几帧？</h1>
+ <p class="intro" data-en="Inject a known offset between the Chinese and English cuts. Compare the estimates to the actual offset. Changes here never alter the released film.">给中英文画面加入已知的时间差，再看算法能不能找到它。这里的错位是人为设置的，成片不受影响。</p></div>
+ <div class="duo camera">
+  <article>
+   <div id="presets" class="modes"></div>
+   <div class="viewer">
+    <figure><figcaption><span data-en="Chinese">中文原片</span><b id="aCode"></b></figcaption><canvas id="aFrame" width="720" height="1280"></canvas></figure>
+    <figure><figcaption><span data-en="English">英文版</span><b id="bCode"></b></figcaption><canvas id="bFrame" width="720" height="1280"></canvas></figure>
+   </div>
+   <video id="aSource" preload="none" hidden muted playsinline></video><video id="bSource" preload="none" hidden muted playsinline></video>
+   <div class="split fine"><label><input type="checkbox" id="roi" checked><span data-en="Play areas">标出游戏区</span></label><label id="warpLabel" hidden><input type="checkbox" id="warp"><span data-en="Apply correction">预览校正</span></label><span class="hint" id="seekState" role="status"></span></div>
+  </article>
+  <article class="report"><div id="pictureIntro"></div>
+   <div class="fields"><label><span data-en="Test">测试类型</span><select id="fault"></select></label>
+   <label><span data-en="True shift">实际偏移</span><select id="offset"></select></label></div>
+   <label class="scrub"><span data-en="Source frame">原片帧号</span><input id="frameNo" type="range" min="111" max="404" value="167"><output for="frameNo" id="sourceNo"></output></label>
+   <div class="modes" id="distortion"></div>
+   <div id="estimates" aria-live="polite"></div>
+   <div id="framesTotal"></div>
+   <p id="frameLimit" class="hint"></p>
+   <details><summary data-en="Scoring and coverage">如何计分与复查</summary><div id="frameMethod"></div></details>
+   <button class="next" data-go="edit"></button>
+  </article>
+ </div>
+</section>
+<section class="chapter" id="edit" hidden>
+ <div class="head"><div class="tag">04 / CAPTIONS</div>
+ <h1 data-en="Cut the line to fit.">让字幕跟得上船。</h1>
+ <p class="intro" data-en="Edit text and timing in this tab. Validate the full track, then export captions. Audio, picture and published files remain unchanged.">逐帧改起止时间、修文案，再检查全片字幕并导出。改动只在当前标签页生效，视频、声音和原始文件保持不变。</p></div>
+ <div class="duo">
+  <article class="card">
+   <div class="split"><h2 data-en="Script">双语脚本</h2><button id="resetAll" class="under" data-en="Restore original">恢复原稿</button></div>
+   <div id="scriptRows"></div>
+  </article>
+  <article class="report">
+   <h2 id="draftTitle"></h2>
+   <div class="fields"><label><span data-en="Start frame">首帧</span><input type="number" min="0" max="792" id="from"></label><label><span data-en="End frame (exclusive)">结束帧（不含）</span><input type="number" min="24" max="816" id="to"></label></div>
+   <label>English<textarea id="en" lang="en" rows="2" maxlength="130"></textarea></label>
+   <label><span data-en="Chinese">中文</span><textarea id="zh" lang="zh-CN" rows="2" maxlength="100"></textarea></label>
+   <div class="feedback" id="draftState" role="status"></div>
+   <div class="modes" id="exportLang"></div>
+   <div class="actions"><button id="vtt" class="cta">WebVTT</button><button id="srt">SRT</button><button class="under" id="resetCue" data-en="Reset line">还原这句</button></div>
+   <p class="hint" data-en="Local rules · 24 fps, at least one second, no overlap, two lines at most. English 42 characters per line and 20 per second. Chinese 24 per line and 12 per second. No markup.">本片规则 · 每秒 24 帧，单句至少一秒，时间不重叠。最多两行，英文每行 42 字符、每秒 20 字符，中文每行 24 字、每秒 12 字。使用纯文本。</p>
+   <button class="next" data-go="screen"></button>
+  </article>
+ </div>
+</section>
+<footer><div><strong data-en="Files">素材与数据</strong>
+<a href="voyage-en.mp4" download>MP4</a><a href="cues.csv" download data-en="Mix levels">混音表</a><a href="asr.json" download>ASR</a><a href="frames.csv" download data-en="Timing">对帧</a><a href="registration.csv" download data-en="Alignment">画幅</a><a href="https://github.com/QiQiyzhu/lantern-wake/tree/main/studies/dub" data-en="Reproduce ↗">复现步骤 ↗</a></div>
+<a id="takeHelm" href="../../helm/" data-en="Take the helm →">亲自掌舵 →</a></footer>
+</main>
+<script type="module" src="./ui.js"></script>
+</body>
+</html>
