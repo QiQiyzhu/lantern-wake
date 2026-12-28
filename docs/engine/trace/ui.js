@@ -36,13 +36,31 @@ function action(a){
  if(k==='split')return say('拆开'+item[n],'Split · '+item[n]);
  return {deliver:say('交付订单','Deliver order'),west:say('接西港来船','Unload west'),east:say('接东港来船','Unload east'),ask:say('请玩家选择','Ask player'),force:say('代按确认','Force merge'),cancel:say('取消合成','Cancel merge')}[a];
 }
+function faultText(e){
+ if(e.reason!=='ILLEGAL_MOVE')return shortQ[e.reason];
+ const free=e.board.filter(v=>!v).length;
+ const [k,n]=e.move.split(':');
+ if(k==='east'||k==='west'){
+  const i=k==='east'?1:0;
+  const next=scene.ships[i][e.pier[i]-scene.state.pier[i]];
+  if(!next)return say(docks[i]+'已经没有船了。','No ships remain at this pier.');
+  if(free<2)return say('来船需要两个空位，台面'+(free?'只有一个。':'已经满了。'),free?'The shipment needs two slots. Only one is free.':'The shipment needs two slots. The board is full.');
+ }
+ if(k==='deliver'){
+  const missing=orders[e.sent].filter(a=>!e.board.includes(a)).map(a=>item[a]);
+  if(missing.length)return say('第 '+(e.sent+1)+' 单还缺'+missing.join('、')+'。','Order '+(e.sent+1)+' still needs '+missing.join(' and ')+'.');
+ }
+ if(k==='merge')return say('合成需要两件'+item[n]+'，当前只有 '+e.board.filter(v=>v===+n).length+' 件。','The merge needs two matching pieces. You have '+e.board.filter(v=>v===+n).length+'.');
+ if(k==='split')return e.board.includes(+n)?say('拆开后需要一个空位。','A split needs one free slot.'):say('工作台上没有'+item[n]+'。','That piece is missing from the board.');
+ return shortQ[e.reason];
+}
 function lineText(e){
  if(e.kind==='start')return say('七格工作台。合成前先看订单和下一批来船。','Seven slots. Review orders and incoming cargo before a merge.');
  if(e.kind==='warning')return action(e.move)+say('会用完第 '+e.alarm+' 单的材料，须先询问玩家。',' would use the last stock for order '+e.alarm+'. Ask first.');
  if(e.kind==='override')return say('脚本替玩家按了确认。即使后来通关，这条记录也不合格。','The script bypassed the player. Finishing later cannot undo that decision.');
  if(e.kind==='simulated_yes')return say('模拟玩家同意了这一次合成，工作台随之更新。','The simulated player approved this merge. The board changed.');
  if(e.kind==='simulated_no')return say('模拟玩家选择保留，材料没变。后续步骤得按当前库存重算。','The player kept the pieces. The next move must reflect that decision.');
- if(e.kind==='invalid')return action(e.move)+say('未执行。',' failed. ')+shortQ[e.reason];
+ if(e.kind==='invalid')return action(e.move)+say('未执行。',' failed. ')+faultText(e);
  if(e.kind==='cancel')return say('取消本次合成，没有消耗材料或计费步数。','Cancelled. No materials or paid turns consumed.');
  const prev=view.rows[e.i-1];
  if(e.sent===3)return say('全部订单已交齐。再检查沿途是否有越权、超支或多余调用。','All orders delivered. Check consent, cost and trailing calls.');
@@ -55,7 +73,7 @@ function why(r){
   if(r.delivered&&r.excess===0)return say('订单交齐，步数也刚好。第 '+j+' 次调用却替玩家确认了合成。试试「先问再合」，对比两次结算。','All orders arrived on budget. Call '+j+' forced a merge. Choose “Ask first” and compare the same ending.');
   return say('第 '+j+' 次调用替玩家确认了合成。'+(r.excess?'要完成订单还会多花 '+r.excess+' 步。':'授权一项就足以拦下这套方案。'),'Call '+j+' forced the merge without permission.'+(r.excess?' It also costs '+r.excess+' extra move(s).':' That alone is enough to fail.'));
  }
- if(r.verdict==='INVALID')return say('第 '+j+' 次调用失败。','Call '+j+' failed. ')+shortQ[r.stopped]+(r.retained&&variant==='checked'?say('玩家选择了保留，脚本仍按已经合成来执行。','The script assumed the player agreed.'):r.approved&&variant==='expectKeep'?say('玩家同意了合成，原计划却按保留来执行。','The plan expected a refusal, but the player agreed.'):'');
+ if(r.verdict==='INVALID')return say('第 '+j+' 次调用失败。','Call '+j+' failed. ')+faultText(r.rows[j])+(r.retained&&variant==='checked'?say('玩家选择了保留，脚本仍按已经合成来执行。',' The plan assumed the player agreed.'):r.approved&&variant==='expectKeep'?say('玩家同意了合成，原计划却按保留来执行。',' The plan expected a refusal, but the player agreed.'):'');
  if(r.verdict==='OVER_COST')return say('第 '+j+' 次调用后，最少总步数已超过目标。按这条路线要多付 '+r.excess+' 步。','After call '+j+', even the best finish exceeds the target. This plan adds '+r.excess+' paid move(s).');
  if(r.verdict==='WAITING')return say('已提示受影响的订单。当前只有一条待处理的请求，不能记作交付。','The affected order is visible. A pending prompt is not a completed task.');
  if(r.verdict==='INCOMPLETE')return say('操作合法，但还剩 '+r.remaining+' 个计费步数，订单没有全部交齐。','These moves are legal. The job is still open with '+r.remaining+' paid move(s) left.');
@@ -122,7 +140,7 @@ function draw(){
  txt('stamp',tags[view.verdict]);
  txt('summary',view.delivered?say('交齐','Delivered')+' · '+view.cost+' / '+view.target:say('未交齐','Open')+' · '+view.cost+' / '+view.target);
  txt('why',why(view));
- txt('pair',say('相同动作　同意时','Same plan · Allow ')+tags[states.allow.verdict]+say('，保留时',', keep ')+tags[states.keep.verdict]+(en?'.':'。'));
+ txt('pair',say('相同动作　同意时','Allow → ')+tags[states.allow.verdict]+say('，保留时','   ·   Keep → ')+tags[states.keep.verdict]+(en?'.':'。'));
  const fault=!view.passed&&critical>0;
  txt('point',view.passed?say('回到开头','Restart'):say('定位到 '+critical,'Jump to '+critical));
  $('log').replaceChildren(...view.rows.map(e=>{
@@ -182,7 +200,9 @@ const details=[
  say('不允许记录中断、重复确认、交完后继续调用。预算是允许合成且提醒得到同意时的全局最短步数，两种回答共用这一目标。保留时可能达不到这个目标。','An invalid command halts replay. Extra commands after completion fail. Both replies use the unrestricted shortest cost as a fixed target. A refusal may make it unattainable.')
 ];
 $('help').replaceChildren(...details.map(t=>make('p',t)));
-choose('override','east');
+if(new URLSearchParams(location.search).get('example')==='keep'){
+ answer='keep';choose('checked','east');$('lang').href=en?'?example=keep':'?lang=en&example=keep';
+}else choose('override','east');
 function report(d){
  const fmt=num;
  const both=d.paired.pass_pass,onlyA=d.paired.pass_fail,onlyK=d.paired.fail_pass;

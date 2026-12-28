@@ -38,7 +38,7 @@ For a smaller input, try `node demo.mjs east "merge:3"`. Both replies should rep
 
 **Where** · Scenario `3.1:23:133566.3`, seven slots with two orders outstanding. The failure belongs to the example planner. The registry returns the tool result correctly.
 
-**Reproduce**
+**Reproduce** · [Open the failure at call 9](https://qiqiyzhu.github.io/lantern-wake/engine/trace/?lang=en&example=keep)
 
 ```sh
 node demo.mjs east "merge:3 ask merge:6 west merge:1 merge:5 west merge:6 east merge:2 deliver merge:6 merge:7 deliver"
